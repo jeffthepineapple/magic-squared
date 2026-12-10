@@ -1,0 +1,202 @@
+{
+  "wave": 4,
+  "title": "Megawave 4 — 28 Parallel Subagents (Infinite-Family & 4th-Power Impossibility, Geometry, Literature Witnesses)",
+  "agents": [
+    {
+      "team": "Team 3L",
+      "preset": "opus",
+      "role": "Single-Split-Prime Impossibility",
+      "file": "MagicSquared/Gaussian/SingleSplitPrimeImpossibility.lean",
+      "prompt": "Import MagicSquared.Core.Basic, MagicSquared.Core.Primitive, MagicSquared.Modular.PrimeMod4, MagicSquared.Gaussian.PrimePowerImpossibility, Mathlib.Data.Nat.Prime.Basic, Mathlib.Data.Nat.Factorization.Basic.\nProve:\n1. `no_magic_square_no_prime_one_mod_four`: any `S` with `IsMagicSquareOfSquares S` and `S.a11 = (c : ℤ)^2` (`0 < c`) has at least one prime `p ∣ c` with `p % 4 = 1`.\n2. **`no_magic_square_at_most_one_prime_one_mod_four`**: `c` MUST have at least two distinct prime factors `p₁ ≠ p₂` satisfying `p₁ % 4 = 1` and `p₂ % 4 = 1` (Proof: reduce to primitive `R` with center `c' ∣ c`; by `primitive_center_primes_one_mod_four`, every prime factor of `c'` is `≡ 1 (mod 4)` and divides `c`; if `c` had at most one prime factor `≡ 1 (mod 4)`, then `c'` has at most one prime factor total, so `c' = p^k`, contradicting `no_magic_square_prime_power_center`!).\n3. **`center_root_ge_65`**: `65 ≤ c` for EVERY `S` with `IsMagicSquareOfSquares S` and `S.a11 = (c : ℤ)^2` (`0 < c`)!"
+    },
+    {
+      "team": "Team 3M",
+      "preset": "opus",
+      "role": "Two-Prime Valuation Rigidity",
+      "file": "MagicSquared/Gaussian/TwoPrimeValuationRigidity.lean",
+      "prompt": "Import MagicSquared.Core.Basic, MagicSquared.Core.Lucas, MagicSquared.Core.Pythagorean, MagicSquared.Modular.Ultrametric, Mathlib.NumberTheory.Padics.PadicVal.Basic, Mathlib.Tactic.Ring.\nProve structural rigidity for `c = p * q` (`Nat.Prime p`, `Nat.Prime q`, `p ≠ q`, `p % 4 = 1`, `q % 4 = 1`): if `S` has `IsMagicSquareOfSquares S` with `S.a11 = ((p * q : ℕ) : ℤ)^2` and `S = lucasSquare ((p*q)^2) u v`, then BOTH `[vp p u, vp p v, vp p (u+v), vp p (u-v)]` and `[vp q u, vp q v, vp q (u+v), vp q (u-v)]` have minimum `a` appearing at least 3 times, and prove `a = 0` when at least one triangle is coprime to `p` (and similarly for `q`)."
+    },
+    {
+      "team": "Team 6B",
+      "preset": "opus",
+      "role": "No Step Is a Perfect Square",
+      "file": "MagicSquared/Descent/NoSquareStep.lean",
+      "prompt": "Import MagicSquared.Core.Basic, MagicSquared.Core.Lucas, MagicSquared.Descent.FermatDiffFourth, Mathlib.Tactic.Ring.\nProve **`no_step_is_square`**:\nIn ANY `S : Square3x3` with `IsMagicSquareOfSquares S` and `S = lucasSquare C u v`, NONE of `u.natAbs`, `v.natAbs`, `(u+v).natAbs`, `(u-v).natAbs` can equal `w ^ 2` for any `w : ℕ`!\n(Proof: If e.g. `u = w^2` or `u = -w^2`, then `C = c^2`, `C - w^2 = x^2`, `C + w^2 = z^2` with `c, w, x, z > 0`. Multiplying `(c^2 - w^2)*(c^2 + w^2) = (x*z)^2` gives `c^4 - w^4 = (x*z)^2`, directly contradicting `not_fermat_diff_42`!)"
+    },
+    {
+      "team": "Team 6D",
+      "preset": "opus",
+      "role": "No Opposite Fourth Powers",
+      "file": "MagicSquared/Descent/NoOppositeFourthPowers.lean",
+      "prompt": "Import MagicSquared.Core.Basic, MagicSquared.Core.Lucas, MagicSquared.Descent.FermatDiffFourth, Mathlib.Tactic.Ring.\nProve **`no_opposite_fourth_powers`**:\nIn ANY `S : Square3x3` with `IsMagicSquareOfSquares S`, NO two opposite entries `(S.a00, S.a22)`, `(S.a01, S.a21)`, `(S.a02, S.a20)`, `(S.a10, S.a12)` can BOTH be fourth powers `r ^ 4, s ^ 4` (`r, s : ℤ`, `r ≠ s`)! Wait: check `r^4 + s^4 = 2 * c^2` (`0 < r < s`)! Does `r^4 + s^4 = 2 * c^2` contradict `not_fermat_diff_42`? YES: `(s^4 - r^4)/2`? Wait: `s^8 - r^8 = (s^4 - r^4)*(s^4 + r^4) = ...`, OR even simpler: `(s^2 - r^2)^2 + ...`! Actually check Euler's identity for `r^4 + s^4 = 2 * c^2`: let `2 * x = s^2 + r^2`? No, check `((r^2 + s^2)^2 - 4 * r^2 * s^2) = (s^2 - r^2)^2`! Wait: `r^4 + s^4 = 2 c^2` -> `(s^4 - r^4)^2 = (s^4 + r^4)^2 - 4 r^4 s^4 = 4 c^4 - 4 r^4 s^4 = 4 (c^4 - (r*s)^4)`!! Since `r, s` have the same parity (`r^4 + s^4 = 2 c^2` is even), `2 ∣ (s^4 - r^4)`, so `c^4 - (r*s)^4 = ((s^4 - r^4) / 2)^2`!! DIRECTLY CONTRADICTING `not_fermat_diff_42` when `r ≠ 0, s ≠ 0, r ≠ s`! What a 5-line gem!)"
+    },
+    {
+      "team": "Team 6E",
+      "preset": "opus",
+      "role": "No Magic Square of 4th Powers",
+      "file": "MagicSquared/Descent/MagicSquareOfFourthPowersImpossible.lean",
+      "prompt": "Import MagicSquared.Core.Basic, MagicSquared.Descent.FermatDiffFourth, Mathlib.Tactic.Ring.\nDefine `IsPosFourthPower (n : ℤ) : Prop := ∃ r : ℤ, 0 < r ∧ n = r ^ 4` and `AllPositiveFourthPowers (S : Square3x3) : Prop`.\nProve **`no_magic_square_of_fourth_powers`**:\n`¬ ∃ S : Square3x3, (∃ M : ℤ, IsMagicSum S M) ∧ AllDistinct S ∧ AllPositiveFourthPowers S`!\nAND generalize to **`no_magic_square_of_four_mul_powers`**: for every `k ≥ 1`, there is NO 3×3 magic square of 9 distinct positive `(4 * k)`-th powers! (Inline the 5-line identity `c^4 - (r*s)^4 = ((s^4 - r^4)/2)^2` from `r^4 + s^4 = 2 c^2` + `not_fermat_diff_42`, using `S.a00 = r^4, S.a22 = s^4, S.a11 = c^4` -> `r^4 + s^4 = 2*(c^2)^2`!)"
+    },
+    {
+      "team": "Team 6F",
+      "preset": "opus",
+      "role": "Squarefree Core >= 3 for Steps",
+      "file": "MagicSquared/Descent/SquarefreeCoreBounds.lean",
+      "prompt": "Import MagicSquared.Core.Basic, MagicSquared.Core.Lucas, MagicSquared.Descent.FermatDiffFourth, MagicSquared.Descent.NoDoubleSquareStep, Mathlib.Tactic.Ring.\nCombine `NoDoubleSquareStep` and the `not_fermat_diff_42` argument to prove that for EVERY step `d ∈ {u.natAbs, v.natAbs, (u+v).natAbs, (u-v).natAbs}` of a magic square of 9 distinct positive squares, `d` is neither a square `w^2` nor `2 * w^2`, hence `d` cannot be `1`, `2`, `4`, `8`, `9`, `16`, `18`, `25`, `32`, `36`, `49`, `50`, `64`, `72`, `81`, `98`, `100`, `121`, `128`, `144`, etc. (and in fact any odd prime factor of the squarefree part is ≥ 3, and on primitives `24 ∣ d` forces `d ≥ 120` or `d = 24 * m` with `m` non-square and `m ≠ 2 w^2`!)."
+    },
+    {
+      "team": "Team 6G",
+      "preset": "neon",
+      "role": "Minimum Entry 1 Edge-Only Constraint",
+      "file": "MagicSquared/Descent/MinimumEntryEdgeOnly.lean",
+      "prompt": "Import MagicSquared.Core.Basic, MagicSquared.Core.Lucas, MagicSquared.Core.EntryBounds, Mathlib.Tactic.Ring.\nProve that in any normalized `IsMagicSquareOfSquares (lucasSquare C u v)` (`0 < v < u`, `u ≠ 2*v`), `1` CANNOT equal the center or any corner entry (`C`, `C±u`, `C±v`), and if `1` appears in the square, it MUST be `C - u - v = 1` (an edge cell!) and forces `C + u + v = 2 * C - 1` (a Pell-type equation `z^2 - 2*c^2 = -1`)."
+    },
+    {
+      "team": "Team 6H",
+      "preset": "neon",
+      "role": "Pairwise Distinctness of All 8 Pythagorean Legs",
+      "file": "MagicSquared/Descent/NoSharedPythagoreanLeg.lean",
+      "prompt": "Import MagicSquared.Core.Basic, MagicSquared.Core.Pythagorean, Mathlib.Tactic.Ring.\nGiven two distinct pairs `(p₁, q₁)` and `(p₂, q₂)` with `0 < p₁ < q₁`, `0 < p₂ < q₂`, `p₁^2 + q₁^2 = c^2`, `p₂^2 + q₂^2 = c^2`, prove `{p₁, q₁} ∩ {p₂, q₂} = ∅`! Deduce that the 4 triangles from `four_pythagorean_triangles_of_magic` have **8 pairwise distinct positive integer legs** `[p₁, q₁, p₂, q₂, p₃, q₃, p₄, q₄].Nodup`!"
+    },
+    {
+      "team": "Team 6I",
+      "preset": "opus",
+      "role": "Non-Negative Squares Prime-Power Impossibility",
+      "file": "MagicSquared/Descent/NonNegativeSquaresPrimePower.lean",
+      "prompt": "Import MagicSquared.Core.Basic, MagicSquared.Core.Lucas, MagicSquared.Modular.Mod24, MagicSquared.Modular.PrimeMod4, MagicSquared.Modular.Ultrametric, Mathlib.NumberTheory.Zsqrtd.GaussianInt, Mathlib.NumberTheory.Padics.PadicVal.Basic, Mathlib.Tactic.Ring.\nDefine `AllNonNegSquares (S : Square3x3) : Prop := ∀ x ∈ S.toList, 0 ≤ x ∧ IsSquareInt x` and `IsMagicSquareOfNonNegSquares (S : Square3x3) : Prop := (∃ M, IsMagicSum S M) ∧ AllDistinct S ∧ AllNonNegSquares S`.\nProve that even allowing `0 = 0^2` as one of the 9 distinct entries, NO `S` with `IsMagicSquareOfNonNegSquares S` can have a prime-power center `S.a11 = ((p ^ k : ℕ) : ℤ) ^ 2` (hint: at most ONE of the 4 steps gives `x = 0`, which corresponds to the degenerate triangle `(0, c)` or `(c/√2, c/√2)` impossible for odd `c` — wait: if `0` is an entry, `c^2 + 0 = z^2`? No, `0 + z^2 = 2 * c^2` is IMPOSSIBLE for `c > 0` because `2` is not a rational square!! So `0` CANNOT appear at all in ANY `3×3` magic square of non-negative squares — prove `no_zero_entry_in_nonneg_magic_square` first, then deduce `IsMagicSquareOfNonNegSquares S ↔ IsMagicSquareOfSquares S`!!)."
+    },
+    {
+      "team": "Team 6J",
+      "preset": "neon",
+      "role": "Root Ratio & Cauchy-Schwarz Bounds",
+      "file": "MagicSquared/Descent/RootRatioBounds.lean",
+      "prompt": "Import MagicSquared.Core.Basic, MagicSquared.Core.Lucas, MagicSquared.Core.EntryBounds, Mathlib.Tactic.Ring, Mathlib.Tactic.Linarith.\nProve for any `R : RootSquare3x3` with `R.AllPos` and `IsMagicSquareOfSquares R.toSquare`:\n1. Every root satisfies `(R.r_ij : ℤ) ^ 2 < 2 * (R.r11 : ℤ) ^ 2`.\n2. Every opposite root pair satisfies `r₁^2 + r₂^2 = 2 * c^2`, hence `(r₁ + r₂)^2 < 4 * c^2`, so `r₁ + r₂ < 2 * c`.\n3. Sum of all 9 positive roots satisfies `∑ r_ij < 9 * c`!"
+    },
+    {
+      "team": "Team 6K",
+      "preset": "opus",
+      "role": "Rational Step-Ratio Obstructions",
+      "file": "MagicSquared/Descent/StepRatioObstructions.lean",
+      "prompt": "Import MagicSquared.Core.Basic, MagicSquared.Core.Lucas, MagicSquared.Descent.FermatDiffFourth, Mathlib.Tactic.Ring.\nProve impossibility of forbidden ratios between `u` and `v` in `IsMagicSquareOfSquares (lucasSquare C u v)` (`u/v ∈ {0, ±1, ±2, ±1/2}` via `distinct_lucas_iff`) AND prove that if `u = 2 * k * v` or `u = k * v` where `1, k, k+1, k-1` contain two squares or square-ratio pairs (e.g. `u = 4 * v` where `v` and `u = (2)^2 * v` force `E_{4v}` and `E_v`, or `u = 9 * v` forcing same curve `E_v` with two distinct `X = c^2`? Wait: for `u = 9*v`? `c^2 ± 9v` and `c^2 ± v`!), formalize the exact ratio theorems cleanly."
+    },
+    {
+      "team": "Team 6L",
+      "preset": "neon",
+      "role": "Coprime Center-Step GCD",
+      "file": "MagicSquared/Descent/CoprimeStepGCD.lean",
+      "prompt": "Import MagicSquared.Core.Basic, MagicSquared.Core.Lucas, MagicSquared.Core.Primitive, Mathlib.Data.Nat.GCD.Basic, Mathlib.Tactic.Ring.\nProve that in any primitive `R : RootSquare3x3` (`R.AllPos`, `R.IsPrimitive`, `IsMagicSquareOfSquares R.toSquare`) with `R.toSquare = lucasSquare C u v`, any prime `p` dividing `gcd C (gcd u v)` must divide all 9 entries of `R.toSquare`, hence divide all 9 roots, contradicting `R.IsPrimitive`! Deduce `Int.gcd C (Int.gcd u v) = 1`."
+    },
+    {
+      "team": "Team 5E",
+      "preset": "opus",
+      "role": "Six Homogeneous Quadrics Variety",
+      "file": "MagicSquared/Geometry/SixQuadricsVariety.lean",
+      "prompt": "Import MagicSquared.Core.Basic, MagicSquared.Core.Primitive, Mathlib.Tactic.Ring, Mathlib.Tactic.Linarith.\nDefine `SixQuadricsSystem (r00 r01 r02 r10 r11 r12 r20 r21 r22 : ℤ) : Prop` consisting of the 6 homogeneous degree-2 equations:\n`r00^2 + r22^2 = 2*r11^2`, `r02^2 + r20^2 = 2*r11^2`, `r01^2 + r21^2 = 2*r11^2`, `r10^2 + r12^2 = 2*r11^2`, `r00^2 + r01^2 + r02^2 = 3*r11^2`, `r00^2 + r10^2 + r20^2 = 3*r11^2`.\nProve **`isMagicSum_roots_iff_sixQuadrics`**: `IsMagicSum R.toSquare (3 * (R.r11 : ℤ)^2) ↔ SixQuadricsSystem ...`!"
+    },
+    {
+      "team": "Team 5F",
+      "preset": "neon",
+      "role": "Degenerate Lucas Classification",
+      "file": "MagicSquared/Geometry/DegenerateClassification.lean",
+      "prompt": "Import MagicSquared.Core.Basic, MagicSquared.Core.Lucas, Mathlib.Tactic.Ring.\nClassify all ways `AllDistinct (lucasSquare C u v)` can fail (`¬ AllDistinct`), proving the 8 explicit degenerate linear subfamilies (`u=0`, `v=0`, `u=v`, `u=-v`, `u=2v`, `u=-2v`, `v=2u`, `v=-2u`) and showing how `[[1,49,25],[49,25,1],[25,1,49]]` realizes the `u = 2*v` (`C=25, u=24, v=12` or similar — check exact `(C,u,v)`!) degenerate locus of 8/8 magic squares of positive squares."
+    },
+    {
+      "team": "Team 5G",
+      "preset": "neon",
+      "role": "Infinite Hourglass Family",
+      "file": "MagicSquared/Geometry/HourglassInfiniteFamily.lean",
+      "prompt": "Import MagicSquared.Core.Basic, Mathlib.Tactic.Ring.\nFormalize an infinite parametric family `hourglass (k : ℕ)` (or explicit distinct 7-square hourglass / double-diagonal+rows construction) proving infinitely many distinct 7-square magic configurations exist when two opposite edge entries are not required to be squares."
+    },
+    {
+      "team": "Team 5H",
+      "preset": "neon",
+      "role": "Infinite Central Cross Family",
+      "file": "MagicSquared/Geometry/CentralCrossInfiniteFamily.lean",
+      "prompt": "Import MagicSquared.Core.Basic, Mathlib.Tactic.Ring.\nProve infinitely many distinct positive 5-square central crosses `(c^2, c^2±u, c^2±v)` exist (using two distinct primitive Pythagorean triples `(a1, b1, c1)` and `(a2, b2, c2)` composed via Brahmagupta–Fibonacci to give `c = c1 * c2`, giving 2 distinct 3-APs of squares around `c^2` for infinitely many `c`!)."
+    },
+    {
+      "team": "Team 5I",
+      "preset": "neon",
+      "role": "Perimeter Sum Identities",
+      "file": "MagicSquared/Geometry/PerimeterSumIdentities.lean",
+      "prompt": "Import MagicSquared.Core.Basic, MagicSquared.Core.Lucas, Mathlib.Tactic.Ring, Mathlib.Tactic.Linarith.\nProve for any `S : Square3x3` with `IsMagicSum S M`: corner sum `S.a00 + S.a02 + S.a20 + S.a22 = 4 * S.a11`, edge sum `S.a01 + S.a10 + S.a12 + S.a21 = 4 * S.a11`, corner-square-vs-edge-square alternating identity, and knight's-move identity (`2 * S.a00 = S.a12 + S.a21`, `2 * S.a02 = S.a10 + S.a21`, etc.!)."
+    },
+    {
+      "team": "Team 5J",
+      "preset": "neon",
+      "role": "Antipodal Pair Characterization",
+      "file": "MagicSquared/Geometry/AntipodalPairs.lean",
+      "prompt": "Import MagicSquared.Core.Basic, Mathlib.Tactic.Linarith.\nProve **`isMagicSum_iff_antipodal_and_row0_col0`**: `IsMagicSum S (3 * S.a11)` holds iff all 4 antipodal pairs sum to `2 * S.a11` AND `S.a00 + S.a01 + S.a02 = 3 * S.a11` AND `S.a00 + S.a10 + S.a20 = 3 * S.a11`."
+    },
+    {
+      "team": "Team 8A",
+      "preset": "neon",
+      "role": "Parker Square Formalization",
+      "file": "MagicSquared/Literature/ParkerSquare.lean",
+      "prompt": "Import MagicSquared.Core.Basic, Mathlib.Tactic.NormNum.\nDefine `parkerSquare : Square3x3` (`[[29^2, 1^2, 47^2], [41^2, 37^2, 1^2], [23^2, 41^2, 29^2]]`), prove `AllPositiveSquares parkerSquare`, prove all 3 rows, 3 cols, and anti-diagonal sum to `3051` (7 of 8 lines), prove main diagonal sums to `4107 ≠ 3051`, and prove `¬ AllDistinct parkerSquare`."
+    },
+    {
+      "team": "Team 8B",
+      "preset": "neon",
+      "role": "Repeated 8-Line Magic Square Witness",
+      "file": "MagicSquared/Literature/RepeatedEightLines.lean",
+      "prompt": "Import MagicSquared.Core.Basic, Mathlib.Tactic.NormNum.\nDefine `repeatedEightLineSquare : Square3x3` (`[[1, 49, 25], [49, 25, 1], [25, 1, 49]]`), and prove **`exists_parker_like_square`**: `∃ S : Square3x3, (∃ M, IsMagicSum S M) ∧ AllPositiveSquares S` (proving `AllDistinct` is non-redundant!)."
+    },
+    {
+      "team": "Team 8C",
+      "preset": "neon",
+      "role": "Euler Semi-Magic 9-Distinct Squares Witness",
+      "file": "MagicSquared/Literature/EulerSemiMagic.lean",
+      "prompt": "Import MagicSquared.Core.Basic, Mathlib.Tactic.NormNum.\nDefine `eulerSemiMagicSquare : Square3x3` from `telemetry/search.json` (`[[16, 529, 2704], [1024, 1936, 289], [2209, 784, 256]]`), and prove **`exists_semi_magic_nine_distinct_pos_squares`**: `AllDistinct eulerSemiMagicSquare ∧ AllPositiveSquares eulerSemiMagicSquare` and all 3 rows and all 3 columns equal `3249` (proving the diagonal equations are non-redundant!)."
+    },
+    {
+      "team": "Team 8D",
+      "preset": "neon",
+      "role": "Sallows 7-of-8 Lines 9-Distinct Squares Witness",
+      "file": "MagicSquared/Literature/SallowsSevenLines.lean",
+      "prompt": "Import MagicSquared.Core.Basic, Mathlib.Tactic.NormNum.\nDefine `sevenOfEightLinesSquare : Square3x3` from `telemetry/search.json` (`[[5476, 16129, 4], [9409, 3364, 8836], [6724, 2116, 12769]]`), and prove **`exists_seven_of_eight_lines_magic_squares`**: `AllDistinct` and `AllPositiveSquares`, and 7 of the 8 lines (all 3 rows, all 3 cols, main diagonal `5476+3364+12769`) equal `21609` (only anti-diagonal `4+3364+6724 = 10092` differs) — proving the 8th line constraint is sharp!"
+    },
+    {
+      "team": "Team 8E",
+      "preset": "neon",
+      "role": "Bremner 7-of-9 Squares Magic Witness",
+      "file": "MagicSquared/Literature/BremnerSevenSquares.lean",
+      "prompt": "Import MagicSquared.Core.Basic, Mathlib.Tactic.NormNum.\nDefine `bremnerSevenSquares : Square3x3` from `telemetry/search.json` (`[[42025, 360721, 139129], [277729, 180625, 83521], [222121, 529, 319225]]`), and prove **`exists_seven_of_nine_squares_magic`**: `IsMagicSum bremnerSevenSquares 541875`, `AllDistinct bremnerSevenSquares`, all 9 entries `> 0`, and 7 of the 9 entries (`205^2, 373^2, 527^2, 425^2, 289^2, 23^2, 565^2`) are positive squares!"
+    },
+    {
+      "team": "Team 2U",
+      "preset": "neon",
+      "role": "ZMod 37 Local Analysis",
+      "file": "MagicSquared/Modular/Mod37.lean",
+      "prompt": "Import MagicSquared.Core.Basic, MagicSquared.Core.Lucas, Mathlib.Data.ZMod.Basic.\nTest in Python first `(C, u, v) ∈ (ZMod 37)^3` where all 9 Lucas entries are squares in `ZMod 37`. Formalize and prove via `decide` (or `native_decide`? Better: keep `ZMod 37` check fast by checking if `37 ∣ ...` or proving an exact survivor count/polynomial check in `< 5s` via `decide`! Benchmark `check_lean.py` so it finishes fast!)."
+    },
+    {
+      "team": "Team 2V",
+      "preset": "neon",
+      "role": "ZMod 41 Local Analysis",
+      "file": "MagicSquared/Modular/Mod41.lean",
+      "prompt": "Import MagicSquared.Core.Basic, MagicSquared.Core.Lucas, Mathlib.Data.ZMod.Basic.\nTest in Python first `(C, u, v) ∈ (ZMod 41)^3` where all 9 Lucas entries are squares in `ZMod 41`. Formalize and prove a fast `ZMod 41` theorem (e.g. `C = 0` classification or `C = 1` survivor classification via `decide` in `< 5s`!)."
+    },
+    {
+      "team": "Team 2W",
+      "preset": "neon",
+      "role": "ZMod 43 and 59 Root Exclusion",
+      "file": "MagicSquared/Modular/Mod43And59.lean",
+      "prompt": "Import MagicSquared.Core.Basic, MagicSquared.Core.Primitive, MagicSquared.Modular.PrimeThreeModEight, Mathlib.Tactic.NormNum.\nSpecialize `primitive_no_root_divisible_by_prime_three_mod_eight` to primes `3, 11, 19, 43, 59, 67, 83`, proving none of these primes divide any of the 9 roots of a primitive magic square of squares."
+    },
+    {
+      "team": "Team 4I",
+      "preset": "neon",
+      "role": "Elliptic Height Lower Bounds",
+      "file": "MagicSquared/Elliptic/HeightLowerBound.lean",
+      "prompt": "Import MagicSquared.Core.Basic, MagicSquared.Elliptic.CongruentCurve, MagicSquared.Gaussian.SingleSplitPrimeImpossibility.\nCombine `center_root_ge_65` with `magic_square_to_four_congruent_curves` to prove that the shared abscissa `X = c^2` on the 4 congruent curves satisfies `4225 ≤ X` (and positive height bounds on `|Y_k|`)."
+    },
+    {
+      "team": "Team 4J",
+      "preset": "opus",
+      "role": "Cross-Ratio & Four-Curve Pencil Invariants",
+      "file": "MagicSquared/Elliptic/CrossRatioInvariants.lean",
+      "prompt": "Import MagicSquared.Core.Basic, MagicSquared.Core.Lucas, Mathlib.Tactic.Ring.\nFormalize the 4 discriminant/branch invariants `d₁^2, d₂^2, d₃^2, d₄^2` (`u^2, v^2, (u+v)^2, (u-v)^2`), proving the algebraic identities `d₃^2 + d₄^2 = 2 * (d₁^2 + d₂^2)` (parallelogram law of steps!) and `(d₃^2 - d₄^2)^2 = 16 * d₁^2 * d₂^2` and proving all four `d_k^2` are pairwise distinct under `AllDistinct (lucasSquare C u v)`!"
+    }
+  ]
+}

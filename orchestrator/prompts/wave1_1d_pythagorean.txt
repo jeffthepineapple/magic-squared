@@ -1,0 +1,35 @@
+You are Team 1D (Four Pythagorean Triangles Equivalence — Opus) working in `/home/dill/.t3/projects/magic-squared`.
+You are a child subagent: do the work yourself and start no subagents.
+
+SHELL RULES (STRICTLY OBEY):
+- NEVER use `$(...)`, backticks, `<(...)`, `if`/`then`/`fi`, `for`/`while`/`case`, `[ ... ]`, `[[ ... ]]`, inline `VAR=val`, or `{a,b}`.
+- To check your Lean file, run:
+  `python3 orchestrator/check_lean.py MagicSquared/Core/Pythagorean.lean`
+  and `env PATH=/home/dill/.elan/bin:/usr/local/bin:/usr/bin:/bin /home/dill/.elan/bin/lake build MagicSquared.Core.Pythagorean`.
+
+OWNED FILE:
+- Only create/edit `MagicSquared/Core/Pythagorean.lean`. Do NOT edit `Basic.lean` or any other file.
+
+LEAN IMPORTS RULE:
+- NEVER write `import Mathlib`. Import `MagicSquared.Core.Basic` (and `MagicSquared.Core.Lucas` if needed, or keep self-contained over `Basic.lean`!) plus granular Mathlib imports (`Mathlib.Tactic.Ring`, `Mathlib.Tactic.Linarith`, `Mathlib.Tactic.Omega`).
+- First read `MagicSquared/Core/Basic.lean`.
+
+REQUIREMENTS FOR `MagicSquared/Core/Pythagorean.lean`:
+1. Prove the core 3-AP-of-squares parity & Pythagorean leg decomposition lemma:
+   `pythagorean_legs_of_three_ap_squares`:
+   Given `x c z : ℕ` with `0 < x`, `x < z`, `0 < c`, and `x ^ 2 + z ^ 2 = 2 * c ^ 2`:
+   - `x` and `z` have the same parity (`2 ∣ (z - x)` and `2 ∣ (z + x)`).
+   - Setting `p = (z - x) / 2` and `q = (z + x) / 2`, we have:
+     `0 < p`, `p < q`, `p ^ 2 + q ^ 2 = c ^ 2`, `z ^ 2 - c ^ 2 = 2 * p * q`, and `c ^ 2 - x ^ 2 = 2 * p * q`.
+2. Prove the converse `three_ap_squares_of_pythagorean_legs`:
+   Given `p q c : ℕ` with `0 < p`, `p < q`, and `p ^ 2 + q ^ 2 = c ^ 2`, setting `x = q - p` and `z = q + p` gives `0 < x`, `x < z`, `x ^ 2 + z ^ 2 = 2 * c ^ 2`, `z ^ 2 - c ^ 2 = 2 * p * q`, `c ^ 2 - x ^ 2 = 2 * p * q`.
+3. Prove uniqueness of `(p, q)` from `(c, step)` (`pythagorean_legs_unique_of_prod`):
+   If `p₁ ^ 2 + q₁ ^ 2 = c ^ 2`, `p₂ ^ 2 + q₂ ^ 2 = c ^ 2`, `0 < p₁ < q₁`, `0 < p₂ < q₂`, and `2 * p₁ * q₁ = 2 * p₂ * q₂`, then `p₁ = p₂ ∧ q₁ = q₂` (hint: `(q₁ + p₁)^2 = c^2 + 2 p₁ q₁ = c^2 + 2 p₂ q₂ = (q₂ + p₂)^2`, and `(q₁ - p₁)^2 = (q₂ - p₂)^2`!).
+4. Prove **`four_pythagorean_triangles_of_magic`**:
+   For any `S : Square3x3` with `IsMagicSquareOfSquares S` and center `S.a11 = (c : ℤ) ^ 2` (`0 < c`), there exist four pairs `(p₁, q₁), (p₂, q₂), (p₃, q₃), (p₄, q₄) : ℕ × ℕ` with:
+   - `0 < pₖ ∧ pₖ < qₖ` and `pₖ ^ 2 + qₖ ^ 2 = c ^ 2` for `k = 1, 2, 3, 4`
+   - pairwise distinct pairs (and pairwise distinct products `2 * pₖ * qₖ`)
+   - satisfying the area sum/difference identities:
+     `p₃ * q₃ = p₁ * q₁ + p₂ * q₂` AND `(p₄ * q₄ = p₁ * q₁ - p₂ * q₂ ∨ p₄ * q₄ = p₂ * q₂ - p₁ * q₁)` (or cleanly signed `u, v, u+v, u-v` steps!).
+
+Verify zero `sorry`/`admit` and `lake build MagicSquared.Core.Pythagorean` exits 0.

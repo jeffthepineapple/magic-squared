@@ -1,0 +1,181 @@
+{
+  "wave": 3,
+  "title": "Megawave 3 — 25 Parallel Subagents (Gaussian Factorization, Elliptic Curves, Geometry & Fermat Descent)",
+  "agents": [
+    {
+      "team": "Team 3A",
+      "preset": "opus",
+      "role": "Gaussian Int Units & First Quadrant",
+      "file": "MagicSquared/Gaussian/GaussianUnits.lean",
+      "prompt": "Import Mathlib.NumberTheory.Zsqrtd.GaussianInt, Mathlib.Tactic.Ring.\nProve:\n1. `gaussian_unit_norm_one (u : GaussianInt) : IsUnit u ↔ u.norm = 1` (or `u.norm.natAbs = 1`) and `gaussian_unit_cases (u : GaussianInt) (hu : IsUnit u) : u = 1 ∨ u = -1 ∨ u = ⟨0, 1⟩ ∨ u = ⟨0, -1⟩`.\n2. `gaussian_associated_pos_re_im`: if `0 < a`, `0 < b`, `a < b` and `0 < c`, `0 < d`, `c < d` and `Associated (⟨a, b⟩ : GaussianInt) ⟨c, d⟩` or `Associated (⟨a, b⟩ : GaussianInt) ⟨d, c⟩`, characterize the exact relation between `(a, b)` and `(c, d)` (specifically: `Associated ⟨a, b⟩ ⟨c, d⟩` with `0 < a, b, c, d` forces `a = c ∧ b = d`!)."
+    },
+    {
+      "team": "Team 3B",
+      "preset": "opus",
+      "role": "Gaussian Pure Power Coprimality",
+      "file": "MagicSquared/Gaussian/PurePowerCoprime.lean",
+      "prompt": "Import Mathlib.NumberTheory.Zsqrtd.GaussianInt, Mathlib.NumberTheory.SumTwoSquares, Mathlib.Tactic.Ring.\nProve:\nFor a prime `p : ℕ` (`Nat.Prime p`) with `p % 4 = 1`, let `π : GaussianInt` satisfy `π.norm = p` (which exists by `Nat.Prime.sq_add_sq`).\nProve:\n1. `gaussian_split_prime_not_dvd_two (π : GaussianInt) (hp : Nat.Prime p) (hp4 : p % 4 = 1) (hnorm : π.norm = p) : ¬ (π ∣ (2 : GaussianInt))`.\n2. `gaussian_split_prime_not_associated_star`: `¬ Associated π (star π)`.\n3. `gaussian_pow_parts_coprime`: for any `m : ℕ` (`m ≥ 1`), `(p : ℤ) ∣ ((π ^ m).re) → False` and `(p : ℤ) ∣ ((π ^ m).im) → False` (hint: if `p ∣ re` and `p ∣ im`, wait: `re^2 + im^2 = p^m`, so if `p ∣ re` then `p ∣ im`, hence `p ∣ (π ^ m)` in `ℤ[i]`, so `star π ∣ π ^ m`, impossible by unique factorization since `π` and `star π` are non-associated primes!)."
+    },
+    {
+      "team": "Team 3C",
+      "preset": "opus",
+      "role": "Prime-Power Center Impossibility",
+      "file": "MagicSquared/Gaussian/PrimePowerImpossibility.lean",
+      "prompt": "Import MagicSquared.Core.Basic, MagicSquared.Core.Lucas, MagicSquared.Core.Pythagorean, MagicSquared.Modular.Mod24, MagicSquared.Modular.PrimeMod4, MagicSquared.Modular.Ultrametric, Mathlib.NumberTheory.Zsqrtd.GaussianInt, Mathlib.NumberTheory.SumTwoSquares, Mathlib.NumberTheory.Padics.PadicVal.Basic, Mathlib.Tactic.Ring.\nProve **`no_magic_square_prime_power_center`**:\n`∀ (p k : ℕ), Nat.Prime p → ∀ S : Square3x3, IsMagicSquareOfSquares S → S.a11 ≠ ((p ^ k : ℕ) : ℤ) ^ 2`.\nStrategy:\n- Case `p = 2` or `p % 4 = 3`: by `four_pythagorean_triangles_of_magic`, there exist `x < z` with `x^2 + z^2 = 2 * (p^k)^2`; by induction on `k` + `even_center_dvd_legs` / `prime_three_mod_four_dvd_three_ap_legs`, only `x = z` solves `x^2 + z^2 = 2 * p^(2k)` in `ℕ`, contradicting `x < z`!\n- Case `p % 4 = 1`: split `p = π * star π` in `GaussianInt`; for any `0 < A < B` with `A^2 + B^2 = p^(2k)`, factor out `p^v` where `v = min (vp p A) (vp p B)` so `a^2 + b^2 = p^(2*(k-v))` has `p ∤ a` and `p ∤ b`; show `vp p (2*A*B) = 2*v` and `(a, b)` is uniquely determined by `k - v` via unique factorization in `ℤ[i]`; deduce `vp p (2*A*B)` is injective on the 4 triangles, contradicting `odd_prime_valuation_not_all_distinct`!"
+    },
+    {
+      "team": "Team 3D",
+      "preset": "opus",
+      "role": "Direct Prime Center Impossibility",
+      "file": "MagicSquared/Gaussian/PrimeCenterDirect.lean",
+      "prompt": "Import MagicSquared.Core.Basic, MagicSquared.Core.Pythagorean, Mathlib.NumberTheory.Zsqrtd.GaussianInt, Mathlib.Tactic.Ring.\nGive a direct, elementary proof (even without `Ultrametric`) of **`no_magic_square_prime_center`**:\nFor ANY prime `p : ℕ` (`Nat.Prime p`), there is NO `S : Square3x3` with `IsMagicSquareOfSquares S` and `S.a11 = (p : ℤ) ^ 2` (since `p^2 = A^2 + B^2` with `0 < A < B` has at most 1 solution, whereas `four_pythagorean_triangles_of_magic` requires 4 distinct solutions!)."
+    },
+    {
+      "team": "Team 3E",
+      "preset": "neon",
+      "role": "Minimum Four Pythagorean Representations",
+      "file": "MagicSquared/Gaussian/MinFourRepresentations.lean",
+      "prompt": "Import MagicSquared.Core.Basic, MagicSquared.Core.Pythagorean, Mathlib.Data.Finset.Card, Mathlib.Tactic.Ring.\nProve that for any `S : Square3x3` with `IsMagicSquareOfSquares S` and `S.a11 = (c : ℤ) ^ 2` (`0 < c`), there exists a `Finset (ℕ × ℕ)` of cardinality `≥ 4` of pairs `(p, q)` satisfying `0 < p ∧ p < q ∧ p ^ 2 + q ^ 2 = c ^ 2`, and deduce there exist at least 32 distinct nonzero integer points `(x, y) : ℤ × ℤ` (plus 4 axis points `(±c, 0), (0, ±c)`) on `x ^ 2 + y ^ 2 = c ^ 2`."
+    },
+    {
+      "team": "Team 3F",
+      "preset": "neon",
+      "role": "Inert Centers Forbid Any 3-AP",
+      "file": "MagicSquared/Gaussian/InertCenterNoAP.lean",
+      "prompt": "Import MagicSquared.Modular.Mod24, MagicSquared.Modular.PrimeMod4, Mathlib.Data.Nat.Prime.Basic, Mathlib.Tactic.Ring.\nProve **`inert_center_three_ap_trivial`**:\nIf `c : ℕ` has NO prime factor `p ≡ 1 (mod 4)` (every prime `p ∣ c` has `p = 2` or `p % 4 = 3`), and `x z : ℕ` satisfy `x ^ 2 + z ^ 2 = 2 * c ^ 2`, then `x = c ∧ z = c`! (By strong induction on `c`: if `c = 0`, `x = z = 0`; if `c = 1`, `x = z = 1`; if `c > 1`, pick prime `p ∣ c`, apply `even_center_dvd_legs` or `prime_three_mod_four_dvd_three_ap_legs`, divide by `p` and recurse!)"
+    },
+    {
+      "team": "Team 3G",
+      "preset": "neon",
+      "role": "Small Center Exclusions (1..4)",
+      "file": "MagicSquared/Gaussian/CenterOneImpossibility.lean",
+      "prompt": "Import MagicSquared.Core.Basic, MagicSquared.Core.Pythagorean.\nProve directly (elementary bounds without heavy imports) `no_magic_square_center_le_four`: if `IsMagicSquareOfSquares S` and `S.a11 = (c : ℤ) ^ 2` (`0 < c`), then `4 < c` (since `c ≤ 4` cannot have 4 distinct pairs `0 < p < q` with `p^2 + q^2 = c^2` — check directly by `omega` or `decide`!)."
+    },
+    {
+      "team": "Team 3H",
+      "preset": "neon",
+      "role": "Explicit Exclusion of c = 65",
+      "file": "MagicSquared/Gaussian/Center65Impossibility.lean",
+      "prompt": "Import MagicSquared.Core.Basic, MagicSquared.Core.Pythagorean.\nProve explicitly **`no_magic_square_center_65`**: there is NO `S : Square3x3` with `IsMagicSquareOfSquares S` and `S.a11 = 65 ^ 2` (since all pairs `0 < p < q` with `p^2 + q^2 = 65^2` are just `(16, 63), (25, 60), (33, 56), (39, 52)` whose area products `(p*q)` are `1008, 1500, 1848, 2028`, and NO 3 of `{1008, 1500, 1848, 2028}` satisfy `a + b = d`! Check all pairs `1 ≤ p < q < 65` via `decide`!)."
+    },
+    {
+      "team": "Team 3I",
+      "preset": "opus",
+      "role": "Two-Prime Area Composition Identities",
+      "file": "MagicSquared/Gaussian/TwoPrimeAreaIdentities.lean",
+      "prompt": "Import MagicSquared.Core.Basic, MagicSquared.Core.Pythagorean, Mathlib.Tactic.Ring, Mathlib.Tactic.Linarith.\nGiven two primitive Pythagorean triples `a₁^2 + b₁^2 = p^2` and `a₂^2 + b₂^2 = q^2` (over `ℤ`), define the four composed legs via Brahmagupta–Fibonacci:\n`P₁ = p * a₂, Q₁ = p * b₂` (imprimitive `p`-multiple),\n`P₂ = q * a₁, Q₂ = q * b₁` (imprimitive `q`-multiple),\n`P₃ = a₁*a₂ - b₁*b₂, Q₃ = a₁*b₂ + b₁*a₂`,\n`P₄ = a₁*a₂ + b₁*b₂, Q₄ = a₁*b₂ - b₁*a₂`.\nProve the exact polynomial identities:\n1. `Pₖ^2 + Qₖ^2 = (p * q)^2` for `k = 1, 2, 3, 4`.\n2. `P₃ * Q₃ + P₄ * Q₄ = 2 * a₁ * b₁ * (a₂^2 - b₂^2)` and `P₃ * Q₃ - P₄ * Q₄ = 2 * a₂ * b₂ * (a₁^2 - b₁^2)`.\n3. Prove the non-matching / rigidity identities relating `{|P₁ Q₁|, |P₂ Q₂|, |P₃ Q₃|, |P₄ Q₄|}`."
+    },
+    {
+      "team": "Team 3J",
+      "preset": "neon",
+      "role": "Brahmagupta-Fibonacci Leg Identities",
+      "file": "MagicSquared/Gaussian/BrahmaguptaFibonacci.lean",
+      "prompt": "Import Mathlib.Tactic.Ring.\nProve a comprehensive library of Brahmagupta–Fibonacci sum-of-two-squares identities over `ℤ`, including both signs `(a*c - b*d)^2 + (a*d + b*c)^2 = (a^2 + b^2)*(c^2 + d^2)` and `(a*c + b*d)^2 + (a*d - b*c)^2 = (a^2 + b^2)*(c^2 + d^2)`, area product identities `(a*c - b*d)*(a*d + b*c)` and `(a*c + b*d)*(a*d - b*c)`, and the 3-AP square identity `((q - p)^2 + (q + p)^2 = 2 * (p^2 + q^2))`."
+    },
+    {
+      "team": "Team 3K",
+      "preset": "neon",
+      "role": "Step Product Divisibility by 3,317,760",
+      "file": "MagicSquared/Gaussian/StepProductDivisor.lean",
+      "prompt": "Import MagicSquared.Core.Basic, MagicSquared.Core.Lucas, MagicSquared.Core.Primitive, MagicSquared.Modular.Mod24, MagicSquared.Modular.Mod5, MagicSquared.Modular.TwoAdicValuations, Mathlib.Tactic.Ring.\nCombine `twenty_four_dvd_steps`, `five_dvd_step_prod`, and `eight_thousand_one_hundred_ninety_two_dvd_step_prod_lucas` (note `MagicSquared/Modular/TwoAdicValuations.lean` defines `eight_thousand_one_hundred_ninety_two_dvd_step_prod_lucas`) to prove **`step_prod_divisible_by_3317760`**:\nIn every primitive magic square of squares `R` with `R.toSquare = lucasSquare C u v`, **`(3317760 : ℤ) ∣ u * v * (u + v) * (u - v)`** (`2^13 * 3^4 * 5 = 3317760`)!\n(Verify `Nat.Coprime 8192 81`, `Nat.Coprime (8192 * 81) 5`, and combine divisibilities via `Int.lcm` / `IsCoprime.mul_dvd`!)."
+    },
+    {
+      "team": "Team 4A",
+      "preset": "opus",
+      "role": "Congruent Number Elliptic Curve Equivalence",
+      "file": "MagicSquared/Elliptic/CongruentCurve.lean",
+      "prompt": "Import MagicSquared.Core.Basic, MagicSquared.Core.Lucas, Mathlib.Tactic.Ring, Mathlib.Tactic.Linarith, Mathlib.Tactic.FieldSimp.\nProve:\n1. Define `OnCongruentCurve (d X Y : ℤ) : Prop := Y ^ 2 = X ^ 3 - d ^ 2 * X` and `IsNonTwoTorsionPoint (d X Y : ℤ) : Prop := OnCongruentCurve d X Y ∧ Y ≠ 0`.\n2. `three_ap_squares_to_congruent_curve`: if `0 < x`, `0 < c`, `0 < z`, `d ≠ 0`, `c^2 - x^2 = d`, `z^2 - c^2 = d`, then `IsNonTwoTorsionPoint d (c^2) (c * x * z)`.\n3. **`magic_square_to_four_congruent_curves`**: any `S` with `IsMagicSquareOfSquares S` and `S = lucasSquare (c^2) u v` (`0 < c`) yields non-2-torsion integral points sharing the **exact same abscissa `X = c^2`** on ALL FOUR curves `E_u, E_v, E_{u+v}, E_{u-v}`!\n4. Over `ℚ`, define `OnCongruentCurveRat (d X Y : ℚ) : Prop := Y ^ 2 = X ^ 3 - d ^ 2 * X` and prove `congruent_curve_rat_to_three_ap`: any `(X, Y) : ℚ × ℚ` with `Y ≠ 0` and `OnCongruentCurveRat d X Y` yields rational 3-AP of squares `((d*X/Y - (X^2-d^2)/(2*Y))^2, ((X^2+d^2)/(2*Y))^2, ((X^2-d^2)/(2*Y) + d*X/Y)^2)` with step `d`!"
+    },
+    {
+      "team": "Team 4B",
+      "preset": "neon",
+      "role": "Elliptic Curve 2-Torsion Classification",
+      "file": "MagicSquared/Elliptic/TwoTorsion.lean",
+      "prompt": "Import MagicSquared.Core.Basic, Mathlib.Tactic.Ring.\nOn `E_d : Y ^ 2 = X ^ 3 - d ^ 2 * X` (`d ≠ 0`), classify all points with `Y = 0`: `X ^ 3 - d ^ 2 * X = 0 ↔ X = 0 ∨ X = d ∨ X = -d`, and prove that when `X = c^2` (`c > 0`) comes from a 3-AP of positive squares, `X ≠ 0`, `X ≠ d`, `X ≠ -d`, hence `Y ≠ 0`."
+    },
+    {
+      "team": "Team 4C",
+      "preset": "neon",
+      "role": "Elliptic Curve Quadratic Scaling",
+      "file": "MagicSquared/Elliptic/CurveScaling.lean",
+      "prompt": "Import Mathlib.Tactic.Ring.\nProve the scaling isomorphism `(X, Y)` on `E_d : Y^2 = X^3 - d^2 * X` iff `(k^2 * X, k^3 * Y)` on `E_{k*d}` (wait: check `E_{k^2 * d}`! `(k^3 Y)^2 = k^6 Y^2 = k^6 (X^3 - d^2 X) = (k^2 X)^3 - (k^2 d)^2 (k^2 X)` — YES, `E_{k^2 * d}`!) over `ℤ` and `ℚ`."
+    },
+    {
+      "team": "Team 4D",
+      "preset": "opus",
+      "role": "Bachet-Fermat Duplication Formula",
+      "file": "MagicSquared/Elliptic/DuplicationFormula.lean",
+      "prompt": "Import Mathlib.Tactic.Ring, Mathlib.Tactic.FieldSimp.\nProve over `ℚ` that for any `(X, Y)` on `E_d : Y^2 = X^3 - d^2 * X` with `Y ≠ 0`, the tangent-chord point-doubling abscissa formula:\n`let X2 := (X^2 + d^2)^2 / (4 * Y^2)`\n`let Y2 := ((X^2 + d^2) * (X^4 - 6*d^2*X^2 + d^4)) / (8 * Y^3)` (wait: verify exact `Y2` sign & formula in Python/Lean `ring` first! Note `(3 X^2 - d^2)^2 / (4 Y^2) - 2 X = (X^2 + d^2)^2 / (4 Y^2)`!) satisfies `Y2 ^ 2 = X2 ^ 3 - d ^ 2 * X2` AND `X2` is ALWAYS a rational square!"
+    },
+    {
+      "team": "Team 4E",
+      "preset": "opus",
+      "role": "Homogeneous 2-Covering Space",
+      "file": "MagicSquared/Elliptic/HomogeneousTwoCover.lean",
+      "prompt": "Import Mathlib.Tactic.Ring.\nFormalize the 2-covering system `α^2 - d = β^2`, `α^2 + d = γ^2` over `ℤ` and `ℚ`, proving the explicit algebraic map `(α, β, γ) ↦ (X = α^2, Y = α * β * γ)` onto `Y^2 = X^3 - d^2 * X` and proving that a magic square of squares corresponds to a simultaneous solution of FOUR coupled 2-coverings with shared `α = c`."
+    },
+    {
+      "team": "Team 4F",
+      "preset": "neon",
+      "role": "Linked Genus-5 Curve Elimination",
+      "file": "MagicSquared/Elliptic/LinkedGenusFiveSystem.lean",
+      "prompt": "Import MagicSquared.Core.Basic, MagicSquared.Core.Lucas, Mathlib.Tactic.Ring.\nProve the center-elimination identities across the 4 elliptic curves: eliminating `c^2` from `y₁^2 = c^6 - u^2 c^2`, `y₂^2 = c^6 - v^2 c^2`, `y₃^2 = c^6 - (u+v)^2 c^2`, `y₄^2 = c^6 - (u-v)^2 c^2` and linking `(x_k, z_k)` pairwise differences (`z₁^2 - x₁^2 = 2u`, etc., `x₁^2 + z₁^2 = x₂^2 + z₂^2 = x₃^2 + z₃^2 = x₄^2 + z₄^2`)."
+    },
+    {
+      "team": "Team 4G",
+      "preset": "neon",
+      "role": "Four-Triangle Area Product Identity",
+      "file": "MagicSquared/Elliptic/AreaProductIdentity.lean",
+      "prompt": "Import MagicSquared.Core.Basic, MagicSquared.Core.Pythagorean, Mathlib.Tactic.Ring.\nProve `16 * (p₁ * q₁) * (p₂ * q₂) * (p₃ * q₃) * (p₄ * q₄) = u * v * (u + v) * (u - v)` (up to absolute value / signs) and link it to the product of the four `Y`-coordinates on the elliptic curves."
+    },
+    {
+      "team": "Team 5A",
+      "preset": "opus",
+      "role": "Benson-Jacoby No Bimagic 3x3 Theorem",
+      "file": "MagicSquared/Geometry/NoBimagic3x3.lean",
+      "prompt": "Import MagicSquared.Core.Basic, MagicSquared.Core.Lucas, Mathlib.Tactic.Ring, Mathlib.Tactic.Linarith.\nDefine `IsBimagicSum (S : Square3x3) (M M2 : ℤ) : Prop := IsMagicSum S M ∧ (S.a00^2+S.a01^2+S.a02^2 = M2 ∧ ... all 8 lines sum of squares = M2)`.\nProve **`no_distinct_3x3_bimagic_square`**:\nThere exists NO `S : Square3x3` with `AllDistinct S` and `∃ M M2, IsBimagicSum S M M2`!\n(Proof is an extraordinary 10-line algebra miracle on `lucasSquare C u v`: Row 0 sq sum - Row 1 sq sum = `(C-u)^2 + (C+u+v)^2 + (C-v)^2 - ((C+u-v)^2 + C^2 + (C-u+v)^2) = 6 * u * v`! Wait: check the exact polynomial difference! If all rows/cols have equal sum of squares, `u * v = 0` or `u^2 = v^2` etc., which directly contradicts `distinct_lucas_iff`! Check the exact identity by algebra!)"
+    },
+    {
+      "team": "Team 5B",
+      "preset": "neon",
+      "role": "Multiplicative Magic Square of Distinct Squares",
+      "file": "MagicSquared/Geometry/MultiplicativeMagicSquares.lean",
+      "prompt": "Import MagicSquared.Core.Basic, Mathlib.Tactic.NormNum.\nDefine `IsMultMagicProduct (S : Square3x3) (P : ℤ) : Prop` (all 3 rows, 3 cols, 2 diagonals have product `P`).\nProve **`exists_multiplicative_magic_nine_distinct_pos_squares`**:\nConstruct an explicit `Square3x3` of **9 strictly distinct positive perfect squares** where ALL 8 line products equal `P`! (Hint: take any 3×3 normal magic square shifted to positive integers `[a_ij]` — e.g. Lo Shu `[[4,9,2],[3,5,7],[8,1,6]]` — and map `x ↦ (2 ^ x) ^ 2 = 4 ^ x`! Every line sum in Lo Shu is `15`, so every line product is `4^15 = 2^30`, and `4^1, 4^2, ..., 4^9` are 9 strictly distinct positive squares! Verify with `norm_num` / `decide`!)"
+    },
+    {
+      "team": "Team 5C",
+      "preset": "neon",
+      "role": "Four Center Lines Solved Witness",
+      "file": "MagicSquared/Geometry/FourCenterLinesSolved.lean",
+      "prompt": "Import MagicSquared.Core.Basic, Mathlib.Tactic.NormNum.\nProve **`exists_four_center_lines_nine_distinct_pos_squares`**:\nConstruct an explicit `Square3x3` with `AllDistinct S ∧ AllPositiveSquares S` centered at `65^2 = 4225` where Row 1, Col 1, Main Diag, and Anti-Diag ALL sum to `3 * 65^2 = 12675`! (Use the 4 representations of `65^2`: `16^2+63^2`, `25^2+60^2`, `33^2+56^2`, `39^2+52^2`, giving the 4 symmetric 3-AP pairs around `65^2`: `(47^2, 65^2, 79^2)`, `(35^2, 65^2, 85^2)`, `(23^2, 65^2, 89^2)`, `(13^2, 65^2, 91^2)` — verify all 9 entries are distinct positive squares and all 4 center lines sum to `12675`!)"
+    },
+    {
+      "team": "Team 5D",
+      "preset": "neon",
+      "role": "Lo Shu & Normal 3x3 Classification",
+      "file": "MagicSquared/Geometry/LoShuUniqueness.lean",
+      "prompt": "Import MagicSquared.Core.Basic, MagicSquared.Core.Lucas, Mathlib.Tactic.NormNum.\nFormalize the Lo Shu square `[[4, 9, 2], [3, 5, 7], [8, 1, 6]]`, prove it satisfies `IsMagicSum loShu 15` and `AllDistinct loShu`, and prove that in ANY `Square3x3` whose entries are a permutation of `[1..9]` with `IsMagicSum`, the center MUST be `5` (`S.a11 = 5`) and the magic sum MUST be `15`."
+    },
+    {
+      "team": "Team 6A",
+      "preset": "opus",
+      "role": "Fermat Difference of Fourth Powers",
+      "file": "MagicSquared/Descent/FermatDiffFourth.lean",
+      "prompt": "Import Mathlib.NumberTheory.FLT.Four, Mathlib.Tactic.Ring.\nProve **`not_fermat_diff_42`**:\n`∀ a b c : ℤ, a ≠ 0 → b ≠ 0 → c ≠ 0 → a ^ 4 - b ^ 4 ≠ c ^ 2`!\nNote: Check if `Mathlib.NumberTheory.FLT.Four` (`Fermat42.not_minimal` or `not_fermat_42`) gives `x^4 + y^4 ≠ z^2`. Wait: how do you deduce `a^4 - b^4 ≠ c^2` from `x^4 + y^4 ≠ z^2` OR by Fermat descent in `ℕ`?\nWait: `a^4 - b^4 = c^2` is equivalent to `(a^2)^2 = (b^2)^2 + c^2` (a Pythagorean triple `(b^2, c, a^2)`!). In fact, `(a^2)^2 - (b^2)^2 = c^2`: if `a^4 - b^4 = c^2` with `gcd(a, b) = 1`: if `a, b` both odd, `a^4 - b^4 ≡ 0 (mod 16)`? Wait: if `b` even, `(a^2 - b^2)(a^2 + b^2) = c^2` with `gcd = 1`, so `a^2 - b^2 = u^2` and `a^2 + b^2 = v^2`... wait: `u^2 + v^2 = 2 a^2` and `v^2 - u^2 = 2 b^2`! Look: `(v+u)/2` and `(v-u)/2`: `((v+u)/2)^2 + ((v-u)/2)^2 = a^2` AND `((v+u)/2) * ((v-u)/2) = b^2 / 2`! Or look at `((v^2 - u^2)/2)^2`: `2 * ((v+u)/2)^2 ...` wait: `(v+u)/2 * (v-u)/2 * 2 = b^2`? No: `v^2 - u^2 = 2 b^2`, so `((v+u)/2) * ((v-u)/2) = (b/2)^2 * 2` — wait: if `b` is even, `b = 2 m`, so `((v+u)/2) * ((v-u)/2) = 2 m^2`! One factor is `2 r^2` and the other is `s^2` -> `(2 r^2)^2 + (s^2)^2 = a^2`? NO, `4 r^4 + s^4 = a^2`, wait: `(2 r^2) = 2 x y`... Actually, `a^4 - b^4 = c^2` -> if `a` odd, `b` even: `(a^2 - b^2) = u^2, a^2 + b^2 = v^2` -> `v^2 - u^2 = 2 b^2`, `u^2 + v^2 = 2 a^2`. Wait: if `a` even, `b` odd: `a^4 - b^4 ≡ -1 ≡ 3 (mod 4)`, impossible as `c^2`! If `a, b` both odd: `a^4 - b^4 ≡ 1 - 1 ≡ 0 (mod 8)` -> `c` even, `a^2 + b^2 ≡ 2 (mod 4)`, so `gcd(a^2 - b^2, a^2 + b^2) = 2`, hence `a^2 + b^2 = 2 v^2` and `a^2 - b^2 = 2 u^2` -> `a^2 = v^2 + u^2` and `b^2 = v^2 - u^2` -> `u^4 + ...` wait: `a^2 b^2 = v^4 - u^4` with `v < a`! Infinite descent on `a.natAbs` in ~40 lines!! Even cleaner: check `Mathlib.NumberTheory.FLT.Four` first (`rg` showed `Fermat42` inside it!) and write a clean, self-contained well-founded induction on `a.natAbs` for `a^4 - b^4 = c^2` (`a, b, c > 0`)!"
+    },
+    {
+      "team": "Team 6C",
+      "preset": "opus",
+      "role": "No Double-Square Step (FLT4)",
+      "file": "MagicSquared/Descent/NoDoubleSquareStep.lean",
+      "prompt": "Import MagicSquared.Core.Basic, MagicSquared.Core.Lucas, MagicSquared.Core.Pythagorean, Mathlib.NumberTheory.FLT.Four, Mathlib.Data.Nat.GCD.Basic, Mathlib.Tactic.Ring.\nProve **`no_step_is_double_square`**:\nIn ANY `S : Square3x3` with `IsMagicSquareOfSquares S` and `S = lucasSquare C u v`, NONE of `u.natAbs`, `v.natAbs`, `(u+v).natAbs`, `(u-v).natAbs` can equal `2 * w ^ 2` for any `w : ℕ`!\n(Proof: By `four_pythagorean_triangles_of_magic`, the step corresponds to `0 < p < q` with `p^2 + q^2 = c^2` and `2 * p * q = 2 * w^2`, i.e., `p * q = w^2`. Divide by `g = Nat.gcd p q` (`p = g * p'`, `q = g * q'`): then `p'^2 + q'^2 = (c/g)^2` and `p' * q' = (w/g)^2` with `Nat.Coprime p' q'`. By `Nat.coprime_mul_eq_sq` / `Int.sq_of_gcd_eq_one`, `p' = a^2` and `q' = b^2` (`a, b ≠ 0`), giving `a^4 + b^4 = (c/g)^2`, DIRECTLY contradicting `not_fermat_42` from `Mathlib.NumberTheory.FLT.Four`!)"
+    },
+    {
+      "team": "Team 7A",
+      "preset": "opus",
+      "role": "Soundness of Bounded Center Checker",
+      "file": "MagicSquared/Certificates/CheckerSoundness.lean",
+      "prompt": "Import MagicSquared.Core.Basic, MagicSquared.Core.Pythagorean, MagicSquared.Modular.Mod24, Mathlib.Data.Nat.Sqrt, Mathlib.Tactic.Ring.\nWrite a fast, kernel-friendly computable checker `checkCenterCandidate (c : ℕ) : Bool`:\n- Immediately return `false` if `c < 65` or `c % 4 ≠ 1` or `c % 3 = 0`.\n- Otherwise collect all `p ∈ [1 .. c]` (more precisely `p` with `2 * p^2 < c^2`, using `Nat.sqrt` on `c^2 - p^2`) where `p^2 + q^2 = c^2` and `12 ∣ p * q` (since `24 ∣ 2*p*q` on primitives!). Let `areas` be the list of `p * q`.\n- Return `true` iff there exist `a₁ ∈ areas`, `a₂ ∈ areas`, `a₃ ∈ areas`, `a₄ ∈ areas` with `a₁ < a₂` (or distinct) and `a₃ = a₁ + a₂` and `a₄ = a₂ - a₁` (or `a₁ - a₂`).\nProve **`checkCenterCandidate_sound`**:\nIf `R : RootSquare3x3` satisfies `R.AllPos`, `R.IsPrimitive`, `IsMagicSquareOfSquares R.toSquare`, and `R.r11 = c`, and `65 ≤ c` and `c % 4 = 1`, then `checkCenterCandidate c = true`! (So if `checkCenterCandidate c = false`, NO primitive magic square of squares can have center root `c`!)"
+    }
+  ]
+}

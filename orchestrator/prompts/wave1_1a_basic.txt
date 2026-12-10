@@ -1,0 +1,34 @@
+You are Team 1A (Core Foundations) working in `/home/dill/.t3/projects/magic-squared`.
+You are a child subagent: do the work yourself and start no subagents.
+
+SHELL RULES (STRICTLY OBEY):
+- NEVER use `$(...)`, backticks, `<(...)`, `if`/`then`/`fi`, `for`/`while`/`case`, `[ ... ]`, `[[ ... ]]`, inline `VAR=val`, or `{a,b}`.
+- To check your Lean file, run: `python3 orchestrator/check_lean.py MagicSquared/Core/Basic.lean`
+
+OWNED FILE:
+- Only create/edit `MagicSquared/Core/Basic.lean`. Do NOT edit any other file.
+
+LEAN IMPORTS RULE:
+- NEVER write `import Mathlib`. Use only granular imports such as:
+  `import Mathlib.Tactic.Ring`
+  `import Mathlib.Tactic.Linarith`
+  `import Mathlib.Tactic.NormNum`
+  `import Mathlib.Data.Fin.VecNotation`
+  `import Mathlib.Algebra.BigOperators.Fin`
+
+REQUIREMENTS FOR `MagicSquared/Core/Basic.lean`:
+1. Define `structure Square3x3 where` with 9 fields `a00 a01 a02 a10 a11 a12 a20 a21 a22 : ℤ` (deriving `DecidableEq`, `Repr`).
+2. Define `Square3x3.entry (S : Square3x3) (i j : Fin 3) : ℤ` and `Square3x3.toList (S : Square3x3) : List ℤ := [S.a00, S.a01, S.a02, S.a10, S.a11, S.a12, S.a20, S.a21, S.a22]`.
+3. Define `IsMagicSum (S : Square3x3) (M : ℤ) : Prop` requiring all 3 rows, 3 columns, and 2 main diagonals sum to `M`:
+   - rows: `a00+a01+a02 = M`, `a10+a11+a12 = M`, `a20+a21+a22 = M`
+   - cols: `a00+a10+a20 = M`, `a01+a11+a21 = M`, `a02+a12+a22 = M`
+   - diags: `a00+a11+a22 = M`, `a02+a11+a20 = M`
+4. ALSO define the standard `Fin 3` universal formulation `IsMagicSumFin (S : Square3x3) (M : ℤ) : Prop` using `∑ j : Fin 3, S.entry i j = M`, `∑ i : Fin 3, S.entry i j = M`, `∑ i : Fin 3, S.entry i i = M`, `∑ i : Fin 3, S.entry i ⟨2 - i.1, by omega⟩ = M`, and prove `isMagicSum_iff_isMagicSumFin : IsMagicSum S M ↔ IsMagicSumFin S M` so the definition is beyond reproach!
+5. Define `AllDistinct (S : Square3x3) : Prop := S.toList.Nodup` AND `AllPositiveSquares (S : Square3x3) : Prop` (every one of the 9 entries satisfies `∃ r : ℤ, 0 < r ∧ entry = r ^ 2`, or equivalently `0 < entry ∧ ∃ r : ℤ, entry = r ^ 2`). Also define `IsSquareInt (n : ℤ) : Prop := ∃ r : ℤ, n = r ^ 2` and `IsPosSquare (n : ℤ) : Prop := 0 < n ∧ IsSquareInt n`.
+6. Define `IsMagicSquareOfSquares (S : Square3x3) : Prop := (∃ M : ℤ, IsMagicSum S M) ∧ AllDistinct S ∧ AllPositiveSquares S`.
+7. Prove `magic_sum_eq_three_center (S : Square3x3) (M : ℤ) (h : IsMagicSum S M) : M = 3 * S.a11`.
+8. Define `D4` symmetries on `Square3x3`: `rot90`, `reflectH`, `reflectV`, `transpose` (e.g. `rot90` sends `(i,j)` appropriately so `a00' = a20`, `a01' = a10`, `a02' = a00`, `a10' = a21`, `a11' = a11`, `a12' = a01`, `a20' = a22`, `a21' = a12`, `a22' = a02`) and prove `rot90_preserves_magic`, `reflectH_preserves_magic`, `transpose_preserves_magic` (all preserving `IsMagicSquareOfSquares`).
+
+VERIFY:
+Run `python3 orchestrator/check_lean.py MagicSquared/Core/Basic.lean` and ensure exit code 0 with zero `sorry`/`admit`. Also run `env PATH=/home/dill/.elan/bin:/usr/local/bin:/usr/bin:/bin /home/dill/.elan/bin/lake build MagicSquared.Core.Basic` to compile `.olean`.
+Report exact theorem names proved and command outputs.

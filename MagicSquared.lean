@@ -1,0 +1,1 @@
+import MagicSquared.Core.Smoke

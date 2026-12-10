@@ -1,0 +1,44 @@
+You are Team 3D (Two-Prime Gaussian Structure & Restricted Descent — Opus) working in `/home/dill/.t3/projects/magic-squared`.
+You are a child subagent: do the work yourself and start no subagents.
+
+SHELL RULES (STRICTLY OBEY):
+- NEVER use `$(...)`, backticks, `<(...)`, `if`/`then`/`fi`, `for`/`while`/`case`, `[ ... ]`, `[[ ... ]]`, inline `VAR=val`, or `{a,b}`.
+- To check your Lean file, run:
+  `python3 orchestrator/check_lean.py MagicSquared/Gaussian/TwoPrimesAndDescent.lean`
+  and `env PATH=/home/dill/.elan/bin:/usr/local/bin:/usr/bin:/bin /home/dill/.elan/bin/lake build MagicSquared.Gaussian.TwoPrimesAndDescent`.
+
+OWNED FILE:
+- Only create/edit `MagicSquared/Gaussian/TwoPrimesAndDescent.lean`. Do NOT edit any other file.
+
+LEAN IMPORTS RULE:
+- NEVER write `import Mathlib`. Import `MagicSquared.Core.Basic`, `MagicSquared.Core.Lucas`, `MagicSquared.Core.Pythagorean`, `MagicSquared.Modular.Ultrametric`, `MagicSquared.Gaussian.PrimePowerImpossibility` plus granular Mathlib imports:
+  `import Mathlib.NumberTheory.FLT.Four` (`not_fermat_42 : a ^ 4 + b ^ 4 ≠ c ^ 2`)
+  `import Mathlib.NumberTheory.Zsqrtd.GaussianInt`
+  `import Mathlib.NumberTheory.Padics.PadicVal.Basic`
+  `import Mathlib.Tactic.Ring`
+  `import Mathlib.Tactic.Omega`
+
+MATHEMATICAL GOALS:
+1. **Two-Prime Valuation Rigidity (`two_prime_pq_valuation_rigidity`)**:
+   Suppose `S` is a magic square of 9 distinct positive squares whose center root is `c = p * q` with `p ≠ q` distinct primes `≡ 1 (mod 4)`.
+   Using `odd_prime_valuation_three_min` from `Ultrametric.lean`, prove that for BOTH `p` and `q`, the 4-tuple `[vp p u, vp p v, vp p (u+v), vp p (u-v)]` has minimum occuring ≥ 3 times (and in particular, at least 3 of the 4 Pythagorean representations `(p_k, q_k)` of `(p * q)^2` have `p ∤ p_k * q_k` —wait: for `c = p * q`, ALL representations of `(p * q)^2` in `ℤ[i]` correspond to `(π_p)^2 (π_q)^2`, `(π_p)^2 (star π_q)^2`, `p * (π_q)^2`, `q * (π_p)^2`! So there are literally ONLY **4** positive representations of `(p*q)^2` total, and TWO of them have `p ∣ p_k * q_k`? Wait: `p * (π_q)^2` has `v_p = 2` and `v_q = 0`; `q * (π_p)^2` has `v_p = 0` and `v_q = 2`; and the two primitive ones `(π_p)^2 (π_q)^2` and `(π_p)^2 (star π_q)^2` have `v_p = 0, v_q = 0`!
+   LOOK AT THAT: `v_p` across ALL 4 representations is `{0, 0, 0, 2}` and `v_q` is `{0, 0, 0, 2}` — BOTH are `{0,0,0,2}`! That explains WHY `c = p*q` is the minimal possible 2-prime candidate!)
+   Prove **`pq_has_at_most_four_pythagorean_reps`** or prove **`two_prime_squarefree_requires_both_imprimitive_reps`**: in any magic square with center `p * q`, BOTH `p`-divisible and `q`-divisible representations MUST be used among the 4 triangles, AND the two primitive representations must yield the other two steps!
+2. **Unconditional FLT4 Impossibility of Square-Ratio / Orthogonal-Square Subfamilies (`no_magic_square_flt4_subfamilies`)**:
+   Using Mathlib's `not_fermat_42` (`∀ a b c : ℤ, a ≠ 0 → b ≠ 0 → a ^ 4 + b ^ 4 ≠ c ^ 2`):
+   Notice that if in `lucasSquare C u v`, ANY two opposite-or-adjacent steps force `x^4 + y^4 = z^2` or `x^4 - y^4 = z^2` (note: in `Four.lean`, check if `a^4 - b^4 = c^2` is impossible too — wait: `x^4 - y^4 = z^2` has NO non-trivial solution by Fermat's right-triangle theorem, which is ALREADY proved inside `Mathlib.NumberTheory.FLT.Four`! Let's check or derive `a^4 - b^4 ≠ c^2` from `Fermat42` or prove it cleanly! Wait: if `c^2 = a^2 + b^2` AND `a * b = 2 * d^2` or `(c^2 - u) * (c^2 + u) = w^2` with `c^2 - u = x^2, c^2 + u = z^2`: wait — `x^4 + z^4 = 2 * c^4`? No, `(x^2 + z^2)/2 = c^2`, wait: if `x = r^2` and `z = s^2`, i.e., **fourth powers** on a 3-AP `(r^4, c^2, s^4)` (`r^4 + s^4 = 2 * c^2`)! Wait: is `r^4 + s^4 = 2 * c^2` possible? Yes, `r=1, s=1, c=1`, AND `r=1, s=7, c=5`? No: `1 + 2401 = 2402 = 2 * 1201` (not square), wait: `r^4 + s^4 = 2 * c^2` IS impossible for `0 < r < s`! Wait: check `r^4 + s^4 = 2 c^2`: Euler proved `r^4 + s^4 = 2 c^2` has ONLY `r = ±s`! And what about `u = v`? Impossible by distinctness. What about `C - u = A^2, C + u = B^2, C = c^2` where `u` itself is a square or `2 * u` is a square, i.e., **if `u = w^2` AND `c^2 - u = x^2` AND `c^2 + u = z^2`**, then `x^2 + w^2 = c^2` and `c^2 + w^2 = z^2`, so `x^2, c^2, z^2` are squares in AP with square common difference `w^2` -> `x^2 z^2 = c^4 - w^4`, i.e., **`c^4 - w^4 = (x*z)^2`** -> IMPOSSIBLE by Fermat's right-triangle theorem (`not_fermat_42` gives `a^4 + b^4 ≠ c^2`, wait: from `c^4 - w^4 = (xz)^2` wait: `c^2 + w^2 = z^2`, `c^2 - w^2 = x^2`! Since `gcd(x, z)` can be divided out, `(z^2)^2 - (x^2)^2 = ...` wait: `(z + x)/2` and `(z - x)/2`: if `x^2 + w^2 = c^2` and `c^2 + w^2 = z^2` with `x, c, z, w > 0`, that's literally Fermat's theorem that **NO Pythagorean triangle has square area**, i.e., **no step `u, v, u+v, u-v` in a magic square of squares can be a perfect square `w^2`**!!).
+   HOLD ON — CHECK THAT!!
+   If ANY of `|u|, |v|, |u+v|, |u-v|` is a perfect square `w^2` (with `w > 0`), then we have `c^2 - w^2 = x^2` and `c^2 + w^2 = z^2` with `0 < x < c < z` and `x, w, c, z > 0`!
+   Multiply `(c^2 - w^2)(c^2 + w^2) = (x z)^2`, so `c^4 - w^4 = (x z)^2`!
+   AND `c^4 - w^4 = y^2` with `c, w, y > 0` IS EQUIVALENT TO A NON-TRIVIAL SOLUTION TO `a^4 + b^4 = d^2` (via the standard Euler-Fermat substitution `a^2 = ...` or `Mathlib.NumberTheory.FLT.Four`!) — let's check:
+   If `p^2 + q^2 = c^2` and `w^2 = 2 p q`, or directly from `c^2 - w^2 = x^2, c^2 + w^2 = z^2`:
+   In `Four.lean`, check if `a^4 - b^4 = c^2` or `Fermat42` already proves it, or prove the 15-line descent from `not_fermat_42`:
+   Actually, `c^2 + w^2 = z^2` and `c^2 - w^2 = x^2` (assume `gcd(x, c, z) = 1`, then `x, c, z` odd and `w` even; `w = 2 m n`, `c = m^2 + n^2`... wait: `z^2 - x^2 = 2 w^2`, and `z^2 + x^2 = 2 c^2`, and `not_fermat_42` proves `a^4 + b^4 ≠ c^2` by showing `(z + x)/2` and `(z - x)/2`... wait: if `m^2 + n^2 = c^2` and `2 m n = w^2`, with `gcd(m,n)=1`, one of `m,n` is even, say `m = 2 a^2`, `n = b^2` -> `4 a^4 + b^4 = c^2`? No, `(2 a^2)^2` is `4 a^4`, whereas `c = r^2 + s^2` gives `m = r^2 - s^2, n = 2 r s` -> wait: `w^2 = 2 m n = 4 r s (r^2 - s^2)` -> `r s (r - s)(r + s) = (w/2)^2`! Since `r, s, r-s, r+s` are pairwise coprime (or `gcd` 1), all four are squares: `r = A^2, s = B^2, r + s = C^2, r - s = D^2` -> `A^4 - B^4 = C^2 D^2` or `C^2 + D^2 = 2 A^2` and `C^2 - D^2 = 2 B^2` -> `(C D)^2 ...` wait: `(A^2)^2 + (B^2)^2`? No: `r = A^2, s = B^2, r+s = C^2, r-s = D^2` gives `A^4 - B^4 = (C*D)^2`, which has strictly smaller `A < c` -> infinite descent, OR `C^2 + D^2 = 2 A^2, C^2 - D^2 = 2 B^2` -> `(C+D)/2` and `(C-D)/2`!).
+   EVEN BETTER: look at `(c^2 - w^2)(c^2 + w^2) = (xz)^2` vs `c^2 + w^2 = z^2, c^2 - w^2 = x^2`: in a magic square of squares, **`24 ∣ u`**, so `u = w^2` means `24 ∣ w^2` -> `12 ∣ w`! Proving **`no_step_is_square`**: **In ANY $3 \times 3$ magic square of 9 distinct positive squares, NONE of the 4 steps $|u|, |v|, |u+v|, |u-v|$ can be a perfect square** (AND **NONE can be $2 w^2$**? Wait: check if $c^2 \pm 2 w^2$ can be squares! Yes: $5^2 \pm 24$? No, $5^2 - 2\cdot 3^2 = 7$, $13^2 - 120 = 49 = 7^2$, $13^2 + 120 = 289 = 17^2$ — $120$ is not $2w^2$, what about $7^2 = 49$, $49 - 2\cdot 2^2$? $17^2 - 2\cdot 12^2 = 1$, $17^2 + 2\cdot 12^2 = 577$ not square; what about $7^2, 17^2, 23^2$? Step is $240$, $5^2 + 2\cdot 2^2$? Wait: $c^2 - 2w^2 = x^2, c^2 + 2w^2 = z^2$ -> $(z+x)/2$ and $(z-x)/2$: $w^2 = ((z-x)/2)((z+x)/2)$, YES $7^2, 13^2, 17^2$ has step $120$; $7^2, 17^2, 23^2$ has step $240$; can step be $2w^2$? If $x^2 + z^2 = 2 c^2$ and $z^2 - c^2 = 2 w^2$, then $p^2 + q^2 = c^2$ and $2 p q = 2 w^2 \implies p q = w^2$, so $p = a^2, q = b^2$, giving **`a^4 + b^4 = c^2`**!! DIRECTLY **`not_fermat_42`** IN 3 LINES!!)!
+   OH!! READ THAT AGAIN!!
+   1. **If ANY step $|u|, |v|, |u+v|, |u-v|$ equals $2 w^2$ (`IsDoubleSquare`)**:
+      By `pythagorean_legs_of_three_ap_squares`, $p^2 + q^2 = c^2$ and $2 p q = 2 w^2 \implies p q = w^2$. Dividing by $\gcd(p, q)$ gives coprime $p', q'$ with $p' q' = w'^2$, so $p' = a^2, q' = b^2$, hence **$a^4 + b^4 = c'^2$**, DIRECTLY CONTRADICTING `not_fermat_42`!!
+   2. **If ANY step $|u|, |v|, |u+v|, |u-v|$ equals $w^2$ (`IsPosSquare`)**:
+      Then $c^2 - w^2 = x^2$ and $c^2 + w^2 = z^2$ (no congruent number is a square — Fermat's right-triangle theorem!). Let's prove BOTH `no_step_is_square` AND `no_step_is_double_square` in Lean 4!!
+
+Verify zero `sorry`/`admit` and `lake build MagicSquared.Gaussian.TwoPrimesAndDescent` exits 0.

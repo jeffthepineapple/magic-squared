@@ -1,0 +1,26 @@
+{
+  "targets": [
+    {"id": "Square3x3", "division": "Core", "kind": "structure", "status": "OPEN", "wave": 1, "model": "Neon", "summary": "3x3 integer grid structure with row, column, diagonal sums"},
+    {"id": "IsMagicSquareOfSquares", "division": "Core", "kind": "def", "status": "OPEN", "wave": 1, "model": "Neon", "summary": "Canonical magic square of 9 distinct positive squares predicate"},
+    {"id": "magic_sum_eq_three_center", "division": "Core", "kind": "theorem", "status": "OPEN", "wave": 1, "model": "Neon", "summary": "Magic sum M equals 3 * center"},
+    {"id": "isMagic_iff_lucas", "division": "Core", "kind": "theorem", "status": "OPEN", "wave": 1, "model": "Neon", "summary": "Bijection between magic squares and Lucas (C, u, v) parametrization"},
+    {"id": "distinct_lucas_iff", "division": "Core", "kind": "theorem", "status": "OPEN", "wave": 1, "model": "Neon", "summary": "Pairwise distinctness iff u, v, u+v, u-v are non-zero & distinct in |.|"},
+    {"id": "exists_primitive_of_exists", "division": "Core", "kind": "theorem", "status": "OPEN", "wave": 1, "model": "Opus", "summary": "Any magic square of squares reduces to a primitive one (gcd roots = 1)"},
+    {"id": "four_pythagorean_triangles_of_magic", "division": "Core", "kind": "theorem", "status": "OPEN", "wave": 1, "model": "Opus", "summary": "Reduction to 4 distinct positive right triangles with equal hypotenuse c"},
+    {"id": "even_center_dvd_all", "division": "Modular", "kind": "theorem", "status": "OPEN", "wave": 2, "model": "Neon", "summary": "If 2 | c then 2 divides all 9 roots (so primitive center c is odd)"},
+    {"id": "twenty_four_dvd_steps", "division": "Modular", "kind": "theorem", "status": "OPEN", "wave": 2, "model": "Neon", "summary": "In any primitive magic square of squares, 24 divides u, v, u+v, u-v"},
+    {"id": "prime_three_mod_four_dvd_all_roots", "division": "Modular", "kind": "theorem", "status": "OPEN", "wave": 2, "model": "Opus", "summary": "Any prime p = 3 (mod 4) dividing c divides all 9 roots"},
+    {"id": "primitive_center_primes_one_mod_four", "division": "Modular", "kind": "theorem", "status": "OPEN", "wave": 2, "model": "Opus", "summary": "Every prime dividing a primitive center c satisfies p = 1 (mod 4)"},
+    {"id": "five_dvd_step_prod", "division": "Modular", "kind": "theorem", "status": "OPEN", "wave": 2, "model": "Neon", "summary": "5 divides u * v * (u + v) * (u - v) in every magic square of squares"},
+    {"id": "odd_prime_valuation_three_min", "division": "Modular", "kind": "theorem", "status": "OPEN", "wave": 2, "model": "Opus", "summary": "For odd prime p, p-adic valuations of u, v, u+v, u-v form {a, a, a, b} with a <= b"},
+    {"id": "no_magic_square_prime_power_center", "division": "Gaussian", "kind": "theorem", "status": "OPEN", "wave": 3, "model": "Opus", "summary": "No magic square of 9 distinct positive squares has prime-power center p^k"},
+    {"id": "no_magic_square_at_most_one_prime_one_mod_four", "division": "Gaussian", "kind": "theorem", "status": "OPEN", "wave": 3, "model": "Opus", "summary": "Impossibility whenever center c has at most one prime factor p = 1 (mod 4)"},
+    {"id": "two_prime_valuation_structure", "division": "Gaussian", "kind": "theorem", "status": "OPEN", "wave": 3, "model": "Opus", "summary": "Exact p-adic/q-adic valuation rigidity & Gaussian obstructions for c = p*q"},
+    {"id": "magic_square_iff_common_abscissa_elliptic_points", "division": "Elliptic", "kind": "theorem", "status": "OPEN", "wave": 4, "model": "Opus", "summary": "4 simultaneous non-torsion integral points on E_d: Y^2 = X^3 - d^2 X sharing X = c^2"},
+    {"id": "exists_parker_like_square", "division": "Literature", "kind": "theorem", "status": "OPEN", "wave": 4, "model": "Neon", "summary": "Witness: dropping distinctness yields valid magic square of positive squares"},
+    {"id": "exists_semi_magic_nine_distinct_pos_squares", "division": "Literature", "kind": "theorem", "status": "OPEN", "wave": 4, "model": "Neon", "summary": "Witness: dropping diagonals yields 9 distinct positive squares (Euler)"},
+    {"id": "exists_seven_of_nine_squares_magic", "division": "Literature", "kind": "theorem", "status": "OPEN", "wave": 4, "model": "Neon", "summary": "Witness: 9 distinct positive entries with 7 perfect squares forming magic square"},
+    {"id": "no_magic_square_center_le_bound", "division": "Certificates", "kind": "theorem", "status": "OPEN", "wave": 4, "model": "Neon", "summary": "Certified Lean kernel lower bound on center root c > B"},
+    {"id": "no_magic_square_flt4_ratio_family", "division": "Descent", "kind": "theorem", "status": "OPEN", "wave": 5, "model": "Opus", "summary": "Infinite-descent impossibility of restricted ratio/congruent subfamilies via FLT4"}
+  ]
+}

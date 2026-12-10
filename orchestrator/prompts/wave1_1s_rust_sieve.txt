@@ -1,0 +1,21 @@
+You are Team 1S (Computational Sieve & Witness Discovery) working in `/home/dill/.t3/projects/magic-squared`.
+You are a child subagent: do the work yourself and start no subagents.
+
+SHELL RULES (STRICTLY OBEY):
+- NEVER use `$(...)`, backticks, `<(...)`, `if`/`then`/`fi`, `for`/`while`/`case`, `[ ... ]`, `[[ ... ]]`, inline `VAR=val`, or `{a,b}`.
+- Put build/run logic in Python scripts or direct `cargo build --release` commands without shell control flow.
+
+OWNED DIRECTORY:
+- Only create/edit files inside `search/` and write final search telemetry to `telemetry/search.json`. Do NOT edit any `.lean` files.
+
+GOAL:
+Build a fast multi-threaded Rust program in `search/` (`search/Cargo.toml`, `search/src/main.rs`) that uses **Gaussian integer multiplication** to enumerate primitive centers $c$ whose prime factors are all $\equiv 1 \pmod 4$ (with $\ge 2$ distinct prime factors) and checks ALL 4-element subsets of representations $c^2 = A^2 + B^2$ ($0 < A < B$) for:
+1. A genuine $3 \times 3$ magic square of 9 distinct positive squares (checking if $2 A_3 B_3 = 2 A_1 B_1 + 2 A_2 B_2$ and $2 A_4 B_4 = |2 A_1 B_1 - 2 A_2 B_2|$ and $c^2 - u, c^2 - v, c^2 - (u+v), c^2 - (u-v)$ etc. are all perfect squares!).
+2. **Near-misses** (for Wave 4 Lean witness formalization!):
+   - Find the smallest 9-distinct-positive-square grid where **7 of 8 lines** have equal sum (or report best line/square near-misses).
+   - Find the smallest **Euler semi-magic square of 9 distinct positive squares** (all 3 rows and 3 columns equal sum, 9 distinct positive squares!).
+   - Record concrete integer examples of near-misses (Parker-style repeated squares, Euler semi-magic 9 distinct squares, 7-of-9 Bremner-style magic squares, and any 7-of-8 or 8-of-9 discovered) in `telemetry/search.json`.
+3. Also output a compact, Lean-friendly summary of prime-1-mod-4 centers up to $c \le 100{,}000$ (or higher, e.g., $c \le 1{,}000{,}000$ — benchmark how fast Gaussian generation runs in 10–20 seconds across threads with `rayon` or `std::thread`!).
+
+Verify `cargo build --release` succeeds inside `search/` (using `cargo build --release --manifest-path search/Cargo.toml`) and run the binary to populate `telemetry/search.json` cleanly.
+Report exact counts, max center $c$ checked, runtime, and concrete near-miss matrices found.

@@ -1,0 +1,40 @@
+You are Team 4A (Elliptic Curves & Congruent Numbers — Opus) working in `/home/dill/.t3/projects/magic-squared`.
+You are a child subagent: do the work yourself and start no subagents.
+
+SHELL RULES (STRICTLY OBEY):
+- NEVER use `$(...)`, backticks, `<(...)`, `if`/`then`/`fi`, `for`/`while`/`case`, `[ ... ]`, `[[ ... ]]`, inline `VAR=val`, or `{a,b}`.
+- To check your Lean file, run:
+  `python3 orchestrator/check_lean.py MagicSquared/Elliptic/CongruentCurve.lean`
+  and `env PATH=/home/dill/.elan/bin:/usr/local/bin:/usr/bin:/bin /home/dill/.elan/bin/lake build MagicSquared.Elliptic.CongruentCurve`.
+
+OWNED FILE:
+- Only create/edit `MagicSquared/Elliptic/CongruentCurve.lean`. Do NOT edit any other file.
+
+LEAN IMPORTS RULE:
+- NEVER write `import Mathlib`. Import `MagicSquared.Core.Basic`, `MagicSquared.Core.Lucas` plus granular Mathlib imports (`Mathlib.Tactic.Ring`, `Mathlib.Tactic.Linarith`, `Mathlib.Tactic.Positivity`, etc.).
+- First read `MagicSquared/Core/Basic.lean` and `MagicSquared/Core/Lucas.lean`.
+
+MATHEMATICAL GOAL:
+Formalize the **Congruent Number Elliptic Curve Correspondence**:
+1. Define `OnCongruentCurve (d X Y : ℤ) : Prop := Y ^ 2 = X ^ 3 - d ^ 2 * X`.
+2. Define `IsNonTwoTorsionPoint (d X Y : ℤ) : Prop := OnCongruentCurve d X Y ∧ Y ≠ 0`.
+3. Prove **`three_ap_squares_to_congruent_curve`**:
+   Given `x c z d : ℤ` with `0 < x`, `0 < c`, `0 < z`, `d ≠ 0`, `c ^ 2 - x ^ 2 = d`, and `z ^ 2 - c ^ 2 = d`, the point `(X, Y) = (c ^ 2, c * x * z)` satisfies `IsNonTwoTorsionPoint d (c ^ 2) (c * x * z)`!
+   (Identity: `(c * x * z)^2 = c^2 * (c^2 - d) * (c^2 + d) = (c^2)^3 - d^2 * (c^2)`, purely algebraic via `ring` + `positivity`!)
+4. Prove the **Exact Converse over `ℤ` (`congruent_curve_square_abscissa_to_three_ap`)**:
+   If `d ≠ 0`, `0 < c`, and `Y ^ 2 = (c ^ 2) ^ 3 - d ^ 2 * (c ^ 2)` with `Y ≠ 0`, then:
+   - `c ^ 2 ∣ Y ^ 2`, hence `c ∣ Y` (write `Y = c * w` with `w ≠ 0`),
+   - `(c ^ 2 - d) * (c ^ 2 + d) = w ^ 2`,
+   - AND if `d` is even (`2 ∣ d`) and `gcd(c^2, d) = 1` (or more generally, over `ℚ`, setting `x_rat = (c^2 - d)/...`? Wait: over `ℚ` ANY point `(X, Y)` on `E_d` with `Y ≠ 0` and `X = c^2` gives `((c^4 - d^2) = (Y/c)^2)`! Wait: `(c^2 - d)(c^2 + d) = w^2` over `ℤ` does NOT always mean `c^2 - d` and `c^2 + d` are squares individually unless `gcd(c^2 - d, c^2 + d)` is a square! In fact, over `ℚ` on `E_d`, a rational point `(X, Y)` corresponds to a 3-AP of **rational** squares `((X^2 - d^2)/(2Y))^2`, `((X^2 + d^2)/(2Y))^2`, ...! Let's prove BOTH:
+     (a) The **exact `ℤ`-level theorem**: `IsMagicSquareOfSquares S` with `S = lucasSquare (c^2) u v` implies ALL FOUR congruent-number elliptic curves `E_u, E_v, E_{u+v}, E_{u-v}` possess a non-2-torsion integral point with the **exact same abscissa `X = c^2`** (and even better: `c^2 - d` and `c^2 + d` are BOTH positive squares!).
+     (b) The **general rational 3-AP / congruent-number correspondence** over `ℚ`: any point `(X, Y) : ℚ × ℚ` with `Y ≠ 0` and `Y ^ 2 = X ^ 3 - d ^ 2 * X` yields a rational 3-AP of squares `((X^2 - d^2)/(2*Y))^2, ((X^2 + d^2)/(2*Y))^2` — wait: check `((X^2 - d^2)/(2*Y))^2 + d = ((X^2 + d^2)/(2*Y))^2`? Let's verify: `(X^2 - d^2)^2 + 4 d Y^2 = X^4 - 2 d^2 X^2 + d^4 + 4 d (X^3 - d^2 X)` — NO, the standard congruent-number map has step `2*d` or `(X/2)^2 - ...`! Check the exact identity: for `Y^2 = X^3 - d^2 X`, `(X^2 - d^2)^2 + 4 d^2 X^2 = (X^2 + d^2)^2`, wait: divide by `(2 Y)^2 = 4 X (X^2 - d^2)`: `((X^2 - d^2)/(2Y))^2` and `((X^2 + d^2)/(2Y))^2` have difference `((X^2 + d^2)^2 - (X^2 - d^2)^2) / (4 Y^2) = (4 d^2 X^2) / (4 X (X^2 - d^2)) = d^2 X / (X^2 - d^2)`, NOT `d`! Instead, `(X^2 + d^2)/(2Y)` IS the hypotenuse of the right triangle of area `d`, while the two legs are `(X^2 - d^2)/Y` and `2 d X / Y`, and `(hyp)^2 ± 2 * area` = `((X^2 + d^2)/(2Y) ± ...)` = `((X^2 + d^2)^2 ± 4 * (X^2 - d^2) * 2 * d * X) / (4 Y^2)`... Let's check the exact identity for `Y^2 = X^3 - d^2 X`:
+         Let `a = (X^2 - d^2) / Y`, `b = 2 * d * X / Y`, `h = (X^2 + d^2) / (2 * Y)` — wait: `a^2 + b^2 = ((X^2 - d^2)^2 + 4 d^2 X^2) / Y^2 = (X^2 + d^2)^2 / Y^2 = (2 h)^2`! So `(a/2)^2 + (b/2)^2 = h^2` and `2 * (a/2) * (b/2) = a * b / 2 = (X^2 - d^2) * d * X / Y^2 = d * (X^3 - d^2 X) / Y^2 = d`!!
+         AND therefore **`(h - (a - b)/2)^2`, `h^2`, `(h + (a - b)/2)^2`** — i.e., `((a - b)/2)^2`, `h^2`, `((a + b)/2)^2` — IS a 3-AP of rational squares with common difference **`d`**!! Check: `((a + b)/2)^2 - h^2 = (a^2 + 2ab + b^2)/4 - (a^2 + b^2)/4 = a*b/2 = d`!!
+         WHOA!! What a clean, exact algebraic identity over `ℚ`:
+         Setting `A = (X^2 - d^2) / (2*Y)`, `B = d * X / Y`, `H = (X^2 + d^2) / (2*Y)`, we get:
+         `A^2 + B^2 = H^2` AND `2 * A * B = d` AND `(B - A)^2 + d = H^2` AND `H^2 + d = (A + B)^2`!!)
+5. Prove **`magic_square_iff_common_abscissa_elliptic_points`**:
+   - Forward direction: `IsMagicSquareOfSquares S` with `S = lucasSquare (c^2) u v` gives 4 non-2-torsion integral points `(c^2, Y_k)` on `E_u, E_v, E_{u+v}, E_{u-v}` sharing `X = c^2`.
+   - Backward/rational-map direction: Any `(X, Y) : ℚ × ℚ` on `Y^2 = X^3 - d^2 X` with `Y ≠ 0` gives a rational 3-AP of squares `(B - A)^2, H^2, (A + B)^2` with step `d`!
+
+Verify zero `sorry`/`admit` and `lake build MagicSquared.Elliptic.CongruentCurve` exits 0.

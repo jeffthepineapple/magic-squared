@@ -1,0 +1,41 @@
+{
+  "wave": 6,
+  "title": "Megawave 6A — Bounded Impossibility Synthesis & Grand Obstruction Theorems",
+  "agents": [
+    {
+      "team": "Team 7C",
+      "preset": "neon",
+      "role": "Master Bounded Impossibility (c <= 25000)",
+      "file": "MagicSquared/Certificates/BoundedImpossibility.lean",
+      "prompt": "Import MagicSquared.Core.Basic, MagicSquared.Core.Primitive, MagicSquared.Certificates.CheckerSoundness, MagicSquared.Certificates.Shard01, MagicSquared.Certificates.Shard02, MagicSquared.Certificates.Shard03, MagicSquared.Certificates.Shard04, MagicSquared.Certificates.Shard05, MagicSquared.Certificates.Shard06, MagicSquared.Certificates.Shard07, MagicSquared.Certificates.Shard08, MagicSquared.Certificates.Shard09, MagicSquared.Certificates.Shard10, MagicSquared.Certificates.Shard11, MagicSquared.Certificates.Shard12, MagicSquared.Certificates.Shard13, MagicSquared.Certificates.Shard14, MagicSquared.Certificates.Shard15, MagicSquared.Certificates.Shard16, MagicSquared.Certificates.Shard17, MagicSquared.Certificates.Shard18, MagicSquared.Certificates.Shard19, MagicSquared.Certificates.Shard20.\nGlue Shards 01..20 with `exists_primitive_divisor_of_magic` and `checkCenterCandidate_sound` to prove:\n1. **`no_magic_square_center_le_25000`**: `∀ S : Square3x3, IsMagicSquareOfSquares S → ∀ c : ℕ, S.a11 = (c : ℤ) ^ 2 → 25000 < c`.\n2. **`magic_sum_gt_1875000000`**: `∀ S : Square3x3, ∀ M : ℤ, IsMagicSquareOfSquares S → IsMagicSum S M → 1875000000 < M`."
+    },
+    {
+      "team": "Team 9A",
+      "preset": "opus",
+      "role": "Grand Obstructions Synthesis",
+      "file": "MagicSquared/Synthesis/GrandObstructions.lean",
+      "prompt": "Import MagicSquared.Core.Basic, MagicSquared.Core.Lucas, MagicSquared.Core.Primitive, MagicSquared.Core.Pythagorean, MagicSquared.Modular.Mod24, MagicSquared.Modular.PrimeMod4, MagicSquared.Modular.Mod5, MagicSquared.Modular.Ultrametric, MagicSquared.Modular.TwoAdicValuations, MagicSquared.Gaussian.PrimePowerImpossibility, MagicSquared.Gaussian.SingleSplitPrimeImpossibility, MagicSquared.Gaussian.StepProductDivisor, MagicSquared.Descent.NoSquareStep, MagicSquared.Descent.NoDoubleSquareStep, MagicSquared.Descent.NoOppositeFourthPowers, MagicSquared.Elliptic.CongruentCurve.\nProve **`grand_magic_square_obstructions`**: a single master theorem packaging ALL unconditional modular, Gaussian, elliptic, and descent obstructions proved across Waves 1–4 for any `S` satisfying `IsMagicSquareOfSquares S` (primitive reduction, `65 ≤ c`, at least two distinct primes `≡ 1 (mod 4)`, `3317760 ∣ step_prod`, no step is `w^2` or `2*w^2`, no opposite 4th powers, 4 common-abscissa non-2-torsion elliptic points, and `odd_prime_valuation_three_min`)."
+    },
+    {
+      "team": "Team 9B",
+      "preset": "opus",
+      "role": "Reduced Frontier Equivalence",
+      "file": "MagicSquared/Synthesis/ReducedConjectureEquivalence.lean",
+      "prompt": "Import MagicSquared.Core.Basic, MagicSquared.Core.Lucas, MagicSquared.Core.Primitive, MagicSquared.Core.Pythagorean, MagicSquared.Gaussian.SingleSplitPrimeImpossibility, MagicSquared.Elliptic.CongruentCurve.\nFormalize `OpenFrontierHypothesis : Prop` (primitive center `c ≥ 65` with `ω_1mod4(c) ≥ 2`, `gcd(c,6)=1`, `0 < v < u`, 4 equal-hypotenuse triangles with `p₃ q₃ = p₁ q₁ + p₂ q₂`, `p₄ q₄ = |p₁ q₁ - p₂ q₂|`, and 4 integral points on `E_d` at `X = c^2`), and prove **`no_magic_square_iff_no_open_frontier`**: `(¬ ∃ S : Square3x3, IsMagicSquareOfSquares S) ↔ ¬ OpenFrontierHypothesis` (zero `sorry`!)."
+    },
+    {
+      "team": "Team 9C",
+      "preset": "opus",
+      "role": "Unified Power & Variant Landscape",
+      "file": "MagicSquared/Synthesis/PowerAndVariantTable.lean",
+      "prompt": "Import MagicSquared.Core.Basic, MagicSquared.Descent.MagicSquareOfFourthPowersImpossible, MagicSquared.Geometry.NoBimagic3x3, MagicSquared.Geometry.MultiplicativeMagicSquares, MagicSquared.Literature.RepeatedEightLines, MagicSquared.Literature.EulerSemiMagic, MagicSquared.Literature.SallowsSevenLines, MagicSquared.Literature.BremnerSevenSquares.\nProve **`magic_square_variant_landscape`**: a single theorem proving simultaneously that (a) 4th-power magic squares are impossible, (b) 3×3 distinct bimagic squares are impossible, while (c) multiplicative 9-distinct-square magic squares, (d) repeated-square 8-line magic squares, (e) Euler 9-distinct-square semi-magic squares, (f) 7-of-8-line 9-distinct-square squares, and (g) Bremner 7-of-9-square magic squares ALL exist!"
+    },
+    {
+      "team": "Team 7D",
+      "preset": "neon",
+      "role": "Sieve & Lean Shard Cross-Verifier",
+      "file": "search/verify_summary.py",
+      "prompt": "Create `search/verify_summary.py` that cross-checks `telemetry/search.json` against the Lean `Shard01..Shard20` bounds (verifying all `lean_center_catalog_first_20` entries, checking `c <= 25000` counts match, and printing a clean audit summary). Run `python3 search/verify_summary.py` and confirm exit code 0."
+    }
+  ]
+}

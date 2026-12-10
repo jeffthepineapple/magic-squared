@@ -1,0 +1,26 @@
+You are Team 3B (Single Split Prime Impossibility — Opus) working in `/home/dill/.t3/projects/magic-squared`.
+You are a child subagent: do the work yourself and start no subagents.
+
+SHELL RULES (STRICTLY OBEY):
+- NEVER use `$(...)`, backticks, `<(...)`, `if`/`then`/`fi`, `for`/`while`/`case`, `[ ... ]`, `[[ ... ]]`, inline `VAR=val`, or `{a,b}`.
+- To check your Lean file, run:
+  `python3 orchestrator/check_lean.py MagicSquared/Gaussian/SingleSplitPrimeImpossibility.lean`
+  and `env PATH=/home/dill/.elan/bin:/usr/local/bin:/usr/bin:/bin /home/dill/.elan/bin/lake build MagicSquared.Gaussian.SingleSplitPrimeImpossibility`.
+
+OWNED FILE:
+- Only create/edit `MagicSquared/Gaussian/SingleSplitPrimeImpossibility.lean`. Do NOT edit any other file.
+
+LEAN IMPORTS RULE:
+- NEVER write `import Mathlib`. Import `MagicSquared.Core.Basic`, `MagicSquared.Core.Primitive`, `MagicSquared.Modular.PrimeMod4`, `MagicSquared.Gaussian.PrimePowerImpossibility` plus granular Mathlib imports.
+
+REQUIREMENTS FOR `MagicSquared/Gaussian/SingleSplitPrimeImpossibility.lean`:
+1. Prove **`no_magic_square_no_prime_one_mod_four`**:
+   If `S : Square3x3` has `IsMagicSquareOfSquares S` and `S.a11 = (c : ℤ) ^ 2` (`0 < c`), then `c` MUST have at least one prime divisor `p` with `p % 4 = 1`.
+   (Proof: by `exists_primitive_divisor_of_magic`, reduce to a primitive `R` whose center `c'` divides `c`; if `c' = 1`, `no_magic_square_prime_power_center` with `k = 0` contradicts! If `c' > 1`, `c'` has a prime factor `p`, which by `primitive_center_primes_one_mod_four` satisfies `p % 4 = 1`, and `p ∣ c' ∣ c`!)
+2. Prove **`no_magic_square_at_most_one_prime_one_mod_four`**:
+   If `S : Square3x3` has `IsMagicSquareOfSquares S` and `S.a11 = (c : ℤ) ^ 2` (`0 < c`), then `c` CANNOT have at most one prime factor `≡ 1 (mod 4)` (i.e., `∃ p₁ p₂ : ℕ, Nat.Prime p₁ ∧ Nat.Prime p₂ ∧ p₁ ∣ c ∧ p₂ ∣ c ∧ p₁ % 4 = 1 ∧ p₂ % 4 = 1 ∧ p₁ ≠ p₂`)!
+   (Proof: reduce to primitive `R` with center `c' ∣ c`. Every prime factor of `c'` divides `c` and by `primitive_center_primes_one_mod_four` satisfies `p % 4 = 1`. If `c` had at most one prime factor `≡ 1 (mod 4)`, then `c'` would have at most one prime factor total, so `c' = p ^ k` for some prime `p` and `k : ℕ`, contradicting `no_magic_square_prime_power_center`!)
+3. Deduce **`center_root_ge_65_and_coprime_two_three_on_primitive`**:
+   Any `S : Square3x3` with `IsMagicSquareOfSquares S` and `S.a11 = (c : ℤ) ^ 2` (`0 < c`) satisfies **`65 ≤ c`** (since `c' ∣ c` has two distinct prime factors `p₁, p₂ ≡ 1 (mod 4)`, the smallest two such primes are `5` and `13`, so `5 * 13 = 65 ≤ c' ≤ c`!).
+
+Verify zero `sorry`/`admit` and `lake build MagicSquared.Gaussian.SingleSplitPrimeImpossibility` exits 0.

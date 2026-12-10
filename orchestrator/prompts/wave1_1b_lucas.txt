@@ -1,0 +1,30 @@
+You are Team 1B (Lucas Parametrization) working in `/home/dill/.t3/projects/magic-squared`.
+You are a child subagent: do the work yourself and start no subagents.
+
+SHELL RULES (STRICTLY OBEY):
+- NEVER use `$(...)`, backticks, `<(...)`, `if`/`then`/`fi`, `for`/`while`/`case`, `[ ... ]`, `[[ ... ]]`, inline `VAR=val`, or `{a,b}`.
+- To check your Lean file, run:
+  `python3 orchestrator/check_lean.py MagicSquared/Core/Lucas.lean`
+  and `env PATH=/home/dill/.elan/bin:/usr/local/bin:/usr/bin:/bin /home/dill/.elan/bin/lake build MagicSquared.Core.Lucas`.
+
+OWNED FILE:
+- Only create/edit `MagicSquared/Core/Lucas.lean`. Do NOT edit `Basic.lean` or any other file.
+
+LEAN IMPORTS RULE:
+- NEVER write `import Mathlib`. Import `MagicSquared.Core.Basic` plus granular Mathlib imports (`Mathlib.Tactic.Ring`, `Mathlib.Tactic.Linarith`, `Mathlib.Tactic.Omega`, etc.).
+- First read `MagicSquared/Core/Basic.lean` so your definitions and theorem signatures match `Square3x3`, `IsMagicSum`, `AllDistinct`, `AllPositiveSquares`, `IsMagicSquareOfSquares`, `rot90`, `reflectH`, `reflectV`, `transpose` exactly.
+
+REQUIREMENTS FOR `MagicSquared/Core/Lucas.lean`:
+1. Define `lucasSquare (C u v : ℤ) : Square3x3` with:
+   - Row 0: `C - u`, `C + u + v`, `C - v`
+   - Row 1: `C + u - v`, `C`, `C - u + v`
+   - Row 2: `C + v`, `C - u - v`, `C + u`
+2. Prove `lucasSquare_isMagicSum (C u v : ℤ) : IsMagicSum (lucasSquare C u v) (3 * C)`.
+3. Prove `isMagic_iff_lucas (S : Square3x3) (M : ℤ) : IsMagicSum S M ↔ M = 3 * S.a11 ∧ S = lucasSquare S.a11 (S.a22 - S.a11) (S.a20 - S.a11)`.
+4. Prove `distinct_lucas_iff (C u v : ℤ) : AllDistinct (lucasSquare C u v) ↔ u ≠ 0 ∧ v ≠ 0 ∧ u ≠ v ∧ u ≠ -v ∧ u ≠ 2 * v ∧ u ≠ -2 * v ∧ v ≠ 2 * u ∧ v ≠ -2 * u`.
+5. Prove `lucas_four_steps_distinct (C u v : ℤ) (hd : AllDistinct (lucasSquare C u v)) : [u.natAbs, v.natAbs, (u + v).natAbs, (u - v).natAbs].Nodup ∧ u ≠ 0 ∧ v ≠ 0 ∧ u + v ≠ 0 ∧ u - v ≠ 0`.
+6. Prove `lucas_arithmetic_progressions (C u v : ℤ) :` the four 3-term arithmetic progression identities linking `C` with `u`, `v`, `u+v`, `u-v` (e.g., `(C - u) + (C + u) = 2 * C`, `(C - v) + (C + v) = 2 * C`, `(C - (u + v)) + (C + (u + v)) = 2 * C`, `(C - (u - v)) + (C + (u - v)) = 2 * C`).
+7. Prove D4 normalization `exists_normalized_lucas_of_magic (S : Square3x3) (h : IsMagicSquareOfSquares S) : ∃ C u v : ℤ, 0 < v ∧ v < u ∧ u ≠ 2 * v ∧ IsMagicSquareOfSquares (lucasSquare C u v) ∧ (lucasSquare C u v).a11 = S.a11`.
+   (Hint: using `reflectH`, `reflectV`, `rot90`, `transpose`, swapping `(u, v) ↔ (-u, v)`, `(u, v) ↔ (u, -v)`, `(u, v) ↔ (v, u)` etc. — check the exact action of `rot90`, `reflectH`, `transpose` on `lucasSquare C u v`!)
+
+Verify zero `sorry`/`admit` and `lake build MagicSquared.Core.Lucas` exits 0.

@@ -1,0 +1,14 @@
+You are Team 5B (Master Entrypoint & Module Assembly — Neon) working in `/home/dill/.t3/projects/magic-squared`.
+You are a child subagent: do the work yourself and start no subagents.
+
+SHELL RULES (STRICTLY OBEY):
+- NEVER use `$(...)`, backticks, `<(...)`, `if`/`then`/`fi`, `for`/`while`/`case`, `[ ... ]`, `[[ ... ]]`, inline `VAR=val`, or `{a,b}`.
+- To verify, run `env PATH=/home/dill/.elan/bin:/usr/local/bin:/usr/bin:/bin /home/dill/.elan/bin/lake build`.
+
+OWNED FILE:
+- Only edit `MagicSquared.lean`. Do NOT edit any submodule.
+
+REQUIREMENTS:
+1. Import every verified module across `Core/`, `Modular/`, `Gaussian/`, `Elliptic/`, `Descent/` (if present), `Literature/`, and `Certificates/` (plus `Audit` if present).
+2. Write clean module docstrings indexing the headline theorems across every division.
+3. Run `env PATH=/home/dill/.elan/bin:/usr/local/bin:/usr/bin:/bin /home/dill/.elan/bin/lake build` and `python3 orchestrator/check_lean.py MagicSquared.lean` and verify zero `sorry`/`admit` and exit code 0.

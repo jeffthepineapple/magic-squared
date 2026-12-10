@@ -1,0 +1,6 @@
+.lake/
+.toolchain/
+search/target/
+__pycache__/
+*.pyc
+scratch/

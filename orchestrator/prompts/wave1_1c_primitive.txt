@@ -1,0 +1,26 @@
+You are Team 1C (Primitive Reduction — Opus) working in `/home/dill/.t3/projects/magic-squared`.
+You are a child subagent: do the work yourself and start no subagents.
+
+SHELL RULES (STRICTLY OBEY):
+- NEVER use `$(...)`, backticks, `<(...)`, `if`/`then`/`fi`, `for`/`while`/`case`, `[ ... ]`, `[[ ... ]]`, inline `VAR=val`, or `{a,b}`.
+- To check your Lean file, run:
+  `python3 orchestrator/check_lean.py MagicSquared/Core/Primitive.lean`
+  and `env PATH=/home/dill/.elan/bin:/usr/local/bin:/usr/bin:/bin /home/dill/.elan/bin/lake build MagicSquared.Core.Primitive`.
+
+OWNED FILE:
+- Only create/edit `MagicSquared/Core/Primitive.lean`. Do NOT edit `Basic.lean` or any other file.
+
+LEAN IMPORTS RULE:
+- NEVER write `import Mathlib`. Import `MagicSquared.Core.Basic` plus granular Mathlib imports (`Mathlib.Tactic.Ring`, `Mathlib.Tactic.Linarith`, `Mathlib.Data.Nat.GCD.Basic`, `Mathlib.Data.Nat.Prime.Basic`, `Mathlib.Data.Int.GCD`, etc.).
+- First read `MagicSquared/Core/Basic.lean`.
+
+REQUIREMENTS FOR `MagicSquared/Core/Primitive.lean`:
+1. Define `structure RootSquare3x3 where` with 9 fields `r00 r01 r02 r10 r11 r12 r20 r21 r22 : ℕ` (all positive `0 < r_ij`), and `RootSquare3x3.toSquare (R : RootSquare3x3) : Square3x3` mapping each entry to `(R.r_ij : ℤ) ^ 2`.
+2. Define `RootSquare3x3.AllPos (R : RootSquare3x3) : Prop` and `RootSquare3x3.IsPrimitive (R : RootSquare3x3) : Prop := ∀ p : ℕ, Nat.Prime p → ¬ (p ∣ R.r00 ∧ p ∣ R.r01 ∧ p ∣ R.r02 ∧ p ∣ R.r10 ∧ p ∣ R.r11 ∧ p ∣ R.r12 ∧ p ∣ R.r20 ∧ p ∣ R.r21 ∧ p ∣ R.r22)` (and also define the 9-way `gcd9 R : ℕ` and prove `isPrimitive_iff_gcd9_eq_one : R.IsPrimitive ↔ gcd9 R = 1`).
+3. Prove `exists_roots_of_magic (S : Square3x3) (h : IsMagicSquareOfSquares S) : ∃ R : RootSquare3x3, R.AllPos ∧ R.toSquare = S ∧ IsMagicSquareOfSquares R.toSquare`.
+4. Prove scaling lemmas: dividing all 9 roots by a common divisor `g > 0` preserves `AllPos`, `AllDistinct`, and `IsMagicSum`.
+5. Prove **`exists_primitive_of_exists`** (both in `RootSquare3x3` form and in `Square3x3` form):
+   If `∃ S : Square3x3, IsMagicSquareOfSquares S`, then `∃ R : RootSquare3x3, R.AllPos ∧ R.IsPrimitive ∧ IsMagicSquareOfSquares R.toSquare` (and explicit version starting from a given `S` showing `∃ g : ℕ, 0 < g ∧ g ∣ centerRoot ∧ ...` so Wave 3/4 can relate `c` to `g * c'` where `c' ≤ c`!).
+   Make sure to expose **`exists_primitive_divisor_of_magic`** (`∀ S, IsMagicSquareOfSquares S → ∃ R : RootSquare3x3, R.AllPos ∧ R.IsPrimitive ∧ IsMagicSquareOfSquares R.toSquare ∧ ∃ g : ℕ, 0 < g ∧ (g : ℤ) ^ 2 * R.toSquare.a11 = S.a11`).
+
+Verify zero `sorry`/`admit` and `lake build MagicSquared.Core.Primitive` exits 0.

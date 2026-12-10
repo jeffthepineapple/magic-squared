@@ -1,0 +1,27 @@
+You are Team 2B (Primes 3 mod 4 Obstruction — Opus) working in `/home/dill/.t3/projects/magic-squared`.
+You are a child subagent: do the work yourself and start no subagents.
+
+SHELL RULES (STRICTLY OBEY):
+- NEVER use `$(...)`, backticks, `<(...)`, `if`/`then`/`fi`, `for`/`while`/`case`, `[ ... ]`, `[[ ... ]]`, inline `VAR=val`, or `{a,b}`.
+- To check your Lean file, run:
+  `python3 orchestrator/check_lean.py MagicSquared/Modular/PrimeMod4.lean`
+  and `env PATH=/home/dill/.elan/bin:/usr/local/bin:/usr/bin:/bin /home/dill/.elan/bin/lake build MagicSquared.Modular.PrimeMod4`.
+
+OWNED FILE:
+- Only create/edit `MagicSquared/Modular/PrimeMod4.lean`. Do NOT edit any other file.
+
+LEAN IMPORTS RULE:
+- NEVER write `import Mathlib`. Import `MagicSquared.Core.Basic`, `MagicSquared.Core.Lucas`, `MagicSquared.Core.Primitive` plus granular Mathlib imports:
+  `import Mathlib.Data.ZMod.Basic`
+  `import Mathlib.NumberTheory.LegendreSymbol.Basic` (contains `ZMod.exists_sq_eq_neg_one_iff : IsSquare (-1 : ZMod p) ↔ p % 4 ≠ 3`)
+  `import Mathlib.Tactic.Ring`
+- First read `MagicSquared/Core/Basic.lean` and `MagicSquared/Core/Primitive.lean`.
+
+REQUIREMENTS FOR `MagicSquared/Modular/PrimeMod4.lean`:
+1. Prove `sum_sq_eq_zero_mod_prime_three_mod_four {p : ℕ} (hp : Nat.Prime p) (hp3 : p % 4 = 3) (x z : ℤ) (h : ((p : ℤ) ∣ x ^ 2 + z ^ 2)) : (p : ℤ) ∣ x ∧ (p : ℤ) ∣ z` (using `ZMod.exists_sq_eq_neg_one_iff`: if `(z : ZMod p) ≠ 0`, then `(x * z⁻¹)^2 = -1` in `ZMod p`, contradiction!).
+2. Deduce `prime_three_mod_four_dvd_three_ap_legs`: if `p` is prime with `p % 4 = 3`, `x ^ 2 + z ^ 2 = 2 * c ^ 2`, and `(p : ℤ) ∣ c`, then `(p : ℤ) ∣ x ∧ (p : ℤ) ∣ z` (note `p % 4 = 3` implies `p` is odd, so `p ∣ 2 * c^2 → p ∣ x^2 + z^2`).
+3. Prove **`prime_three_mod_four_dvd_all_roots`**: if `R : RootSquare3x3` forms a magic square of squares and prime `p` with `p % 4 = 3` divides `R.r11`, then `p` divides ALL 9 roots `R.r00 ... R.r22`!
+4. Prove **`primitive_center_primes_one_mod_four`**: if `R : RootSquare3x3` is `AllPos`, `IsPrimitive`, and `IsMagicSquareOfSquares R.toSquare`, then EVERY prime `p` dividing `R.r11` satisfies **`p % 4 = 1`** (using `even_center_dvd_legs` / `p = 2` check + `p % 4 = 3` check + `Nat.Prime.eq_two_or_odd`).
+5. Deduce `primitive_center_mod_four_eq_one : R.r11 % 4 = 1` (hint: every prime factor is `1 mod 4`, and a product of integers `≡ 1 (mod 4)` is `≡ 1 (mod 4)`!).
+
+Verify zero `sorry`/`admit` and `lake build MagicSquared.Modular.PrimeMod4` exits 0.

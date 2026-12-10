@@ -1,0 +1,30 @@
+You are Team 4C (Certified Bounded Impossibility — Neon) working in `/home/dill/.t3/projects/magic-squared`.
+You are a child subagent: do the work yourself and start no subagents.
+
+SHELL RULES (STRICTLY OBEY):
+- NEVER use `$(...)`, backticks, `<(...)`, `if`/`then`/`fi`, `for`/`while`/`case`, `[ ... ]`, `[[ ... ]]`, inline `VAR=val`, or `{a,b}`.
+- To check your Lean file, run:
+  `python3 orchestrator/check_lean.py MagicSquared/Certificates/BoundedImpossibility.lean`
+  and `env PATH=/home/dill/.elan/bin:/usr/local/bin:/usr/bin:/bin /home/dill/.elan/bin/lake build MagicSquared.Certificates.BoundedImpossibility`.
+
+OWNED FILE:
+- Only create/edit `MagicSquared/Certificates/BoundedImpossibility.lean`. Do NOT edit any other file.
+
+LEAN IMPORTS RULE:
+- NEVER write `import Mathlib`. Import `MagicSquared.Core.Basic`, `MagicSquared.Core.Primitive`, `MagicSquared.Core.Pythagorean`, `MagicSquared.Modular.Mod24`, `MagicSquared.Modular.PrimeMod4`, `MagicSquared.Gaussian.SingleSplitPrimeImpossibility`, plus granular Mathlib imports.
+
+MATHEMATICAL & ENGINEERING GOAL:
+Prove **`no_magic_square_center_le_bound`** for the largest bound `B` (target `B = 10000` or `B = 20000`, and at absolute minimum `B >= 5000`, ideally `B >= 10000`!) that compiles cleanly in `< 20s`!
+HOW TO MAKE LEAN CHECK `B = 10000` IN < 2 SECONDS (CRITICAL INSIGHT!):
+1. By `exists_primitive_divisor_of_magic` + `primitive_center_primes_one_mod_four` + `no_magic_square_at_most_one_prime_one_mod_four`:
+   Any magic square of 9 distinct positive squares with center `c ≤ B` reduces to a **primitive** one with center `c' ∣ c` (so `c' ≤ B`) such that:
+   - `c'` is odd, `¬ (3 ∣ c')`, every prime factor of `c'` is `≡ 1 (mod 4)`, AND `c'` has **at least 2 distinct prime factors `≡ 1 (mod 4)`**.
+   - Look how FEW such `c' ≤ 10000` actually exist!! Only ~400 integers `c' ≤ 10000` have all prime factors `≡ 1 (mod 4)` and `ω(c') ≥ 2` (starting at `65, 85, 145, 185, 205, 221, ...`)!
+2. Furthermore, for each such `c'`, `four_pythagorean_triangles_of_magic` gives 4 pairs `(p_k, q_k)` with `0 < p_k < q_k`, `p_k^2 + q_k^2 = c'^2`, and `p_3 * q_3 = p_1 * q_1 + p_2 * q_2` AND `p_4 * q_4 = p_1 * q_1 - p_2 * q_2` (or `2 * p_k * q_k` divisible by `24` via `twenty_four_dvd_steps`!).
+   Notice: checking a single `c'` in a computable `Bool` function `checkCandidate (c' : ℕ) : Bool` that:
+   - checks if `c'` is even, `3 ∣ c'`, or has a prime factor `q % 4 = 3` (actually: just loop `d` or check prime factors!), OR even simpler:
+   - for `c'` that passes the prime filter (only ~400 values up to `10000`!), compute all pairs `(p, q)` with `1 ≤ p < q` and `p^2 + q^2 = c'^2` (using `Nat.sqrt` in `O(c')` — even faster: `10000 * 400` is tiny, OR filter `24 ∣ 2*p*q` i.e. `12 ∣ p*q` and check if ANY 4-tuple of areas `(a1, a2, a3, a4)` satisfies `a3 = a1 + a2 ∧ a4 = a1 - a2`! Even without `sqrt`, checking `c'` in `Bool` for only the ~400 valid candidates `c' ≤ 10000` takes milliseconds in `native_decide` or `< 1s`!).
+   Wait: can we prove it with pure `decide` (zero extra axioms!) OR `native_decide` (`Lean.ofReduceBool`)?
+   Let's benchmark BOTH! For `B = 1000` or `B = 2000`, pure `decide` might work in <5s if we only test the `c'` list and verify `c'` has a prime factor `3 mod 4` when skipped! And for `B = 10000` or `50000`, `native_decide` runs in <1s! Even better: prove `no_magic_square_center_lt_65` **algebraically with ZERO `native_decide`**, AND prove `no_magic_square_center_le_10000` (with `native_decide` or `decide`) and clearly document the axioms!
+
+Verify zero `sorry`/`admit` and `lake build MagicSquared.Certificates.BoundedImpossibility` exits 0.

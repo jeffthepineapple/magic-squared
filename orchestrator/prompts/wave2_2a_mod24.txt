@@ -1,0 +1,26 @@
+You are Team 2A (Mod 24 & Parity Obstructions — Neon) working in `/home/dill/.t3/projects/magic-squared`.
+You are a child subagent: do the work yourself and start no subagents.
+
+SHELL RULES (STRICTLY OBEY):
+- NEVER use `$(...)`, backticks, `<(...)`, `if`/`then`/`fi`, `for`/`while`/`case`, `[ ... ]`, `[[ ... ]]`, inline `VAR=val`, or `{a,b}`.
+- To check your Lean file, run:
+  `python3 orchestrator/check_lean.py MagicSquared/Modular/Mod24.lean`
+  and `env PATH=/home/dill/.elan/bin:/usr/local/bin:/usr/bin:/bin /home/dill/.elan/bin/lake build MagicSquared.Modular.Mod24`.
+
+OWNED FILE:
+- Only create/edit `MagicSquared/Modular/Mod24.lean`. Do NOT edit any other file.
+
+LEAN IMPORTS RULE:
+- NEVER write `import Mathlib`. Import `MagicSquared.Core.Basic`, `MagicSquared.Core.Lucas`, `MagicSquared.Core.Primitive` plus granular Mathlib imports (`Mathlib.Data.ZMod.Basic`, `Mathlib.Tactic.Ring`, `Mathlib.Tactic.Omega`, etc.).
+- First read `MagicSquared/Core/Basic.lean`, `MagicSquared/Core/Lucas.lean`, `MagicSquared/Core/Primitive.lean`.
+
+REQUIREMENTS FOR `MagicSquared/Modular/Mod24.lean`:
+1. Prove `even_center_dvd_legs (x c z : ℤ) (h : x ^ 2 + z ^ 2 = 2 * c ^ 2) (hc : (2 : ℤ) ∣ c) : (2 : ℤ) ∣ x ∧ (2 : ℤ) ∣ z` (via `ZMod 4` or `ZMod 8` / `Int.emod` + `omega`).
+2. Prove `three_dvd_center_dvd_legs (x c z : ℤ) (h : x ^ 2 + z ^ 2 = 2 * c ^ 2) (hc : (3 : ℤ) ∣ c) : (3 : ℤ) ∣ x ∧ (3 : ℤ) ∣ z` (via `ZMod 3` or `Int.emod` + `omega`).
+3. Prove `primitive_center_not_dvd_two_or_three`: for any primitive `R : RootSquare3x3` (`R.AllPos`, `R.IsPrimitive`, `IsMagicSquareOfSquares R.toSquare`), `¬ (2 ∣ R.r11) ∧ ¬ (3 ∣ R.r11)`.
+4. Prove `primitive_all_roots_coprime_six`: in any primitive magic square of squares, EVERY one of the 9 roots `R.r_ij` is odd and not divisible by 3!
+5. Prove `eight_dvd_step_of_three_ap_odd_squares (x c z : ℤ) (hx : Odd x) (hc : Odd c) (hz : Odd z) (h : x ^ 2 + z ^ 2 = 2 * c ^ 2) : (8 : ℤ) ∣ (z ^ 2 - c ^ 2)`.
+6. Prove `three_dvd_step_of_three_ap_coprime_three`: if `¬ (3 ∣ c)` and `x ^ 2 + z ^ 2 = 2 * c ^ 2`, then `(3 : ℤ) ∣ (z ^ 2 - c ^ 2)`.
+7. Combine to prove **`twenty_four_dvd_steps`**: in any primitive magic square of squares `R` whose `R.toSquare = lucasSquare C u v`, **`(24 : ℤ) ∣ u ∧ (24 : ℤ) ∣ v ∧ (24 : ℤ) ∣ (u + v) ∧ (24 : ℤ) ∣ (u - v)`**!
+
+Verify zero `sorry`/`admit` and `lake build MagicSquared.Modular.Mod24` exits 0.

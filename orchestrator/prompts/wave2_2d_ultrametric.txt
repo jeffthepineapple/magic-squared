@@ -1,0 +1,34 @@
+You are Team 2D (p-adic Ultrametric Valuation Theorem — Opus) working in `/home/dill/.t3/projects/magic-squared`.
+You are a child subagent: do the work yourself and start no subagents.
+
+SHELL RULES (STRICTLY OBEY):
+- NEVER use `$(...)`, backticks, `<(...)`, `if`/`then`/`fi`, `for`/`while`/`case`, `[ ... ]`, `[[ ... ]]`, inline `VAR=val`, or `{a,b}`.
+- To check your Lean file, run:
+  `python3 orchestrator/check_lean.py MagicSquared/Modular/Ultrametric.lean`
+  and `env PATH=/home/dill/.elan/bin:/usr/local/bin:/usr/bin:/bin /home/dill/.elan/bin/lake build MagicSquared.Modular.Ultrametric`.
+
+OWNED FILE:
+- Only create/edit `MagicSquared/Modular/Ultrametric.lean`. Do NOT edit any other file.
+
+LEAN IMPORTS RULE:
+- NEVER write `import Mathlib`. Import `MagicSquared.Core.Basic`, `MagicSquared.Core.Lucas` plus granular Mathlib imports:
+  `import Mathlib.NumberTheory.Padics.PadicVal.Basic`
+  `import Mathlib.Tactic.Ring`
+  `import Mathlib.Tactic.Omega`
+- First read `MagicSquared/Core/Basic.lean` and `MagicSquared/Core/Lucas.lean`.
+
+MATHEMATICAL GOAL (CRITICAL FOR WAVE 3 GAUSSIAN PROOFS):
+For any prime `p` (`Fact p.Prime`) and any integer `n : ℤ`, define `vp (p : ℕ) (n : ℤ) : ℕ := padicValNat p n.natAbs` (or use `padicValInt p n` from `Mathlib.NumberTheory.Padics.PadicVal.Basic`).
+Prove the **Ultrametric Step Valuation Theorem (`odd_prime_valuation_three_min`)**:
+For any odd prime `p` (`p.Prime`, `p ≠ 2`) and any integers `u v : ℤ` with `u ≠ 0`, `v ≠ 0`, `u + v ≠ 0`, `u - v ≠ 0`:
+Let `a = min (vp p u) (vp p v)`.
+1. Prove `vp_add_eq_min_of_ne`: if `vp p u ≠ vp p v`, then `vp p (u + v) = min (vp p u) (vp p v)` and `vp p (u - v) = min (vp p u) (vp p v)`.
+2. Prove `vp_add_or_sub_eq_of_eq`: if `vp p u = vp p v` and `p ≠ 2`, then at least one of `vp p (u + v) = vp p u` or `vp p (u - v) = vp p u` holds (and both are `≥ vp p u`)! Proof idea: `(u + v) + (u - v) = 2 * u`; since `p` is odd, `vp p (2 * u) = vp p u`, so `p ^ (vp p u + 1)` cannot divide BOTH `u + v` and `u - v`!
+3. Deduce **`odd_prime_valuation_three_min`**:
+   Among the 4-element list `[vp p u, vp p v, vp p (u + v), vp p (u - v)]`, the minimum value `a = min (vp p u) (vp p v)` appears **at least 3 times** (and every entry is `≥ a`)!
+   State both:
+   - a clean disjunction form (`(vp p u = a ∧ vp p v = a ∧ (vp p (u+v) = a ∨ vp p (u-v) = a)) ∨ ...` or `(List.count a [vp p u, vp p v, vp p (u+v), vp p (u-v)] ≥ 3 ∧ ∀ x ∈ ..., a ≤ x)`), AND
+   - the direct corollary **`odd_prime_valuation_not_all_distinct`**: `[vp p u, vp p v, vp p (u + v), vp p (u - v)]` CANNOT be pairwise distinct (`¬ Nodup`), AND EVEN STRONGER: it cannot have 3 distinct values (`∀ d1 d2 d3 d4` etc. — at most 2 distinct values, and one of them occurs ≥ 3 times!).
+4. Also prove `vp_lucas_steps_of_magic`: for any `S : Square3x3` with `IsMagicSquareOfSquares S` and `S = lucasSquare C u v`, for every odd prime `p`, `[vp p u, vp p v, vp p (u + v), vp p (u - v)]` has `count a ≥ 3` and every entry `≥ a`!
+
+Verify zero `sorry`/`admit` and `lake build MagicSquared.Modular.Ultrametric` exits 0.

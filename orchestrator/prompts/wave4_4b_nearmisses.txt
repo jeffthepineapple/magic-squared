@@ -1,0 +1,28 @@
+You are Team 4B (Sharpness & Near-Miss Witnesses — Neon) working in `/home/dill/.t3/projects/magic-squared`.
+You are a child subagent: do the work yourself and start no subagents.
+
+SHELL RULES (STRICTLY OBEY):
+- NEVER use `$(...)`, backticks, `<(...)`, `if`/`then`/`fi`, `for`/`while`/`case`, `[ ... ]`, `[[ ... ]]`, inline `VAR=val`, or `{a,b}`.
+- To check your Lean file, run:
+  `python3 orchestrator/check_lean.py MagicSquared/Literature/NearMisses.lean`
+  and `env PATH=/home/dill/.elan/bin:/usr/local/bin:/usr/bin:/bin /home/dill/.elan/bin/lake build MagicSquared.Literature.NearMisses`.
+
+OWNED FILE:
+- Only create/edit `MagicSquared/Literature/NearMisses.lean`. Do NOT edit any other file.
+
+LEAN IMPORTS RULE:
+- NEVER write `import Mathlib`. Import `MagicSquared.Core.Basic` plus granular Mathlib imports (`Mathlib.Tactic.NormNum`, `Mathlib.Tactic.Decide`).
+- First read `MagicSquared/Core/Basic.lean` and `telemetry/search.json` (which Team 1S populates with concrete near-miss matrices!).
+
+REQUIREMENTS FOR `MagicSquared/Literature/NearMisses.lean`:
+Prove that EVERY condition in `IsMagicSquareOfSquares` is non-vacuous and sharp by constructing explicit verified witnesses in Lean 4:
+1. **`exists_parker_like_square`** (Drop `AllDistinct`):
+   Explicit `Square3x3` where `(∃ M, IsMagicSum S M) ∧ AllPositiveSquares S` holds (e.g., Parker Square: `[29^2, 1^2, 47^2; 41^2, 37^2, 1^2; 23^2, 41^2, 29^2]`? Wait — check sums! `[29^2, 1^2, 47^2] = 841+1+2209 = 3051` — wait: check if Parker's square actually has 7/8 lines OR repeated entries with 8/8 lines! Verify in Python first! Actually a famous 8/8-lines magic square of squares with repeated entries is `[25^2, 5^2, 35^2; ...]` or `[[37^2, 17^2, 23^2]...]` — verify in Python so every row/col/diag sum is ACTUALLY equal!).
+2. **`exists_semi_magic_nine_distinct_pos_squares`** (Drop the 2 diagonals — Euler's semi-magic square):
+   Explicit `Square3x3` with `AllDistinct S ∧ AllPositiveSquares S` where all 3 rows and all 3 columns have the exact same sum `M`! (Use a concrete example from `telemetry/search.json` or find the smallest one with a quick Python script.)
+3. **`exists_seven_of_eight_lines_magic_squares`** (Drop 1 diagonal):
+   Explicit `Square3x3` with `AllDistinct S ∧ AllPositiveSquares S` where 7 of the 8 lines (all 3 rows, 3 cols, and 1 diagonal) sum to `M`! (Use concrete matrix from `telemetry/search.json` or search in Python.)
+4. **`exists_seven_of_nine_squares_magic`** (Bremner's 7-of-9 magic square):
+   Explicit `Square3x3` where `∃ M, IsMagicSum S M` and `AllDistinct S` and all 9 entries are `> 0`, and **7 of the 9 entries are perfect squares** (e.g. `373^2, 289^2, 565^2, ...`, verify exact numbers in Python before writing!).
+
+Verify zero `sorry`/`admit` and `lake build MagicSquared.Literature.NearMisses` exits 0.

@@ -1,0 +1,48 @@
+You are Team 3A (Prime-Power Center Impossibility — Opus) working in `/home/dill/.t3/projects/magic-squared`.
+You are a child subagent: do the work yourself and start no subagents.
+
+SHELL RULES (STRICTLY OBEY):
+- NEVER use `$(...)`, backticks, `<(...)`, `if`/`then`/`fi`, `for`/`while`/`case`, `[ ... ]`, `[[ ... ]]`, inline `VAR=val`, or `{a,b}`.
+- To check your Lean file, run:
+  `python3 orchestrator/check_lean.py MagicSquared/Gaussian/PrimePowerImpossibility.lean`
+  and `env PATH=/home/dill/.elan/bin:/usr/local/bin:/usr/bin:/bin /home/dill/.elan/bin/lake build MagicSquared.Gaussian.PrimePowerImpossibility`.
+
+OWNED FILE:
+- Only create/edit `MagicSquared/Gaussian/PrimePowerImpossibility.lean`. Do NOT edit any other file.
+
+LEAN IMPORTS RULE:
+- NEVER write `import Mathlib`. Import `MagicSquared.Core.Basic`, `MagicSquared.Core.Lucas`, `MagicSquared.Core.Pythagorean`, `MagicSquared.Modular.Ultrametric` plus granular Mathlib imports:
+  `import Mathlib.NumberTheory.Zsqrtd.GaussianInt`
+  `import Mathlib.NumberTheory.Zsqrtd.QuadraticReciprocity`
+  `import Mathlib.NumberTheory.Padics.PadicVal.Basic`
+  `import Mathlib.Tactic.Ring`
+  `import Mathlib.Tactic.Omega`
+- First read `MagicSquared/Core/Basic.lean`, `MagicSquared/Core/Pythagorean.lean`, `MagicSquared/Modular/Ultrametric.lean`.
+
+MATHEMATICAL GOAL (NO MAGIC SQUARE WITH PRIME-POWER CENTER):
+Prove **`no_magic_square_prime_power_center`**:
+For every prime `p : ℕ` (`Nat.Prime p`) and every `k : ℕ`, there exists NO `S : Square3x3` with `IsMagicSquareOfSquares S` and `S.a11 = ((p ^ k : ℕ) : ℤ) ^ 2`.
+
+KEY PROOF STRATEGY (CLEANEST IN LEAN 4):
+1. Handle `p = 2` or `p % 4 = 3` immediately via `even_center_dvd_legs` / `prime_three_mod_four_dvd_all_roots` + descent (or even simpler: if `p = 2` or `p % 4 = 3`, check `x^2 + z^2 = 2 * (p^k)^2` directly by minimal exponent or `GaussianInt`!Wait: for `p % 4 = 3`, `p` is prime in `ℤ[i]` via `GaussianInt.prime_iff_mod_four_eq_three_of_nat_prime`! Even simpler: in `ℕ`, `x^2 + z^2 = 2 * p^(2k)` with `p % 4 = 3` implies `p ∣ x` and `p ∣ z`, so `(x/p)^2 + (z/p)^2 = 2 * p^(2k-2)`, so by induction on `k` ONLY `x = z = p^k` is a solution — contradicting `x < z`!! And for `p = 2`, `x^2 + z^2 = 2^(2k+1)` implies `2 ∣ x` and `2 ∣ z`, wait: for `k ≥ 1`, `(x/2)^2 + (z/2)^2 = 2^(2k-1)`, so by induction on `k` ONLY `x = z = 2^k` is a solution — contradicting `x < z`! What an elementary 10-line induction proof for `p = 2` and `p % 4 = 3`!!).
+2. For `p % 4 = 1`:
+   Consider ANY solution `A ^ 2 + B ^ 2 = (p ^ k) ^ 2` in `ℕ` with `0 < A` and `0 < B`.
+   Factor `(p : ℤ[i])` via `Nat.Prime.sq_add_sq` or `GaussianInt`: since `p % 4 = 1`, `¬ Prime (p : ℤ[i])`, so `p = π * star π` where `π : ℤ[i]` has `π.norm = p` and `Prime π` (and `¬ Associated π (star π)` because if `π = u * star π` for unit `u ∈ {1, -1, i, -i}`, check `π.re` and `π.im` mod `p` or `u * star π` forces `2 ∣ π.norm = p`, impossible since `p` is odd!).
+   Since `⟨A, B⟩ * ⟨A, -B⟩ = (p : ℤ[i]) ^ (2 * k) = π ^ (2 * k) * (star π) ^ (2 * k)` in UFD `ℤ[i]`:
+   Wait — even MORE elementary without UFD associate pain:
+   Let `v = min (padicValNat p A) (padicValNat p B)`. Divide `A` and `B` by `p ^ v`, obtaining `A = p ^ v * a`, `B = p ^ v * b` with `¬ (p ∣ a ∧ p ∣ b)` and `a^2 + b^2 = p^(2*(k - v))`!
+   Now `p` does NOT divide BOTH `a` and `b` — and since `a^2 + b^2 = p^(2m)` (`m = k - v`), if `m > 0`, `p ∣ a^2 + b^2`, so `¬ (p ∣ a)` AND `¬ (p ∣ b)` (if `p` divided one, it would divide the other!).
+   Therefore `padicValNat p (2 * A * B) = 2 * v`!!
+   Wait: check that!! Because `p` is odd and `p ∤ a` and `p ∤ b`, **`padicValNat p (2 * A * B) = 2 * min (padicValNat p A) (padicValNat p B)`**!
+   AND now look at TWO pairs `(A₁, B₁)` and `(A₂, B₂)` with `A₁^2 + B₁^2 = p^(2k)` and `A₂^2 + B₂^2 = p^(2k)` and `0 < A₁ < B₁`, `0 < A₂ < B₂` that have the SAME `padicValNat p (2 * Aᵢ * Bᵢ)`:
+   Dividing both by `p ^ v`, we get TWO coprime solutions `a₁^2 + b₁^2 = p^(2m)` and `a₂^2 + b₂^2 = p^(2m)` with `0 < aᵢ < bᵢ`, `p ∤ aᵢ`, `p ∤ bᵢ`!
+   NOW WHY IS `(a₁, b₁) = (a₂, b₂)`?
+   Because in `ℤ[i]`, `(a₁ + b₁ i)(a₁ - b₁ i) = π^(2m) (star π)^(2m)`, and `gcd(a₁ + b₁ i, a₁ - b₁ i)` is NOT divisible by `π` or `star π` (otherwise `p = π * star π` or `π` would divide `2 a₁` and `2 b₁`, wait: if `π ∣ a₁ + b₁ i` AND `π ∣ a₁ - b₁ i`, then `π ∣ 2 a₁` and `π ∣ 2 b₁`; since `p` is odd, `π ∤ 2`, so `π ∣ a₁` and `π ∣ b₁`, which implies `p = norm π ∣ a₁^2`, hence `p ∣ a₁`, CONTRADICTION!).
+   Hence `a₁ + b₁ i` must be associated to EITHER `π^(2m)` OR `(star π)^(2m)`!
+   And `{a₁ + b₁ i, a₁ - b₁ i}` MUST be associates of `{π^(2m), (star π)^(2m)}`!
+   Up to units `{±1, ±i}` and conjugation, `a + b i` with `0 < a < b` is UNIQUELY DETERMINED by `m`!!
+   Therefore `padicValNat p (2 * A * B)` is **INJECTIVE** on `{ (A, B) | 0 < A < B ∧ A^2 + B^2 = p^(2k) }`!!
+   Which means the 4 distinct Pythagorean triangles from `four_pythagorean_triangles_of_magic` have **4 PAIRWISE DISTINCT** `p`-adic valuations `padicValNat p (2 * Aₖ * Bₖ)` — DIRECTLY CONTRADICTING `odd_prime_valuation_not_all_distinct` from `Ultrametric.lean`!!
+
+THAT PROOF IS CLEAN, COMPLETE, AND WATERTIGHT!
+Verify zero `sorry`/`admit` and `lake build MagicSquared.Gaussian.PrimePowerImpossibility` exits 0.

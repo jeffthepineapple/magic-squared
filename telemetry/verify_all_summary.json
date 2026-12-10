@@ -1,0 +1,40 @@
+{
+  "time": "2026-12-09T20:01:52",
+  "results": {
+    "MagicSquared/Core/AffineInvariance.lean": "VERIFIED",
+    "MagicSquared/Core/Basic.lean": "VERIFIED",
+    "MagicSquared/Core/Determinant.lean": "VERIFIED",
+    "MagicSquared/Core/EntryBounds.lean": "VERIFIED",
+    "MagicSquared/Core/FourAPAndMoments.lean": "VERIFIED",
+    "MagicSquared/Core/LineDependence.lean": "VERIFIED",
+    "MagicSquared/Core/Lucas.lean": "VERIFIED",
+    "MagicSquared/Core/Primitive.lean": "VERIFIED",
+    "MagicSquared/Core/Pythagorean.lean": "VERIFIED",
+    "MagicSquared/Core/Smoke.lean": "VERIFIED",
+    "MagicSquared/Gaussian/GaussianUnits.lean": "REJECTED",
+    "MagicSquared/Modular/Mod11.lean": "VERIFIED",
+    "MagicSquared/Modular/Mod13.lean": "VERIFIED",
+    "MagicSquared/Modular/Mod16.lean": "VERIFIED",
+    "MagicSquared/Modular/Mod17.lean": "VERIFIED",
+    "MagicSquared/Modular/Mod19.lean": "VERIFIED",
+    "MagicSquared/Modular/Mod23.lean": "VERIFIED",
+    "MagicSquared/Modular/Mod24.lean": "VERIFIED",
+    "MagicSquared/Modular/Mod25.lean": "VERIFIED",
+    "MagicSquared/Modular/Mod27.lean": "VERIFIED",
+    "MagicSquared/Modular/Mod29.lean": "VERIFIED",
+    "MagicSquared/Modular/Mod32.lean": "VERIFIED",
+    "MagicSquared/Modular/Mod5.lean": "VERIFIED",
+    "MagicSquared/Modular/Mod7.lean": "VERIFIED",
+    "MagicSquared/Modular/Mod8Roots.lean": "VERIFIED",
+    "MagicSquared/Modular/Mod9.lean": "VERIFIED",
+    "MagicSquared/Modular/PrimeFiveModEight.lean": "VERIFIED",
+    "MagicSquared/Modular/PrimeMod4.lean": "VERIFIED",
+    "MagicSquared/Modular/PrimeThreeModEight.lean": "VERIFIED",
+    "MagicSquared/Modular/TwoAdicValuations.lean": "VERIFIED",
+    "MagicSquared/Modular/Ultrametric.lean": "VERIFIED"
+  },
+  "counts": {
+    "REJECTED": 1,
+    "VERIFIED": 30
+  }
+}

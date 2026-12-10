@@ -1,0 +1,181 @@
+{
+  "wave": 2,
+  "title": "Megawave 2 — 25 Parallel Subagents (Core Extensions + Modular & p-adic Division)",
+  "agents": [
+    {
+      "team": "Team 1E",
+      "preset": "neon",
+      "role": "Affine & Sign-Flip Invariance",
+      "file": "MagicSquared/Core/AffineInvariance.lean",
+      "prompt": "Import MagicSquared.Core.Basic, MagicSquared.Core.Lucas, MagicSquared.Core.Primitive, Mathlib.Tactic.Ring, Mathlib.Tactic.Linarith.\nProve:\n1. `scale_preserves_magicSquareOfSquares {k : ℤ} (hk : k ≠ 0) (S : Square3x3) (h : IsMagicSquareOfSquares S) : IsMagicSquareOfSquares (S.scale k)` (using `isMagicSum_of_scale`, `allDistinct_of_scale` or reverse, and `IsPosSquare` scaling).\n2. `lucas_sign_flip_u` / `lucas_sign_flip_v` / `lucas_swap_uv`: express `reflectH (lucasSquare C u v)`, `reflectV (lucasSquare C u v)`, `transpose (lucasSquare C u v)`, `rot90 (lucasSquare C u v)` explicitly in `(C, ±u, ±v)`.\n3. `lucas_steps_nonzero`: if `IsMagicSquareOfSquares (lucasSquare C u v)`, then `u ≠ 0 ∧ v ≠ 0 ∧ u + v ≠ 0 ∧ u - v ≠ 0`."
+    },
+    {
+      "team": "Team 1F",
+      "preset": "neon",
+      "role": "Four-AP & Quadratic Moments",
+      "file": "MagicSquared/Core/FourAPAndMoments.lean",
+      "prompt": "Import MagicSquared.Core.Basic, MagicSquared.Core.Lucas, Mathlib.Tactic.Ring.\nProve for `S = lucasSquare C u v`:\n1. `lucas_total_sum`: sum of all 9 entries of `lucasSquare C u v` equals `9 * C`.\n2. `lucas_sum_of_squares`: sum of squares of all 9 entries equals `9 * C ^ 2 + 6 * (u ^ 2 + v ^ 2)`.\n3. `lucas_row0_row2_sq_balance`: `(S.a00^2 + S.a01^2 + S.a02^2) - (S.a20^2 + S.a21^2 + S.a22^2) = 0`.\n4. `lucas_col0_col2_sq_balance`: `(S.a00^2 + S.a10^2 + S.a20^2) - (S.a02^2 + S.a12^2 + S.a22^2) = 0`.\n5. `lucas_corner_edge_sums`: `S.a00 + S.a02 + S.a20 + S.a22 = 4 * C` and `S.a01 + S.a10 + S.a12 + S.a21 = 4 * C`."
+    },
+    {
+      "team": "Team 1G",
+      "preset": "opus",
+      "role": "Determinant & Spectral Polynomials",
+      "file": "MagicSquared/Core/Determinant.lean",
+      "prompt": "Import MagicSquared.Core.Basic, MagicSquared.Core.Lucas, Mathlib.Tactic.Ring.\nDefine `det3 (S : Square3x3) : ℤ` and `trace3 (S : Square3x3) : ℤ := S.a00 + S.a11 + S.a22`.\nProve:\n1. `trace3_lucas (C u v : ℤ) : trace3 (lucasSquare C u v) = 3 * C`.\n2. `det3_lucas (C u v : ℤ) : det3 (lucasSquare C u v) = ...` (exact closed-form polynomial in `C, u, v` proved via `ring`! Verify exact coefficients first, e.g. `2 * C * (u ^ 2 - v ^ 2)` or `3 * C * ...` — check by algebra!).\n3. `det3_rot90`, `det3_reflectH`, `det3_transpose`: exact sign/invariance laws under D4."
+    },
+    {
+      "team": "Team 1H",
+      "preset": "neon",
+      "role": "Entry Ordering & Bounds",
+      "file": "MagicSquared/Core/EntryBounds.lean",
+      "prompt": "Import MagicSquared.Core.Basic, MagicSquared.Core.Lucas, Mathlib.Tactic.Linarith, Mathlib.Tactic.Omega.\nUnder `0 < v`, `v < u`, `u ≠ 2 * v`, and `AllPositiveSquares (lucasSquare C u v)`, prove:\n1. `lucas_u_add_v_lt_center`: `u + v < C` (because `0 < C - u - v`).\n2. `lucas_all_entries_lt_two_center`: every entry in `(lucasSquare C u v).toList` is strictly less than `2 * C`.\n3. `lucas_min_entry_is_edge`: `C - u - v` is strictly smaller than every other entry of `lucasSquare C u v`.\n4. `lucas_max_entry_is_edge`: `C + u + v` is strictly larger than every other entry of `lucasSquare C u v`."
+    },
+    {
+      "team": "Team 1I",
+      "preset": "opus",
+      "role": "Line Rank & Dependence",
+      "file": "MagicSquared/Core/LineDependence.lean",
+      "prompt": "Import MagicSquared.Core.Basic, Mathlib.Tactic.Linarith.\nProve the linear-algebraic dependence of the 8 magic lines on `Square3x3`:\n1. `third_col_forced_of_rows_and_two_cols`: if all 3 rows and 2 columns sum to `M`, then the remaining column MUST sum to `M`.\n2. `third_row_forced_of_cols_and_two_rows`: if all 3 cols and 2 rows sum to `M`, then the remaining row MUST sum to `M`.\n3. `seven_of_eight_lines_omits_diagonal`: if at least 7 of the 8 line sums of `S` equal `M` and not all 8 equal `M`, then ALL 3 rows and ALL 3 columns equal `M` and exactly one diagonal differs from `M`!"
+    },
+    {
+      "team": "Team 2A",
+      "preset": "neon",
+      "role": "Mod 24 & Coprime-6 Obstruction",
+      "file": "MagicSquared/Modular/Mod24.lean",
+      "prompt": "Import MagicSquared.Core.Basic, MagicSquared.Core.Lucas, MagicSquared.Core.Primitive, Mathlib.Data.ZMod.Basic, Mathlib.Tactic.Ring, Mathlib.Tactic.Omega.\nProve:\n1. `even_center_dvd_legs (x c z : ℤ) (h : x ^ 2 + z ^ 2 = 2 * c ^ 2) (hc : (2 : ℤ) ∣ c) : (2 : ℤ) ∣ x ∧ (2 : ℤ) ∣ z`.\n2. `three_dvd_center_dvd_legs (x c z : ℤ) (h : x ^ 2 + z ^ 2 = 2 * c ^ 2) (hc : (3 : ℤ) ∣ c) : (3 : ℤ) ∣ x ∧ (3 : ℤ) ∣ z`.\n3. `primitive_all_roots_coprime_six (R : RootSquare3x3) (hpos : R.AllPos) (hprim : R.IsPrimitive) (hmag : IsMagicSquareOfSquares R.toSquare) :` every one of the 9 roots `R.r_ij` satisfies `¬ (2 ∣ R.r_ij) ∧ ¬ (3 ∣ R.r_ij)`.\n4. `twenty_four_dvd_steps`: if `R` is primitive (`R.AllPos`, `R.IsPrimitive`, `IsMagicSquareOfSquares R.toSquare`) and `R.toSquare = lucasSquare C u v`, then `(24 : ℤ) ∣ u ∧ (24 : ℤ) ∣ v ∧ (24 : ℤ) ∣ (u + v) ∧ (24 : ℤ) ∣ (u - v)`."
+    },
+    {
+      "team": "Team 2B",
+      "preset": "opus",
+      "role": "Primes 3 mod 4 Obstruction",
+      "file": "MagicSquared/Modular/PrimeMod4.lean",
+      "prompt": "Import MagicSquared.Core.Basic, MagicSquared.Core.Lucas, MagicSquared.Core.Primitive, Mathlib.Data.ZMod.Basic, Mathlib.NumberTheory.LegendreSymbol.Basic, Mathlib.Tactic.Ring.\nUsing `ZMod.exists_sq_eq_neg_one_iff` (`IsSquare (-1 : ZMod p) ↔ p % 4 ≠ 3`), prove:\n1. `sum_sq_eq_zero_mod_prime_three_mod_four {p : ℕ} (hp : Nat.Prime p) (hp3 : p % 4 = 3) (x z : ℤ) (h : (p : ℤ) ∣ x ^ 2 + z ^ 2) : (p : ℤ) ∣ x ∧ (p : ℤ) ∣ z`.\n2. `prime_three_mod_four_dvd_three_ap_legs {p : ℕ} (hp : Nat.Prime p) (hp3 : p % 4 = 3) (x c z : ℤ) (h : x ^ 2 + z ^ 2 = 2 * c ^ 2) (hc : (p : ℤ) ∣ c) : (p : ℤ) ∣ x ∧ (p : ℤ) ∣ z`.\n3. `prime_three_mod_four_dvd_all_roots`: if `R : RootSquare3x3` satisfies `IsMagicSquareOfSquares R.toSquare` and prime `p % 4 = 3` divides `R.r11`, then `p` divides all 9 roots of `R`.\n4. `primitive_center_primes_one_mod_four`: if `R.AllPos`, `R.IsPrimitive`, `IsMagicSquareOfSquares R.toSquare`, then EVERY prime `p ∣ R.r11` satisfies `p % 4 = 1`, hence `R.r11 % 4 = 1`."
+    },
+    {
+      "team": "Team 2C",
+      "preset": "neon",
+      "role": "Mod 5 Step Divisibility",
+      "file": "MagicSquared/Modular/Mod5.lean",
+      "prompt": "Import MagicSquared.Core.Basic, MagicSquared.Core.Lucas, Mathlib.Data.ZMod.Basic, Mathlib.Tactic.Ring.\nProve via `decide` on `ZMod 5` and lift to `ℤ`:\n1. `zmod5_lucas_squares_step_prod_zero`: for `C u v : ZMod 5`, if all 9 entries of `lucasSquare` mod 5 are squares in `ZMod 5`, then `u * v * (u + v) * (u - v) = 0` in `ZMod 5`.\n2. `five_dvd_step_prod`: for any `S : Square3x3` with `IsMagicSquareOfSquares S` and `S = lucasSquare C u v`, `(5 : ℤ) ∣ u * v * (u + v) * (u - v)`."
+    },
+    {
+      "team": "Team 2D",
+      "preset": "opus",
+      "role": "p-adic Ultrametric Valuation Theorem",
+      "file": "MagicSquared/Modular/Ultrametric.lean",
+      "prompt": "Import MagicSquared.Core.Basic, MagicSquared.Core.Lucas, Mathlib.NumberTheory.Padics.PadicVal.Basic, Mathlib.Tactic.Ring, Mathlib.Tactic.Omega.\nDefine `vp (p : ℕ) (n : ℤ) : ℕ := padicValNat p n.natAbs`.\nProve:\n1. `vp_add_eq_min_of_ne`: for prime `p`, `u ≠ 0`, `v ≠ 0`, `u + v ≠ 0`, if `vp p u ≠ vp p v` then `vp p (u + v) = min (vp p u) (vp p v)`.\n2. `vp_add_or_sub_eq_of_eq`: for odd prime `p` (`p ≠ 2`), if `vp p u = vp p v` (`u, v, u+v, u-v ≠ 0`), then `vp p (u + v) = vp p u ∨ vp p (u - v) = vp p u`, and both are `≥ vp p u`.\n3. `odd_prime_valuation_three_min`: for odd prime `p` and `u, v, u+v, u-v ≠ 0`, letting `a = min (vp p u) (vp p v)`, `([vp p u, vp p v, vp p (u + v), vp p (u - v)].count a ≥ 3) ∧ (∀ x ∈ [vp p u, vp p v, vp p (u + v), vp p (u - v)], a ≤ x)`.\n4. `odd_prime_valuation_not_all_distinct`: `[vp p u, vp p v, vp p (u + v), vp p (u - v)]` is NOT `Nodup` (cannot have 4 distinct values, nor 3 distinct values)."
+    },
+    {
+      "team": "Team 2E",
+      "preset": "opus",
+      "role": "Primes 3 mod 8 Exclusion",
+      "file": "MagicSquared/Modular/PrimeThreeModEight.lean",
+      "prompt": "Import MagicSquared.Core.Basic, MagicSquared.Core.Lucas, MagicSquared.Core.Primitive, Mathlib.Data.ZMod.Basic, Mathlib.NumberTheory.LegendreSymbol.QuadraticReciprocity, Mathlib.Tactic.Ring.\nUsing `ZMod.exists_sq_eq_two_iff` (`IsSquare (2 : ZMod p) ↔ p % 8 = 1 ∨ p % 8 = 7`), prove:\n1. `prime_three_mod_eight_dvd_leg_imp_center {p : ℕ} (hp : Nat.Prime p) (hp8 : p % 8 = 3) (x c z : ℤ) (h : x ^ 2 + z ^ 2 = 2 * c ^ 2) (hx : (p : ℤ) ∣ x) : (p : ℤ) ∣ c ∧ (p : ℤ) ∣ z`.\n2. `primitive_no_root_divisible_by_prime_three_mod_eight`: in any primitive magic square of squares (`R.AllPos`, `R.IsPrimitive`, `IsMagicSquareOfSquares R.toSquare`), NO prime `p` with `p % 8 = 3` (such as `3, 11, 19, 43, 59, ...`) divides ANY of the 9 roots of `R`!"
+    },
+    {
+      "team": "Team 2F",
+      "preset": "opus",
+      "role": "Primes 5 mod 8 Perimeter Coupling",
+      "file": "MagicSquared/Modular/PrimeFiveModEight.lean",
+      "prompt": "Import MagicSquared.Core.Basic, MagicSquared.Core.Lucas, Mathlib.Data.ZMod.Basic, Mathlib.NumberTheory.LegendreSymbol.QuadraticReciprocity, Mathlib.Tactic.Ring.\nUsing `ZMod.exists_sq_eq_two_iff`, prove:\n`prime_five_mod_eight_dvd_leg_imp_center_and_opp {p : ℕ} (hp : Nat.Prime p) (hp8 : p % 8 = 5) (x c z : ℤ) (h : x ^ 2 + z ^ 2 = 2 * c ^ 2) (hx : (p : ℤ) ∣ x) : (p : ℤ) ∣ c ∧ (p : ℤ) ∣ z`.\nApply it to `lucasSquare` to show that whenever a prime `p ≡ 5 (mod 8)` divides any perimeter root of a magic square of squares, `p` must divide the center root `c` AND the opposite perimeter root (hence `p ^ 2` divides the corresponding step `u`, `v`, `u + v`, or `u - v`)."
+    },
+    {
+      "team": "Team 2G",
+      "preset": "neon",
+      "role": "Mod 8 & Mod 24 Root Congruences",
+      "file": "MagicSquared/Modular/Mod8Roots.lean",
+      "prompt": "Import MagicSquared.Core.Basic, MagicSquared.Core.Primitive, Mathlib.Tactic.Ring, Mathlib.Tactic.Omega.\nProve elementary integer congruence theorems:\n1. `odd_sq_mod_eight (r : ℤ) (hr : ¬ (2 : ℤ) ∣ r) : r ^ 2 % 8 = 1`.\n2. `coprime_six_sq_mod_24 (r : ℤ) (h2 : ¬ (2 : ℤ) ∣ r) (h3 : ¬ (3 : ℤ) ∣ r) : r ^ 2 % 24 = 1`.\n3. `primitive_sum_all_entries_mod_24`: if every root of `R : RootSquare3x3` is coprime to 6 and `R.toSquare` is magic, then the sum of all 9 entries of `R.toSquare` is `≡ 9 (mod 24)`, and the magic sum `M ≡ 3 (mod 24)`."
+    },
+    {
+      "team": "Team 2H",
+      "preset": "neon",
+      "role": "ZMod 16 Local Analysis",
+      "file": "MagicSquared/Modular/Mod16.lean",
+      "prompt": "Import MagicSquared.Core.Basic, MagicSquared.Core.Lucas, Mathlib.Data.ZMod.Basic.\nTest in Python first what universal laws hold in `ZMod 16` for `(C, u, v)` when all 9 entries of `lucasSquare C u v` are odd squares in `ZMod 16` (`C ∈ {1, 9}`, squares in `{1, 9}`). Prove exact `decide`-verified theorems over `ZMod 16` (e.g., all 9 entries equal `C` mod 16 or `8 ∣ u` and `8 ∣ v` and `u, v ∈ {0, 8}` mod 16, and check if `C = 1` vs `C = 9` forces `16 ∣ ...`) and lift to `ℤ`."
+    },
+    {
+      "team": "Team 2I",
+      "preset": "neon",
+      "role": "ZMod 32 Local Analysis",
+      "file": "MagicSquared/Modular/Mod32.lean",
+      "prompt": "Import MagicSquared.Core.Basic, MagicSquared.Core.Lucas, Mathlib.Data.ZMod.Basic.\nTest in Python first all `(C, u, v)` in `ZMod 32` where `C` is an odd square mod 32 (`{1, 9, 17, 25}`) and all 9 Lucas entries are odd squares mod 32 (`{1, 9, 17, 25}`), and `8 ∣ u, v`. Formalize and prove the exact surviving congruence law over `ZMod 32` via `decide` and lift to `ℤ` (e.g. `16 ∣ u` or `16 ∣ v` or `16 ∣ u+v` or `u ≡ v (mod 16)` etc.)."
+    },
+    {
+      "team": "Team 2J",
+      "preset": "neon",
+      "role": "ZMod 9 Local Analysis",
+      "file": "MagicSquared/Modular/Mod9.lean",
+      "prompt": "Import MagicSquared.Core.Basic, MagicSquared.Core.Lucas, Mathlib.Data.ZMod.Basic.\nFirst prove in `ZMod 9`: if `C u v : ZMod 9` with `C ≠ 0` and all 9 Lucas entries are squares in `ZMod 9` (`{0, 1, 4, 7}`), then NONE of the 9 entries is `0` in `ZMod 9` (verify in Python first!), AND prove the exact constraint on `(u, v)` mod 9 (e.g., `3 ∣ u` and `3 ∣ v`, and check if `9 ∣ ...`!). Lift to `ℤ`: whenever `¬ (3 ∣ C)`, none of the 9 squares is divisible by `3`."
+    },
+    {
+      "team": "Team 2K",
+      "preset": "neon",
+      "role": "ZMod 27 Local Analysis",
+      "file": "MagicSquared/Modular/Mod27.lean",
+      "prompt": "Import MagicSquared.Core.Basic, MagicSquared.Core.Lucas, Mathlib.Data.ZMod.Basic.\nTest in Python first `(C, u, v) ∈ (ZMod 27)^3` with `C` a unit square mod 27 and `3 ∣ u, v` where all 9 Lucas entries are squares mod 27. Formalize and prove the exact universal congruence law over `ZMod 27` via `decide` (e.g. `9 ∣ u * v * (u + v) * (u - v)` or stronger!)."
+    },
+    {
+      "team": "Team 2L",
+      "preset": "neon",
+      "role": "ZMod 25 Local Analysis",
+      "file": "MagicSquared/Modular/Mod25.lean",
+      "prompt": "Import MagicSquared.Core.Basic, MagicSquared.Core.Lucas, Mathlib.Data.ZMod.Basic.\nTest in Python first `(C, u, v) ∈ (ZMod 25)^3` where all 9 Lucas entries are squares in `ZMod 25`. Formalize and prove via `decide` the exact mod-25 constraints (both when `5 ∣ C` and when `¬ (5 ∣ C)`, e.g. `25 ∣ u * v * (u + v) * (u - v)` when `5 ∤ C`? Check in Python first so you only state true theorems!)."
+    },
+    {
+      "team": "Team 2M",
+      "preset": "neon",
+      "role": "ZMod 7 Local Analysis",
+      "file": "MagicSquared/Modular/Mod7.lean",
+      "prompt": "Import MagicSquared.Core.Basic, MagicSquared.Core.Lucas, Mathlib.Data.ZMod.Basic.\nTest in Python first `(C, u, v) ∈ (ZMod 7)^3` where all 9 Lucas entries are squares in `ZMod 7`. Prove via `decide` the exact mod-7 laws (e.g. `C = 0 → u = 0 ∧ v = 0`, and when `C ≠ 0`, exact constraint on `u * v * (u + v) * (u - v)` mod 7 if any, or exact surviving tuples count)."
+    },
+    {
+      "team": "Team 2N",
+      "preset": "neon",
+      "role": "ZMod 11 Local Analysis",
+      "file": "MagicSquared/Modular/Mod11.lean",
+      "prompt": "Import MagicSquared.Core.Basic, MagicSquared.Core.Lucas, Mathlib.Data.ZMod.Basic.\nTest in Python first `(C, u, v) ∈ (ZMod 11)^3` where all 9 Lucas entries are squares in `ZMod 11`. Prove via `decide` that `C ≠ 0` implies none of the 9 entries is `0` in `ZMod 11`, and formalize any universal polynomial/divisibility identity on `(C, u, v)` mod 11."
+    },
+    {
+      "team": "Team 2O",
+      "preset": "neon",
+      "role": "ZMod 13 Local Analysis",
+      "file": "MagicSquared/Modular/Mod13.lean",
+      "prompt": "Import MagicSquared.Core.Basic, MagicSquared.Core.Lucas, Mathlib.Data.ZMod.Basic.\nTest in Python first `(C, u, v) ∈ (ZMod 13)^3` where all 9 Lucas entries are squares in `ZMod 13`. Formalize and prove via `decide` the exact mod-13 constraint (e.g. if `C ≠ 0`, check what `u, v` survivors exist and whether `13 ∣ u * v * (u + v) * (u - v)` or similar holds!)."
+    },
+    {
+      "team": "Team 2P",
+      "preset": "neon",
+      "role": "ZMod 17 Local Analysis",
+      "file": "MagicSquared/Modular/Mod17.lean",
+      "prompt": "Import MagicSquared.Core.Basic, MagicSquared.Core.Lucas, Mathlib.Data.ZMod.Basic.\nTest in Python first `(C, u, v) ∈ (ZMod 17)^3` where all 9 Lucas entries are squares in `ZMod 17`. Formalize and prove via `decide` the exact mod-17 survivor law."
+    },
+    {
+      "team": "Team 2Q",
+      "preset": "neon",
+      "role": "ZMod 19 Local Analysis",
+      "file": "MagicSquared/Modular/Mod19.lean",
+      "prompt": "Import MagicSquared.Core.Basic, MagicSquared.Core.Lucas, Mathlib.Data.ZMod.Basic.\nTest in Python first `(C, u, v) ∈ (ZMod 19)^3` where all 9 Lucas entries are squares in `ZMod 19`. Prove via `decide` that `C ≠ 0` forbids any entry being `0` in `ZMod 19`, and formalize any surviving mod-19 constraint."
+    },
+    {
+      "team": "Team 2R",
+      "preset": "neon",
+      "role": "ZMod 23 Local Analysis",
+      "file": "MagicSquared/Modular/Mod23.lean",
+      "prompt": "Import MagicSquared.Core.Basic, MagicSquared.Core.Lucas, Mathlib.Data.ZMod.Basic.\nTest in Python first `(C, u, v) ∈ (ZMod 23)^3` where all 9 Lucas entries are squares in `ZMod 23`. Formalize and prove via `decide` the exact mod-23 survivor law."
+    },
+    {
+      "team": "Team 2S",
+      "preset": "neon",
+      "role": "ZMod 29 Local Analysis",
+      "file": "MagicSquared/Modular/Mod29.lean",
+      "prompt": "Import MagicSquared.Core.Basic, MagicSquared.Core.Lucas, Mathlib.Data.ZMod.Basic.\nTest in Python first `(C, u, v) ∈ (ZMod 29)^3` where all 9 Lucas entries are squares in `ZMod 29`. Formalize and prove via `decide` the exact mod-29 survivor law."
+    },
+    {
+      "team": "Team 2T",
+      "preset": "opus",
+      "role": "2-adic Step Valuation (2^13 Divisibility)",
+      "file": "MagicSquared/Modular/TwoAdicValuations.lean",
+      "prompt": "Import MagicSquared.Core.Basic, MagicSquared.Core.Lucas, MagicSquared.Core.Primitive, Mathlib.Tactic.Ring, Mathlib.Tactic.Omega.\nProve:\n1. `two_pow_thirteen_dvd_step_prod_of_eight_dvd`: for ANY integers `u v : ℤ`, if `(8 : ℤ) ∣ u` and `(8 : ℤ) ∣ v`, then **`(8192 : ℤ) ∣ u * v * (u + v) * (u - v)`** (`2^13 = 8192`)! (Proof: write `u = 8 * a`, `v = 8 * b`, so product is `4096 * a * b * (a + b) * (a - b)`; since `a * b * (a + b) * (a - b)` is ALWAYS even — if `a` or `b` is even, done; if both are odd, `a + b` is even! — `2^13` ALWAYS divides the product! Even stronger: if both `a, b` are odd, `a^2 - b^2 ≡ 0 (mod 8)`, so **`2^15 ∣ ...`** when both odd, and **`2^14`** if one is `2 mod 4`? Actually check `a=1, b=2`: `1 * 2 * 3 * (-1) = -6`, `v_2 = 1`, so `2^13` is the EXACT sharp universal power!!).\n2. Combine with `8 ∣ u, v` on primitive magic squares of squares (prove `eight_dvd_steps_of_odd_center` directly or via odd squares `x^2 + z^2 = 2 c^2` -> `x, c, z` all odd -> `z^2 - c^2` divisible by `8`!) to prove **`eight_thousand_one_hundred_ninety_two_dvd_step_prod`** for every primitive magic square of squares!"
+    }
+  ]
+}

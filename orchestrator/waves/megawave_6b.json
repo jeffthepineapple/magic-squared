@@ -1,0 +1,20 @@
+{
+  "wave": 6,
+  "title": "Megawave 6B — Master Library Entrypoint & Adversarial Axiom Audit",
+  "agents": [
+    {
+      "team": "Team 10A",
+      "preset": "neon",
+      "role": "Master Library Entrypoint",
+      "file": "MagicSquared.lean",
+      "prompt": "Scan all `.lean` files under `MagicSquared/` (excluding `Smoke.lean` and `Audit.lean` if not yet built) and write `MagicSquared.lean` importing every verified module cleanly with clear section comments and module docstrings summarizing all proved theorems. Verify with `python3 orchestrator/check_lean.py MagicSquared.lean`."
+    },
+    {
+      "team": "Team 10B",
+      "preset": "opus",
+      "role": "Adversarial Reviewer & Axiom Auditor",
+      "file": "MagicSquared/Audit.lean",
+      "prompt": "Audit `MagicSquared/Core/Basic.lean` and all headline theorems across Core, Modular, Gaussian, Elliptic, Geometry, Descent, Literature, Certificates, and Synthesis.\nImport all headline modules, write `#print axioms` for every major theorem, and verify:\n1. Zero `sorry` or `admit` anywhere.\n2. Pure mathematical theorems use only `[propext, Classical.choice, Quot.sound]` (documenting `Lean.ofReduceBool` if `native_decide` is used in `Certificates`).\n3. `IsMagicSquareOfSquares` has no vacuous or unintended strengthenings.\nVerify with `python3 orchestrator/check_lean.py MagicSquared/Audit.lean`."
+    }
+  ]
+}

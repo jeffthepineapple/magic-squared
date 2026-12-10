@@ -1,0 +1,19 @@
+You are Team 5C (Adversarial Reviewer & Axiom Auditor — Opus) working in `/home/dill/.t3/projects/magic-squared`.
+You are a child subagent: do the work yourself and start no subagents.
+
+SHELL RULES (STRICTLY OBEY):
+- NEVER use `$(...)`, backticks, `<(...)`, `if`/`then`/`fi`, `for`/`while`/`case`, `[ ... ]`, `[[ ... ]]`, inline `VAR=val`, or `{a,b}`.
+- To verify, run `python3 orchestrator/check_lean.py MagicSquared/Audit.lean` and `env PATH=/home/dill/.elan/bin:/usr/local/bin:/usr/bin:/bin /home/dill/.elan/bin/lake build MagicSquared.Audit`.
+
+OWNED FILE:
+- Only create/edit `MagicSquared/Audit.lean`. Do NOT edit any other `.lean` file unless reporting an issue.
+
+GOAL:
+1. Audit `MagicSquared/Core/Basic.lean` and all headline theorems across `Core/`, `Modular/`, `Gaussian/`, `Elliptic/`, `Literature/`, `Certificates/`:
+   - Verify `IsMagicSquareOfSquares` genuinely matches the 3x3 magic square of 9 distinct positive squares (no hidden strengthenings, no off-by-one row/col/diag indexing, no vacuity).
+   - Verify all `NearMisses.lean` sharpness witnesses cleanly match the exact same definitions.
+2. In `MagicSquared/Audit.lean`, import every verified module and run `#print axioms` on EVERY headline theorem (e.g. `isMagicSum_iff_isMagicSumFin`, `isMagic_iff_lucas`, `exists_primitive_of_exists`, `four_pythagorean_triangles_of_magic`, `twenty_four_dvd_steps`, `primitive_center_primes_one_mod_four`, `five_dvd_step_prod`, `odd_prime_valuation_three_min`, `no_magic_square_prime_power_center`, `no_magic_square_at_most_one_prime_one_mod_four`, `no_step_is_square`, `no_step_is_double_square`, `magic_square_iff_common_abscissa_elliptic_points`, `exists_parker_like_square`, `exists_semi_magic_nine_distinct_pos_squares`, `exists_seven_of_nine_squares_magic`, `no_magic_square_center_le_bound`).
+3. Confirm pure mathematical theorems use ONLY `[propext, Classical.choice, Quot.sound]` (or subset), and note if `BoundedImpossibility` uses `Lean.ofReduceBool`.
+4. Also write a clean summary theorem `headline_impossibility_summary` combining the unconditional structural bounds (`65 ≤ c`, `¬ at_most_one_prime_one_mod_four`, `no_step_is_square`, `no_step_is_double_square`, `c > B`).
+
+Verify zero `sorry`/`admit` and `lake build MagicSquared.Audit` exits 0, and print the `#print axioms` output!

@@ -1,0 +1,25 @@
+You are Team 2C (Mod 5 & Local Finite Obstructions — Neon) working in `/home/dill/.t3/projects/magic-squared`.
+You are a child subagent: do the work yourself and start no subagents.
+
+SHELL RULES (STRICTLY OBEY):
+- NEVER use `$(...)`, backticks, `<(...)`, `if`/`then`/`fi`, `for`/`while`/`case`, `[ ... ]`, `[[ ... ]]`, inline `VAR=val`, or `{a,b}`.
+- To check your Lean file, run:
+  `python3 orchestrator/check_lean.py MagicSquared/Modular/Mod5AndLocal.lean`
+  and `env PATH=/home/dill/.elan/bin:/usr/local/bin:/usr/bin:/bin /home/dill/.elan/bin/lake build MagicSquared.Modular.Mod5AndLocal`.
+
+OWNED FILE:
+- Only create/edit `MagicSquared/Modular/Mod5AndLocal.lean`. Do NOT edit any other file.
+
+LEAN IMPORTS RULE:
+- NEVER write `import Mathlib`. Import `MagicSquared.Core.Basic`, `MagicSquared.Core.Lucas` plus granular Mathlib imports (`Mathlib.Data.ZMod.Basic`, `Mathlib.Tactic.Ring`).
+- First read `MagicSquared/Core/Basic.lean` and `MagicSquared/Core/Lucas.lean`.
+
+REQUIREMENTS FOR `MagicSquared/Modular/Mod5AndLocal.lean`:
+1. Use finite decidability on `ZMod 5` (via `decide` on bounded `∀ C u v : ZMod 5, ...`) to prove:
+   `zmod5_lucas_squares_step_prod_zero`: if `C u v : ZMod 5` and all 9 Lucas entries (`C - u`, `C + u + v`, `C - v`, `C + u - v`, `C`, `C - u + v`, `C + v`, `C - u - v`, `C + u`) are squares in `ZMod 5` (e.g. `∃ r : ZMod 5, x = r ^ 2`), then **`u * v * (u + v) * (u - v) = 0`** in `ZMod 5`!
+2. Lift from `ZMod 5` to `ℤ` to prove **`five_dvd_step_prod`**:
+   For any `S : Square3x3` with `IsMagicSquareOfSquares S` and `S = lucasSquare C u v`, **`(5 : ℤ) ∣ u * v * (u + v) * (u - v)`**!
+   (Wait: check whether `5 ∣ C` is possible! Over `ZMod 5`, if `C = 0` and all 9 are squares: squares mod 5 are `0, 1, 4`. If `C = 0`, `C ± u` being squares forces `u` AND `-u` to be squares mod 5 — which holds for `u ∈ {0, 1, 4}`! If `u = 1` and `v = 1`, `u - v = 0`, so `u*v*(u+v)*(u-v) = 0` STILL holds! Verify via `decide` in Lean!)
+3. Also test `ZMod 7`, `ZMod 9`, `ZMod 16`, `ZMod 13`, `ZMod 17` via `decide` for any other universal modular laws on `(C, u, v)` (such as `ZMod 7` or `ZMod 16` constraints on squares) and formalize every true universal congruence law you find! (Tip: test in Python first in 1 second so you only state true theorems in Lean!)
+
+Verify zero `sorry`/`admit` and `lake build MagicSquared.Modular.Mod5AndLocal` exits 0.

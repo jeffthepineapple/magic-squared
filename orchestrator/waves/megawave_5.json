@@ -1,0 +1,160 @@
+{
+  "wave": 5,
+  "title": "Megawave 5 \u2014 22 Parallel Subagents (20 Verification Shards c <= 25000 + Sharpness & Power Sums)",
+  "agents": [
+    {
+      "team": "Team 7B_01",
+      "preset": "neon",
+      "role": "Certified Center Shard 1..1250",
+      "file": "MagicSquared/Certificates/Shard01.lean",
+      "prompt": "Import MagicSquared.Certificates.CheckerSoundness.\nProve **`shard_01_no_candidate`** :\n`\u2200 c : \u2115, 1 \u2264 c \u2192 c \u2264 1250 \u2192 checkCenterCandidate c = false`.\nImplementation tip: define a helper `checkRange (lo hi : \u2115) : Bool := (List.range (hi + 1 - lo)).all (fun k => !(checkCenterCandidate (lo + k)))` (or `Nat.all` / `Finset.Icc`), prove `\u2200 k < (hi + 1 - lo), ...` -> `\u2200 c, lo \u2264 c \u2192 c \u2264 hi \u2192 checkCenterCandidate c = false` from `checkRange 1 1250 = true`! Benchmark `decide` first; if `decide` takes > 5s on `1250` integers, use `native_decide` so `check_lean.py` finishes in < 3s!"
+    },
+    {
+      "team": "Team 7B_02",
+      "preset": "neon",
+      "role": "Certified Center Shard 1251..2500",
+      "file": "MagicSquared/Certificates/Shard02.lean",
+      "prompt": "Import MagicSquared.Certificates.CheckerSoundness.\nProve **`shard_02_no_candidate`** :\n`\u2200 c : \u2115, 1251 \u2264 c \u2192 c \u2264 2500 \u2192 checkCenterCandidate c = false`.\nImplementation tip: define a helper `checkRange (lo hi : \u2115) : Bool := (List.range (hi + 1 - lo)).all (fun k => !(checkCenterCandidate (lo + k)))` (or `Nat.all` / `Finset.Icc`), prove `\u2200 k < (hi + 1 - lo), ...` -> `\u2200 c, lo \u2264 c \u2192 c \u2264 hi \u2192 checkCenterCandidate c = false` from `checkRange 1251 2500 = true`! Benchmark `decide` first; if `decide` takes > 5s on `1250` integers, use `native_decide` so `check_lean.py` finishes in < 3s!"
+    },
+    {
+      "team": "Team 7B_03",
+      "preset": "neon",
+      "role": "Certified Center Shard 2501..3750",
+      "file": "MagicSquared/Certificates/Shard03.lean",
+      "prompt": "Import MagicSquared.Certificates.CheckerSoundness.\nProve **`shard_03_no_candidate`** :\n`\u2200 c : \u2115, 2501 \u2264 c \u2192 c \u2264 3750 \u2192 checkCenterCandidate c = false`.\nImplementation tip: define a helper `checkRange (lo hi : \u2115) : Bool := (List.range (hi + 1 - lo)).all (fun k => !(checkCenterCandidate (lo + k)))` (or `Nat.all` / `Finset.Icc`), prove `\u2200 k < (hi + 1 - lo), ...` -> `\u2200 c, lo \u2264 c \u2192 c \u2264 hi \u2192 checkCenterCandidate c = false` from `checkRange 2501 3750 = true`! Benchmark `decide` first; if `decide` takes > 5s on `1250` integers, use `native_decide` so `check_lean.py` finishes in < 3s!"
+    },
+    {
+      "team": "Team 7B_04",
+      "preset": "neon",
+      "role": "Certified Center Shard 3751..5000",
+      "file": "MagicSquared/Certificates/Shard04.lean",
+      "prompt": "Import MagicSquared.Certificates.CheckerSoundness.\nProve **`shard_04_no_candidate`** :\n`\u2200 c : \u2115, 3751 \u2264 c \u2192 c \u2264 5000 \u2192 checkCenterCandidate c = false`.\nImplementation tip: define a helper `checkRange (lo hi : \u2115) : Bool := (List.range (hi + 1 - lo)).all (fun k => !(checkCenterCandidate (lo + k)))` (or `Nat.all` / `Finset.Icc`), prove `\u2200 k < (hi + 1 - lo), ...` -> `\u2200 c, lo \u2264 c \u2192 c \u2264 hi \u2192 checkCenterCandidate c = false` from `checkRange 3751 5000 = true`! Benchmark `decide` first; if `decide` takes > 5s on `1250` integers, use `native_decide` so `check_lean.py` finishes in < 3s!"
+    },
+    {
+      "team": "Team 7B_05",
+      "preset": "neon",
+      "role": "Certified Center Shard 5001..6250",
+      "file": "MagicSquared/Certificates/Shard05.lean",
+      "prompt": "Import MagicSquared.Certificates.CheckerSoundness.\nProve **`shard_05_no_candidate`** :\n`\u2200 c : \u2115, 5001 \u2264 c \u2192 c \u2264 6250 \u2192 checkCenterCandidate c = false`.\nImplementation tip: define a helper `checkRange (lo hi : \u2115) : Bool := (List.range (hi + 1 - lo)).all (fun k => !(checkCenterCandidate (lo + k)))` (or `Nat.all` / `Finset.Icc`), prove `\u2200 k < (hi + 1 - lo), ...` -> `\u2200 c, lo \u2264 c \u2192 c \u2264 hi \u2192 checkCenterCandidate c = false` from `checkRange 5001 6250 = true`! Benchmark `decide` first; if `decide` takes > 5s on `1250` integers, use `native_decide` so `check_lean.py` finishes in < 3s!"
+    },
+    {
+      "team": "Team 7B_06",
+      "preset": "neon",
+      "role": "Certified Center Shard 6251..7500",
+      "file": "MagicSquared/Certificates/Shard06.lean",
+      "prompt": "Import MagicSquared.Certificates.CheckerSoundness.\nProve **`shard_06_no_candidate`** :\n`\u2200 c : \u2115, 6251 \u2264 c \u2192 c \u2264 7500 \u2192 checkCenterCandidate c = false`.\nImplementation tip: define a helper `checkRange (lo hi : \u2115) : Bool := (List.range (hi + 1 - lo)).all (fun k => !(checkCenterCandidate (lo + k)))` (or `Nat.all` / `Finset.Icc`), prove `\u2200 k < (hi + 1 - lo), ...` -> `\u2200 c, lo \u2264 c \u2192 c \u2264 hi \u2192 checkCenterCandidate c = false` from `checkRange 6251 7500 = true`! Benchmark `decide` first; if `decide` takes > 5s on `1250` integers, use `native_decide` so `check_lean.py` finishes in < 3s!"
+    },
+    {
+      "team": "Team 7B_07",
+      "preset": "neon",
+      "role": "Certified Center Shard 7501..8750",
+      "file": "MagicSquared/Certificates/Shard07.lean",
+      "prompt": "Import MagicSquared.Certificates.CheckerSoundness.\nProve **`shard_07_no_candidate`** :\n`\u2200 c : \u2115, 7501 \u2264 c \u2192 c \u2264 8750 \u2192 checkCenterCandidate c = false`.\nImplementation tip: define a helper `checkRange (lo hi : \u2115) : Bool := (List.range (hi + 1 - lo)).all (fun k => !(checkCenterCandidate (lo + k)))` (or `Nat.all` / `Finset.Icc`), prove `\u2200 k < (hi + 1 - lo), ...` -> `\u2200 c, lo \u2264 c \u2192 c \u2264 hi \u2192 checkCenterCandidate c = false` from `checkRange 7501 8750 = true`! Benchmark `decide` first; if `decide` takes > 5s on `1250` integers, use `native_decide` so `check_lean.py` finishes in < 3s!"
+    },
+    {
+      "team": "Team 7B_08",
+      "preset": "neon",
+      "role": "Certified Center Shard 8751..10000",
+      "file": "MagicSquared/Certificates/Shard08.lean",
+      "prompt": "Import MagicSquared.Certificates.CheckerSoundness.\nProve **`shard_08_no_candidate`** :\n`\u2200 c : \u2115, 8751 \u2264 c \u2192 c \u2264 10000 \u2192 checkCenterCandidate c = false`.\nImplementation tip: define a helper `checkRange (lo hi : \u2115) : Bool := (List.range (hi + 1 - lo)).all (fun k => !(checkCenterCandidate (lo + k)))` (or `Nat.all` / `Finset.Icc`), prove `\u2200 k < (hi + 1 - lo), ...` -> `\u2200 c, lo \u2264 c \u2192 c \u2264 hi \u2192 checkCenterCandidate c = false` from `checkRange 8751 10000 = true`! Benchmark `decide` first; if `decide` takes > 5s on `1250` integers, use `native_decide` so `check_lean.py` finishes in < 3s!"
+    },
+    {
+      "team": "Team 7B_09",
+      "preset": "neon",
+      "role": "Certified Center Shard 10001..11250",
+      "file": "MagicSquared/Certificates/Shard09.lean",
+      "prompt": "Import MagicSquared.Certificates.CheckerSoundness.\nProve **`shard_09_no_candidate`** :\n`\u2200 c : \u2115, 10001 \u2264 c \u2192 c \u2264 11250 \u2192 checkCenterCandidate c = false`.\nImplementation tip: define a helper `checkRange (lo hi : \u2115) : Bool := (List.range (hi + 1 - lo)).all (fun k => !(checkCenterCandidate (lo + k)))` (or `Nat.all` / `Finset.Icc`), prove `\u2200 k < (hi + 1 - lo), ...` -> `\u2200 c, lo \u2264 c \u2192 c \u2264 hi \u2192 checkCenterCandidate c = false` from `checkRange 10001 11250 = true`! Benchmark `decide` first; if `decide` takes > 5s on `1250` integers, use `native_decide` so `check_lean.py` finishes in < 3s!"
+    },
+    {
+      "team": "Team 7B_10",
+      "preset": "neon",
+      "role": "Certified Center Shard 11251..12500",
+      "file": "MagicSquared/Certificates/Shard10.lean",
+      "prompt": "Import MagicSquared.Certificates.CheckerSoundness.\nProve **`shard_10_no_candidate`** :\n`\u2200 c : \u2115, 11251 \u2264 c \u2192 c \u2264 12500 \u2192 checkCenterCandidate c = false`.\nImplementation tip: define a helper `checkRange (lo hi : \u2115) : Bool := (List.range (hi + 1 - lo)).all (fun k => !(checkCenterCandidate (lo + k)))` (or `Nat.all` / `Finset.Icc`), prove `\u2200 k < (hi + 1 - lo), ...` -> `\u2200 c, lo \u2264 c \u2192 c \u2264 hi \u2192 checkCenterCandidate c = false` from `checkRange 11251 12500 = true`! Benchmark `decide` first; if `decide` takes > 5s on `1250` integers, use `native_decide` so `check_lean.py` finishes in < 3s!"
+    },
+    {
+      "team": "Team 7B_11",
+      "preset": "neon",
+      "role": "Certified Center Shard 12501..13750",
+      "file": "MagicSquared/Certificates/Shard11.lean",
+      "prompt": "Import MagicSquared.Certificates.CheckerSoundness.\nProve **`shard_11_no_candidate`** :\n`\u2200 c : \u2115, 12501 \u2264 c \u2192 c \u2264 13750 \u2192 checkCenterCandidate c = false`.\nImplementation tip: define a helper `checkRange (lo hi : \u2115) : Bool := (List.range (hi + 1 - lo)).all (fun k => !(checkCenterCandidate (lo + k)))` (or `Nat.all` / `Finset.Icc`), prove `\u2200 k < (hi + 1 - lo), ...` -> `\u2200 c, lo \u2264 c \u2192 c \u2264 hi \u2192 checkCenterCandidate c = false` from `checkRange 12501 13750 = true`! Benchmark `decide` first; if `decide` takes > 5s on `1250` integers, use `native_decide` so `check_lean.py` finishes in < 3s!"
+    },
+    {
+      "team": "Team 7B_12",
+      "preset": "neon",
+      "role": "Certified Center Shard 13751..15000",
+      "file": "MagicSquared/Certificates/Shard12.lean",
+      "prompt": "Import MagicSquared.Certificates.CheckerSoundness.\nProve **`shard_12_no_candidate`** :\n`\u2200 c : \u2115, 13751 \u2264 c \u2192 c \u2264 15000 \u2192 checkCenterCandidate c = false`.\nImplementation tip: define a helper `checkRange (lo hi : \u2115) : Bool := (List.range (hi + 1 - lo)).all (fun k => !(checkCenterCandidate (lo + k)))` (or `Nat.all` / `Finset.Icc`), prove `\u2200 k < (hi + 1 - lo), ...` -> `\u2200 c, lo \u2264 c \u2192 c \u2264 hi \u2192 checkCenterCandidate c = false` from `checkRange 13751 15000 = true`! Benchmark `decide` first; if `decide` takes > 5s on `1250` integers, use `native_decide` so `check_lean.py` finishes in < 3s!"
+    },
+    {
+      "team": "Team 7B_13",
+      "preset": "neon",
+      "role": "Certified Center Shard 15001..16250",
+      "file": "MagicSquared/Certificates/Shard13.lean",
+      "prompt": "Import MagicSquared.Certificates.CheckerSoundness.\nProve **`shard_13_no_candidate`** :\n`\u2200 c : \u2115, 15001 \u2264 c \u2192 c \u2264 16250 \u2192 checkCenterCandidate c = false`.\nImplementation tip: define a helper `checkRange (lo hi : \u2115) : Bool := (List.range (hi + 1 - lo)).all (fun k => !(checkCenterCandidate (lo + k)))` (or `Nat.all` / `Finset.Icc`), prove `\u2200 k < (hi + 1 - lo), ...` -> `\u2200 c, lo \u2264 c \u2192 c \u2264 hi \u2192 checkCenterCandidate c = false` from `checkRange 15001 16250 = true`! Benchmark `decide` first; if `decide` takes > 5s on `1250` integers, use `native_decide` so `check_lean.py` finishes in < 3s!"
+    },
+    {
+      "team": "Team 7B_14",
+      "preset": "neon",
+      "role": "Certified Center Shard 16251..17500",
+      "file": "MagicSquared/Certificates/Shard14.lean",
+      "prompt": "Import MagicSquared.Certificates.CheckerSoundness.\nProve **`shard_14_no_candidate`** :\n`\u2200 c : \u2115, 16251 \u2264 c \u2192 c \u2264 17500 \u2192 checkCenterCandidate c = false`.\nImplementation tip: define a helper `checkRange (lo hi : \u2115) : Bool := (List.range (hi + 1 - lo)).all (fun k => !(checkCenterCandidate (lo + k)))` (or `Nat.all` / `Finset.Icc`), prove `\u2200 k < (hi + 1 - lo), ...` -> `\u2200 c, lo \u2264 c \u2192 c \u2264 hi \u2192 checkCenterCandidate c = false` from `checkRange 16251 17500 = true`! Benchmark `decide` first; if `decide` takes > 5s on `1250` integers, use `native_decide` so `check_lean.py` finishes in < 3s!"
+    },
+    {
+      "team": "Team 7B_15",
+      "preset": "neon",
+      "role": "Certified Center Shard 17501..18750",
+      "file": "MagicSquared/Certificates/Shard15.lean",
+      "prompt": "Import MagicSquared.Certificates.CheckerSoundness.\nProve **`shard_15_no_candidate`** :\n`\u2200 c : \u2115, 17501 \u2264 c \u2192 c \u2264 18750 \u2192 checkCenterCandidate c = false`.\nImplementation tip: define a helper `checkRange (lo hi : \u2115) : Bool := (List.range (hi + 1 - lo)).all (fun k => !(checkCenterCandidate (lo + k)))` (or `Nat.all` / `Finset.Icc`), prove `\u2200 k < (hi + 1 - lo), ...` -> `\u2200 c, lo \u2264 c \u2192 c \u2264 hi \u2192 checkCenterCandidate c = false` from `checkRange 17501 18750 = true`! Benchmark `decide` first; if `decide` takes > 5s on `1250` integers, use `native_decide` so `check_lean.py` finishes in < 3s!"
+    },
+    {
+      "team": "Team 7B_16",
+      "preset": "neon",
+      "role": "Certified Center Shard 18751..20000",
+      "file": "MagicSquared/Certificates/Shard16.lean",
+      "prompt": "Import MagicSquared.Certificates.CheckerSoundness.\nProve **`shard_16_no_candidate`** :\n`\u2200 c : \u2115, 18751 \u2264 c \u2192 c \u2264 20000 \u2192 checkCenterCandidate c = false`.\nImplementation tip: define a helper `checkRange (lo hi : \u2115) : Bool := (List.range (hi + 1 - lo)).all (fun k => !(checkCenterCandidate (lo + k)))` (or `Nat.all` / `Finset.Icc`), prove `\u2200 k < (hi + 1 - lo), ...` -> `\u2200 c, lo \u2264 c \u2192 c \u2264 hi \u2192 checkCenterCandidate c = false` from `checkRange 18751 20000 = true`! Benchmark `decide` first; if `decide` takes > 5s on `1250` integers, use `native_decide` so `check_lean.py` finishes in < 3s!"
+    },
+    {
+      "team": "Team 7B_17",
+      "preset": "neon",
+      "role": "Certified Center Shard 20001..21250",
+      "file": "MagicSquared/Certificates/Shard17.lean",
+      "prompt": "Import MagicSquared.Certificates.CheckerSoundness.\nProve **`shard_17_no_candidate`** :\n`\u2200 c : \u2115, 20001 \u2264 c \u2192 c \u2264 21250 \u2192 checkCenterCandidate c = false`.\nImplementation tip: define a helper `checkRange (lo hi : \u2115) : Bool := (List.range (hi + 1 - lo)).all (fun k => !(checkCenterCandidate (lo + k)))` (or `Nat.all` / `Finset.Icc`), prove `\u2200 k < (hi + 1 - lo), ...` -> `\u2200 c, lo \u2264 c \u2192 c \u2264 hi \u2192 checkCenterCandidate c = false` from `checkRange 20001 21250 = true`! Benchmark `decide` first; if `decide` takes > 5s on `1250` integers, use `native_decide` so `check_lean.py` finishes in < 3s!"
+    },
+    {
+      "team": "Team 7B_18",
+      "preset": "neon",
+      "role": "Certified Center Shard 21251..22500",
+      "file": "MagicSquared/Certificates/Shard18.lean",
+      "prompt": "Import MagicSquared.Certificates.CheckerSoundness.\nProve **`shard_18_no_candidate`** :\n`\u2200 c : \u2115, 21251 \u2264 c \u2192 c \u2264 22500 \u2192 checkCenterCandidate c = false`.\nImplementation tip: define a helper `checkRange (lo hi : \u2115) : Bool := (List.range (hi + 1 - lo)).all (fun k => !(checkCenterCandidate (lo + k)))` (or `Nat.all` / `Finset.Icc`), prove `\u2200 k < (hi + 1 - lo), ...` -> `\u2200 c, lo \u2264 c \u2192 c \u2264 hi \u2192 checkCenterCandidate c = false` from `checkRange 21251 22500 = true`! Benchmark `decide` first; if `decide` takes > 5s on `1250` integers, use `native_decide` so `check_lean.py` finishes in < 3s!"
+    },
+    {
+      "team": "Team 7B_19",
+      "preset": "neon",
+      "role": "Certified Center Shard 22501..23750",
+      "file": "MagicSquared/Certificates/Shard19.lean",
+      "prompt": "Import MagicSquared.Certificates.CheckerSoundness.\nProve **`shard_19_no_candidate`** :\n`\u2200 c : \u2115, 22501 \u2264 c \u2192 c \u2264 23750 \u2192 checkCenterCandidate c = false`.\nImplementation tip: define a helper `checkRange (lo hi : \u2115) : Bool := (List.range (hi + 1 - lo)).all (fun k => !(checkCenterCandidate (lo + k)))` (or `Nat.all` / `Finset.Icc`), prove `\u2200 k < (hi + 1 - lo), ...` -> `\u2200 c, lo \u2264 c \u2192 c \u2264 hi \u2192 checkCenterCandidate c = false` from `checkRange 22501 23750 = true`! Benchmark `decide` first; if `decide` takes > 5s on `1250` integers, use `native_decide` so `check_lean.py` finishes in < 3s!"
+    },
+    {
+      "team": "Team 7B_20",
+      "preset": "neon",
+      "role": "Certified Center Shard 23751..25000",
+      "file": "MagicSquared/Certificates/Shard20.lean",
+      "prompt": "Import MagicSquared.Certificates.CheckerSoundness.\nProve **`shard_20_no_candidate`** :\n`\u2200 c : \u2115, 23751 \u2264 c \u2192 c \u2264 25000 \u2192 checkCenterCandidate c = false`.\nImplementation tip: define a helper `checkRange (lo hi : \u2115) : Bool := (List.range (hi + 1 - lo)).all (fun k => !(checkCenterCandidate (lo + k)))` (or `Nat.all` / `Finset.Icc`), prove `\u2200 k < (hi + 1 - lo), ...` -> `\u2200 c, lo \u2264 c \u2192 c \u2264 hi \u2192 checkCenterCandidate c = false` from `checkRange 23751 25000 = true`! Benchmark `decide` first; if `decide` takes > 5s on `1250` integers, use `native_decide` so `check_lean.py` finishes in < 3s!"
+    },
+    {
+      "team": "Team 8H",
+      "preset": "neon",
+      "role": "Sharpness & Axiom-Independence Synthesis",
+      "file": "MagicSquared/Literature/SharpnessSynthesis.lean",
+      "prompt": "Import MagicSquared.Core.Basic, MagicSquared.Literature.ParkerSquare, MagicSquared.Literature.RepeatedEightLines, MagicSquared.Literature.EulerSemiMagic, MagicSquared.Literature.SallowsSevenLines, MagicSquared.Literature.BremnerSevenSquares, MagicSquared.Geometry.FourCenterLinesSolved, MagicSquared.Geometry.MultiplicativeMagicSquares.\nProve **`all_hypothesis_sharpness_witnesses`**: a single conjunctive theorem packing all 6 verified sharpness witnesses (8/8 repeated squares, 6/8 semi-magic 9 distinct squares, 7/8 lines 9 distinct squares, 7/9 squares magic, 4/4 center lines 9 distinct squares, multiplicative 8/8 magic 9 distinct squares), demonstrating that weakening ANY constraint of `IsMagicSquareOfSquares` immediately admits verified solutions!"
+    },
+    {
+      "team": "Team 5K",
+      "preset": "opus",
+      "role": "Power-Sum Hierarchy on Magic Squares",
+      "file": "MagicSquared/Geometry/PowerSumHierarchy.lean",
+      "prompt": "Import MagicSquared.Core.Basic, MagicSquared.Core.Lucas, MagicSquared.Core.FourAPAndMoments, Mathlib.Tactic.Ring.\nProve the complete k=1,2,3 power-sum hierarchy for `lucasSquare C u v`: 1st power sums (all 8 lines = 3C), 2nd power sums along all 8 lines (explicit closed forms showing why Row 0 = Row 2 and Col 0 = Col 2 while diagonals and center rows differ by multiples of `u*v` and `u^2 - v^2`), and 3rd power sum of all 9 entries (`9 * C^3 + 18 * C * (u^2 + v^2)`)."
+    }
+  ]
+}
