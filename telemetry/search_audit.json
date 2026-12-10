@@ -1,0 +1,1194 @@
+{
+  "audit_status": "PASS",
+  "generated_at_utc": "2026-12-10T04:26:54Z",
+  "audit_runtime_seconds": 0.492,
+  "error_count": 0,
+  "errors": [],
+  "headline_bounds": {
+    "lean_certified_center_bound_B": 150000,
+    "lean_certified_center_interval": "[1..150000]",
+    "lean_certified_center_entry_C_gt": 22500000000,
+    "lean_certified_magic_sum_M_gt": 67500000000,
+    "computational_sieve_max_c": 1000000000,
+    "computational_sieve_max_C": 1000000000000000000,
+    "computational_sieve_max_M": 3000000000000000000
+  },
+  "search_json_integrity": {
+    "path": "telemetry/search.json",
+    "sha256": "c365437d8fe2f66aaafba022db57c25ee272239f28b78863acea9c69caaaaa1f",
+    "max_center_checked": 500000000,
+    "centers_tested": 23355619,
+    "milestones_count": 7,
+    "milestones_monotonic_and_consistent": true,
+    "independently_recomputed_milestones": [
+      1000,
+      10000,
+      100000
+    ],
+    "shard_target_reference_counts": {
+      "c_le_25000": {
+        "max_c": 25000,
+        "centers_omega_ge_2": 1166,
+        "total_representations": 6453,
+        "total_4_subsets_checked": 197905,
+        "additive_triples_found": 0,
+        "hits_9of9": 0,
+        "by_omega": {
+          "2": 1041,
+          "3": 125
+        }
+      },
+      "c_le_50000": {
+        "max_c": 50000,
+        "centers_omega_ge_2": 2380,
+        "total_representations": 13755,
+        "total_4_subsets_checked": 835121,
+        "additive_triples_found": 0,
+        "hits_9of9": 0,
+        "by_omega": {
+          "2": 2075,
+          "3": 302,
+          "4": 3
+        }
+      },
+      "c_le_100000": {
+        "max_c": 100000,
+        "centers_omega_ge_2": 4797,
+        "total_representations": 28996,
+        "total_4_subsets_checked": 2695592,
+        "additive_triples_found": 0,
+        "hits_9of9": 0,
+        "by_omega": {
+          "2": 4071,
+          "3": 714,
+          "4": 12
+        }
+      },
+      "c_le_150000": {
+        "max_c": 150000,
+        "centers_omega_ge_2": 7228,
+        "total_representations": 44741,
+        "total_4_subsets_checked": 4902992,
+        "additive_triples_found": 0,
+        "hits_9of9": 0,
+        "by_omega": {
+          "2": 6045,
+          "3": 1159,
+          "4": 24
+        }
+      }
+    }
+  },
+  "sieve_1e9_audit": {
+    "present": true,
+    "verified": true,
+    "path": "telemetry/sieve_1e9.json",
+    "sha256": "d34c94d4d89071c1f1aa893a13db7d4a7caf9e46a8c752f56d6e2b690f4c9dd9",
+    "max_center_checked": 1000000000,
+    "max_center_entry_C": 1000000000000000000,
+    "max_magic_sum_M": 3000000000000000000,
+    "extension_5e8_to_1e9_centers": 23057547,
+    "combined_1_to_1e9_centers": 46413166,
+    "combined_total_representations": 437593149,
+    "combined_total_4_subsets_checked": 4591322461869,
+    "combined_by_omega": {
+      "2": 31056266,
+      "3": 13058352,
+      "4": 2176429,
+      "5": 120968,
+      "6": 1151
+    },
+    "hits_8of9": 0,
+    "hits_9of9": 0,
+    "subbands_100m_verified": 5,
+    "max_representations_witness": {
+      "c": 511266925,
+      "factors": [
+        [
+          5,
+          2
+        ],
+        [
+          13,
+          1
+        ],
+        [
+          17,
+          1
+        ],
+        [
+          37,
+          1
+        ],
+        [
+          41,
+          1
+        ],
+        [
+          61,
+          1
+        ]
+      ],
+      "reps": 607
+    }
+  },
+  "p2q_analysis_audit": {
+    "present": true,
+    "verified": true,
+    "path": "telemetry/p2q_analysis.json",
+    "sha256": "f27c6ed44868f40d366c88211281dda79b76f9a347c1205ccaceb4cc21f41f53",
+    "max_center_checked": 100000000,
+    "total_p2q_centers_verified": 204970,
+    "total_triangles_verified": 1434790,
+    "valid_4_subsets_evaluated": 409940,
+    "independently_recomputed_100k_centers": 391,
+    "smallest_12_catalog_verified": 12,
+    "new_primitive_7of9_beyond_bremner_425": 0
+  },
+  "near_misses_audit": {
+    "all_verified": true,
+    "total_squares_verified": 5,
+    "exhaustive_minimality_check": {
+      "max_magic_sum_rechecked": 25000,
+      "min_euler_semi_magic_sum": 3249,
+      "min_7of8_lines_magic_sum": 21609,
+      "min_8of8_lines_magic_sum": null
+    },
+    "euler_semi_magic_9_distinct": {
+      "name": "smallest_euler_semi_magic_9_distinct",
+      "verified": true,
+      "magic_sum": 3249,
+      "lines_equal": 6,
+      "distinct_squares_count": 9,
+      "all_positive_squares": true,
+      "all_distinct": true,
+      "is_full_magic_sum": false,
+      "roots_gcd": 1,
+      "recomputed_line_sums": [
+        3249,
+        3249,
+        3249,
+        3249,
+        3249,
+        3249,
+        2208,
+        6849
+      ]
+    },
+    "sallows_7of8_lines_9_distinct": {
+      "name": "smallest_7of8_lines_9_distinct",
+      "verified": true,
+      "magic_sum": 21609,
+      "lines_equal": 7,
+      "distinct_squares_count": 9,
+      "all_positive_squares": true,
+      "all_distinct": true,
+      "is_full_magic_sum": false,
+      "roots_gcd": 1,
+      "recomputed_line_sums": [
+        21609,
+        21609,
+        21609,
+        21609,
+        21609,
+        21609,
+        21609,
+        10092
+      ]
+    },
+    "parker_square_repeated_7of8": {
+      "name": "parker_square_repeated_7of8",
+      "verified": true,
+      "magic_sum": 3051,
+      "lines_equal": 7,
+      "distinct_squares_count": 6,
+      "all_positive_squares": true,
+      "all_distinct": false,
+      "is_full_magic_sum": false,
+      "roots_gcd": 1,
+      "recomputed_line_sums": [
+        3051,
+        3051,
+        3051,
+        3051,
+        3051,
+        3051,
+        3051,
+        4107
+      ]
+    },
+    "trivial_3ap_repeated_8of8": {
+      "name": "trivial_3ap_repeated_8of8",
+      "verified": true,
+      "magic_sum": 75,
+      "lines_equal": 8,
+      "distinct_squares_count": 3,
+      "all_positive_squares": true,
+      "all_distinct": false,
+      "is_full_magic_sum": true,
+      "roots_gcd": 1,
+      "recomputed_line_sums": [
+        75,
+        75,
+        75,
+        75,
+        75,
+        75,
+        75,
+        75
+      ]
+    },
+    "bremner_7of9_magic_squares": [
+      {
+        "name": "bremner_7of9[0]",
+        "verified": true,
+        "center_c": 425,
+        "u": 138600,
+        "v": 41496,
+        "magic_sum": 541875,
+        "lines_equal": 8,
+        "all_entries_positive": true,
+        "all_entries_distinct": true,
+        "entries_gcd": 1,
+        "squares_count": 7,
+        "distinct_squares_count": 7,
+        "non_square_entries": [
+          {
+            "row": 0,
+            "col": 1,
+            "value": 360721
+          },
+          {
+            "row": 2,
+            "col": 0,
+            "value": 222121
+          }
+        ]
+      }
+    ],
+    "hourglass_7of9_magic_squares": [],
+    "discovered_8of9_count": 0,
+    "discovered_9of9_count": 0
+  },
+  "lean_center_catalog_first_20_audit": {
+    "verified": true,
+    "entries_checked": 20,
+    "exact_first_20_sequence_verified": true,
+    "c_min": 65,
+    "c_max": 565,
+    "all_20_excluded_by_checker": true,
+    "entries": [
+      {
+        "c": 65,
+        "omega": 2,
+        "reps": 4,
+        "factors": [
+          [
+            5,
+            1
+          ],
+          [
+            13,
+            1
+          ]
+        ],
+        "additive_triples": 0,
+        "candidate_excluded": true,
+        "verified": true
+      },
+      {
+        "c": 85,
+        "omega": 2,
+        "reps": 4,
+        "factors": [
+          [
+            5,
+            1
+          ],
+          [
+            17,
+            1
+          ]
+        ],
+        "additive_triples": 0,
+        "candidate_excluded": true,
+        "verified": true
+      },
+      {
+        "c": 145,
+        "omega": 2,
+        "reps": 4,
+        "factors": [
+          [
+            5,
+            1
+          ],
+          [
+            29,
+            1
+          ]
+        ],
+        "additive_triples": 0,
+        "candidate_excluded": true,
+        "verified": true
+      },
+      {
+        "c": 185,
+        "omega": 2,
+        "reps": 4,
+        "factors": [
+          [
+            5,
+            1
+          ],
+          [
+            37,
+            1
+          ]
+        ],
+        "additive_triples": 0,
+        "candidate_excluded": true,
+        "verified": true
+      },
+      {
+        "c": 205,
+        "omega": 2,
+        "reps": 4,
+        "factors": [
+          [
+            5,
+            1
+          ],
+          [
+            41,
+            1
+          ]
+        ],
+        "additive_triples": 0,
+        "candidate_excluded": true,
+        "verified": true
+      },
+      {
+        "c": 221,
+        "omega": 2,
+        "reps": 4,
+        "factors": [
+          [
+            13,
+            1
+          ],
+          [
+            17,
+            1
+          ]
+        ],
+        "additive_triples": 0,
+        "candidate_excluded": true,
+        "verified": true
+      },
+      {
+        "c": 265,
+        "omega": 2,
+        "reps": 4,
+        "factors": [
+          [
+            5,
+            1
+          ],
+          [
+            53,
+            1
+          ]
+        ],
+        "additive_triples": 0,
+        "candidate_excluded": true,
+        "verified": true
+      },
+      {
+        "c": 305,
+        "omega": 2,
+        "reps": 4,
+        "factors": [
+          [
+            5,
+            1
+          ],
+          [
+            61,
+            1
+          ]
+        ],
+        "additive_triples": 0,
+        "candidate_excluded": true,
+        "verified": true
+      },
+      {
+        "c": 325,
+        "omega": 2,
+        "reps": 7,
+        "factors": [
+          [
+            5,
+            2
+          ],
+          [
+            13,
+            1
+          ]
+        ],
+        "additive_triples": 0,
+        "candidate_excluded": true,
+        "verified": true
+      },
+      {
+        "c": 365,
+        "omega": 2,
+        "reps": 4,
+        "factors": [
+          [
+            5,
+            1
+          ],
+          [
+            73,
+            1
+          ]
+        ],
+        "additive_triples": 0,
+        "candidate_excluded": true,
+        "verified": true
+      },
+      {
+        "c": 377,
+        "omega": 2,
+        "reps": 4,
+        "factors": [
+          [
+            13,
+            1
+          ],
+          [
+            29,
+            1
+          ]
+        ],
+        "additive_triples": 0,
+        "candidate_excluded": true,
+        "verified": true
+      },
+      {
+        "c": 425,
+        "omega": 2,
+        "reps": 7,
+        "factors": [
+          [
+            5,
+            2
+          ],
+          [
+            17,
+            1
+          ]
+        ],
+        "additive_triples": 0,
+        "candidate_excluded": true,
+        "verified": true
+      },
+      {
+        "c": 445,
+        "omega": 2,
+        "reps": 4,
+        "factors": [
+          [
+            5,
+            1
+          ],
+          [
+            89,
+            1
+          ]
+        ],
+        "additive_triples": 0,
+        "candidate_excluded": true,
+        "verified": true
+      },
+      {
+        "c": 481,
+        "omega": 2,
+        "reps": 4,
+        "factors": [
+          [
+            13,
+            1
+          ],
+          [
+            37,
+            1
+          ]
+        ],
+        "additive_triples": 0,
+        "candidate_excluded": true,
+        "verified": true
+      },
+      {
+        "c": 485,
+        "omega": 2,
+        "reps": 4,
+        "factors": [
+          [
+            5,
+            1
+          ],
+          [
+            97,
+            1
+          ]
+        ],
+        "additive_triples": 0,
+        "candidate_excluded": true,
+        "verified": true
+      },
+      {
+        "c": 493,
+        "omega": 2,
+        "reps": 4,
+        "factors": [
+          [
+            17,
+            1
+          ],
+          [
+            29,
+            1
+          ]
+        ],
+        "additive_triples": 0,
+        "candidate_excluded": true,
+        "verified": true
+      },
+      {
+        "c": 505,
+        "omega": 2,
+        "reps": 4,
+        "factors": [
+          [
+            5,
+            1
+          ],
+          [
+            101,
+            1
+          ]
+        ],
+        "additive_triples": 0,
+        "candidate_excluded": true,
+        "verified": true
+      },
+      {
+        "c": 533,
+        "omega": 2,
+        "reps": 4,
+        "factors": [
+          [
+            13,
+            1
+          ],
+          [
+            41,
+            1
+          ]
+        ],
+        "additive_triples": 0,
+        "candidate_excluded": true,
+        "verified": true
+      },
+      {
+        "c": 545,
+        "omega": 2,
+        "reps": 4,
+        "factors": [
+          [
+            5,
+            1
+          ],
+          [
+            109,
+            1
+          ]
+        ],
+        "additive_triples": 0,
+        "candidate_excluded": true,
+        "verified": true
+      },
+      {
+        "c": 565,
+        "omega": 2,
+        "reps": 4,
+        "factors": [
+          [
+            5,
+            1
+          ],
+          [
+            113,
+            1
+          ]
+        ],
+        "additive_triples": 0,
+        "candidate_excluded": true,
+        "verified": true
+      }
+    ]
+  },
+  "lean_certificates_audit": {
+    "checker_soundness": {
+      "module": "MagicSquared.Certificates.CheckerSoundness",
+      "status": "VERIFIED",
+      "verified_pure_kernel": true,
+      "has_soundness_theorem": true,
+      "olean_exists": true,
+      "sha256_matches": true,
+      "zero_sorry": true
+    },
+    "bounded_impossibility_50k": {
+      "module": "MagicSquared.Certificates.BoundedImpossibility",
+      "status": "CERTIFIED",
+      "owner": "verify_all",
+      "olean_exists": true,
+      "sha256_matches": true,
+      "theorems_verified": [
+        "no_primitive_magic_center_le_50000",
+        "no_magic_square_center_root_le_50000",
+        "center_entry_gt_2500000000",
+        "magic_sum_gt_7500000000"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Lean.ofReduceBool",
+        "Quot.sound",
+        "propext"
+      ],
+      "verified": true
+    },
+    "bounded_impossibility_150k": {
+      "module": "MagicSquared.Certificates.BoundedImpossibility150k",
+      "status": "CERTIFIED",
+      "owner": "w4d78-1",
+      "olean_exists": true,
+      "sha256_matches": true,
+      "theorems_verified": [
+        "no_candidate_le_150000",
+        "no_primitive_magic_center_le_150000",
+        "no_magic_square_center_root_le_150000",
+        "center_entry_gt_22500000000",
+        "magic_sum_gt_67500000000"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Lean.ofReduceBool",
+        "Quot.sound",
+        "propext"
+      ],
+      "verified": true
+    },
+    "bounded_impossibility_status": "CERTIFIED",
+    "planned_shards_count": 30,
+    "shards_on_disk_count": 30,
+    "gated_shards_count": 30,
+    "valid_gated_shards_count": 30,
+    "contiguous_certified_bound": 150000,
+    "contiguous_certified_interval": "[1..150000]",
+    "certified_center_square_lower_bound": 22500000000,
+    "certified_magic_sum_lower_bound": 67500000000,
+    "raw_shard_contiguous_bound": 150000,
+    "merged_covered_intervals": [
+      [
+        1,
+        150000
+      ]
+    ],
+    "gaps_detected": [],
+    "gated_shards": [
+      {
+        "module": "MagicSquared.Certificates.Shard01",
+        "file": "MagicSquared/Certificates/Shard01.lean",
+        "owner": "verify_all",
+        "status": "CERTIFIED",
+        "valid": true,
+        "theorem": "shard_01_no_candidate",
+        "lo": 1,
+        "hi": 5000,
+        "axioms": [
+          "Classical.choice",
+          "Lean.ofReduceBool",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "module": "MagicSquared.Certificates.Shard02",
+        "file": "MagicSquared/Certificates/Shard02.lean",
+        "owner": "verify_all",
+        "status": "CERTIFIED",
+        "valid": true,
+        "theorem": "shard_02_no_candidate",
+        "lo": 5001,
+        "hi": 10000,
+        "axioms": [
+          "Classical.choice",
+          "Lean.ofReduceBool",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "module": "MagicSquared.Certificates.Shard03",
+        "file": "MagicSquared/Certificates/Shard03.lean",
+        "owner": "verify_all",
+        "status": "CERTIFIED",
+        "valid": true,
+        "theorem": "shard_03_no_candidate",
+        "lo": 10001,
+        "hi": 15000,
+        "axioms": [
+          "Classical.choice",
+          "Lean.ofReduceBool",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "module": "MagicSquared.Certificates.Shard04",
+        "file": "MagicSquared/Certificates/Shard04.lean",
+        "owner": "verify_all",
+        "status": "CERTIFIED",
+        "valid": true,
+        "theorem": "shard_04_no_candidate",
+        "lo": 15001,
+        "hi": 20000,
+        "axioms": [
+          "Classical.choice",
+          "Lean.ofReduceBool",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "module": "MagicSquared.Certificates.Shard05",
+        "file": "MagicSquared/Certificates/Shard05.lean",
+        "owner": "verify_all",
+        "status": "CERTIFIED",
+        "valid": true,
+        "theorem": "shard_05_no_candidate",
+        "lo": 20001,
+        "hi": 25000,
+        "axioms": [
+          "Classical.choice",
+          "Lean.ofReduceBool",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "module": "MagicSquared.Certificates.Shard06",
+        "file": "MagicSquared/Certificates/Shard06.lean",
+        "owner": "verify_all",
+        "status": "CERTIFIED",
+        "valid": true,
+        "theorem": "shard_06_no_candidate",
+        "lo": 25001,
+        "hi": 30000,
+        "axioms": [
+          "Classical.choice",
+          "Lean.ofReduceBool",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "module": "MagicSquared.Certificates.Shard07",
+        "file": "MagicSquared/Certificates/Shard07.lean",
+        "owner": "verify_all",
+        "status": "CERTIFIED",
+        "valid": true,
+        "theorem": "shard_07_no_candidate",
+        "lo": 30001,
+        "hi": 35000,
+        "axioms": [
+          "Classical.choice",
+          "Lean.ofReduceBool",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "module": "MagicSquared.Certificates.Shard08",
+        "file": "MagicSquared/Certificates/Shard08.lean",
+        "owner": "verify_all",
+        "status": "CERTIFIED",
+        "valid": true,
+        "theorem": "shard_08_no_candidate",
+        "lo": 35001,
+        "hi": 40000,
+        "axioms": [
+          "Classical.choice",
+          "Lean.ofReduceBool",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "module": "MagicSquared.Certificates.Shard09",
+        "file": "MagicSquared/Certificates/Shard09.lean",
+        "owner": "verify_all",
+        "status": "CERTIFIED",
+        "valid": true,
+        "theorem": "shard_09_no_candidate",
+        "lo": 40001,
+        "hi": 45000,
+        "axioms": [
+          "Classical.choice",
+          "Lean.ofReduceBool",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "module": "MagicSquared.Certificates.Shard10",
+        "file": "MagicSquared/Certificates/Shard10.lean",
+        "owner": "verify_all",
+        "status": "CERTIFIED",
+        "valid": true,
+        "theorem": "shard_10_no_candidate",
+        "lo": 45001,
+        "hi": 50000,
+        "axioms": [
+          "Classical.choice",
+          "Lean.ofReduceBool",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "module": "MagicSquared.Certificates.Shard11",
+        "file": "MagicSquared/Certificates/Shard11.lean",
+        "owner": "w4cert-1",
+        "status": "CERTIFIED",
+        "valid": true,
+        "theorem": "shard_11_no_candidate",
+        "lo": 50001,
+        "hi": 55000,
+        "axioms": [
+          "Classical.choice",
+          "Lean.ofReduceBool",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "module": "MagicSquared.Certificates.Shard12",
+        "file": "MagicSquared/Certificates/Shard12.lean",
+        "owner": "w4cert-2",
+        "status": "CERTIFIED",
+        "valid": true,
+        "theorem": "shard_12_no_candidate",
+        "lo": 55001,
+        "hi": 60000,
+        "axioms": [
+          "Classical.choice",
+          "Lean.ofReduceBool",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "module": "MagicSquared.Certificates.Shard13",
+        "file": "MagicSquared/Certificates/Shard13.lean",
+        "owner": "w4cert-3",
+        "status": "CERTIFIED",
+        "valid": true,
+        "theorem": "shard_13_no_candidate",
+        "lo": 60001,
+        "hi": 65000,
+        "axioms": [
+          "Classical.choice",
+          "Lean.ofReduceBool",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "module": "MagicSquared.Certificates.Shard14",
+        "file": "MagicSquared/Certificates/Shard14.lean",
+        "owner": "w4cert-4",
+        "status": "CERTIFIED",
+        "valid": true,
+        "theorem": "shard_14_no_candidate",
+        "lo": 65001,
+        "hi": 70000,
+        "axioms": [
+          "Classical.choice",
+          "Lean.ofReduceBool",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "module": "MagicSquared.Certificates.Shard15",
+        "file": "MagicSquared/Certificates/Shard15.lean",
+        "owner": "w4cert-5",
+        "status": "CERTIFIED",
+        "valid": true,
+        "theorem": "shard_15_no_candidate",
+        "lo": 70001,
+        "hi": 75000,
+        "axioms": [
+          "Classical.choice",
+          "Lean.ofReduceBool",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "module": "MagicSquared.Certificates.Shard16",
+        "file": "MagicSquared/Certificates/Shard16.lean",
+        "owner": "w4cert-6",
+        "status": "CERTIFIED",
+        "valid": true,
+        "theorem": "shard_16_no_candidate",
+        "lo": 75001,
+        "hi": 80000,
+        "axioms": [
+          "Classical.choice",
+          "Lean.ofReduceBool",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "module": "MagicSquared.Certificates.Shard17",
+        "file": "MagicSquared/Certificates/Shard17.lean",
+        "owner": "w4cert-7",
+        "status": "CERTIFIED",
+        "valid": true,
+        "theorem": "shard_17_no_candidate",
+        "lo": 80001,
+        "hi": 85000,
+        "axioms": [
+          "Classical.choice",
+          "Lean.ofReduceBool",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "module": "MagicSquared.Certificates.Shard18",
+        "file": "MagicSquared/Certificates/Shard18.lean",
+        "owner": "w4cert-8",
+        "status": "CERTIFIED",
+        "valid": true,
+        "theorem": "shard_18_no_candidate",
+        "lo": 85001,
+        "hi": 90000,
+        "axioms": [
+          "Classical.choice",
+          "Lean.ofReduceBool",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "module": "MagicSquared.Certificates.Shard19",
+        "file": "MagicSquared/Certificates/Shard19.lean",
+        "owner": "w4cert-9",
+        "status": "CERTIFIED",
+        "valid": true,
+        "theorem": "shard_19_no_candidate",
+        "lo": 90001,
+        "hi": 95000,
+        "axioms": [
+          "Classical.choice",
+          "Lean.ofReduceBool",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "module": "MagicSquared.Certificates.Shard20",
+        "file": "MagicSquared/Certificates/Shard20.lean",
+        "owner": "w4cert-10",
+        "status": "CERTIFIED",
+        "valid": true,
+        "theorem": "shard_20_no_candidate",
+        "lo": 95001,
+        "hi": 100000,
+        "axioms": [
+          "Classical.choice",
+          "Lean.ofReduceBool",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "module": "MagicSquared.Certificates.Shard21",
+        "file": "MagicSquared/Certificates/Shard21.lean",
+        "owner": "w4cert-11",
+        "status": "CERTIFIED",
+        "valid": true,
+        "theorem": "shard_21_no_candidate",
+        "lo": 100001,
+        "hi": 105000,
+        "axioms": [
+          "Classical.choice",
+          "Lean.ofReduceBool",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "module": "MagicSquared.Certificates.Shard22",
+        "file": "MagicSquared/Certificates/Shard22.lean",
+        "owner": "w4cert-12",
+        "status": "CERTIFIED",
+        "valid": true,
+        "theorem": "shard_22_no_candidate",
+        "lo": 105001,
+        "hi": 110000,
+        "axioms": [
+          "Classical.choice",
+          "Lean.ofReduceBool",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "module": "MagicSquared.Certificates.Shard23",
+        "file": "MagicSquared/Certificates/Shard23.lean",
+        "owner": "w4cert-13",
+        "status": "CERTIFIED",
+        "valid": true,
+        "theorem": "shard_23_no_candidate",
+        "lo": 110001,
+        "hi": 115000,
+        "axioms": [
+          "Classical.choice",
+          "Lean.ofReduceBool",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "module": "MagicSquared.Certificates.Shard24",
+        "file": "MagicSquared/Certificates/Shard24.lean",
+        "owner": "w4cert-14",
+        "status": "CERTIFIED",
+        "valid": true,
+        "theorem": "shard_24_no_candidate",
+        "lo": 115001,
+        "hi": 120000,
+        "axioms": [
+          "Classical.choice",
+          "Lean.ofReduceBool",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "module": "MagicSquared.Certificates.Shard25",
+        "file": "MagicSquared/Certificates/Shard25.lean",
+        "owner": "w4cert-15",
+        "status": "CERTIFIED",
+        "valid": true,
+        "theorem": "shard_25_no_candidate",
+        "lo": 120001,
+        "hi": 125000,
+        "axioms": [
+          "Classical.choice",
+          "Lean.ofReduceBool",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "module": "MagicSquared.Certificates.Shard26",
+        "file": "MagicSquared/Certificates/Shard26.lean",
+        "owner": "w4cert-16",
+        "status": "CERTIFIED",
+        "valid": true,
+        "theorem": "shard_26_no_candidate",
+        "lo": 125001,
+        "hi": 130000,
+        "axioms": [
+          "Classical.choice",
+          "Lean.ofReduceBool",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "module": "MagicSquared.Certificates.Shard27",
+        "file": "MagicSquared/Certificates/Shard27.lean",
+        "owner": "w4cert-17",
+        "status": "CERTIFIED",
+        "valid": true,
+        "theorem": "shard_27_no_candidate",
+        "lo": 130001,
+        "hi": 135000,
+        "axioms": [
+          "Classical.choice",
+          "Lean.ofReduceBool",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "module": "MagicSquared.Certificates.Shard28",
+        "file": "MagicSquared/Certificates/Shard28.lean",
+        "owner": "w4cert-18",
+        "status": "CERTIFIED",
+        "valid": true,
+        "theorem": "shard_28_no_candidate",
+        "lo": 135001,
+        "hi": 140000,
+        "axioms": [
+          "Classical.choice",
+          "Lean.ofReduceBool",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "module": "MagicSquared.Certificates.Shard29",
+        "file": "MagicSquared/Certificates/Shard29.lean",
+        "owner": "w4cert-19",
+        "status": "CERTIFIED",
+        "valid": true,
+        "theorem": "shard_29_no_candidate",
+        "lo": 140001,
+        "hi": 145000,
+        "axioms": [
+          "Classical.choice",
+          "Lean.ofReduceBool",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "module": "MagicSquared.Certificates.Shard30",
+        "file": "MagicSquared/Certificates/Shard30.lean",
+        "owner": "w4cert-20",
+        "status": "CERTIFIED",
+        "valid": true,
+        "theorem": "shard_30_no_candidate",
+        "lo": 145001,
+        "hi": 150000,
+        "axioms": [
+          "Classical.choice",
+          "Lean.ofReduceBool",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    ]
+  }
+}

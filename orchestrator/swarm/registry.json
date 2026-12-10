@@ -1,0 +1,1509 @@
+{
+  "total_workers": 188,
+  "workers": [
+    {
+      "worker": "lead-1",
+      "division": 1,
+      "card": "LEAD-1",
+      "file": "orchestrator/swarm/divisions/div1.md",
+      "summary": "Lead Core & Equivalences",
+      "thread": "t-core"
+    },
+    {
+      "worker": "lead-2",
+      "division": 2,
+      "card": "LEAD-2",
+      "file": "orchestrator/swarm/divisions/div2.md",
+      "summary": "Lead Modular & p-adic",
+      "thread": "t-mod-gauss"
+    },
+    {
+      "worker": "lead-3",
+      "division": 3,
+      "card": "LEAD-3",
+      "file": "orchestrator/swarm/divisions/div3.md",
+      "summary": "Lead Gaussian & omega(c)",
+      "thread": "t-mod-gauss"
+    },
+    {
+      "worker": "lead-4",
+      "division": 4,
+      "card": "LEAD-4",
+      "file": "orchestrator/swarm/divisions/div4.md",
+      "summary": "Lead Elliptic Curves",
+      "thread": "t-ell-desc"
+    },
+    {
+      "worker": "lead-5",
+      "division": 5,
+      "card": "LEAD-5",
+      "file": "orchestrator/swarm/divisions/div5.md",
+      "summary": "Lead Algebraic Geometry",
+      "thread": "t-geom-lit"
+    },
+    {
+      "worker": "lead-6",
+      "division": 6,
+      "card": "LEAD-6",
+      "file": "orchestrator/swarm/divisions/div6.md",
+      "summary": "Lead Infinite Descent",
+      "thread": "t-ell-desc"
+    },
+    {
+      "worker": "lead-7",
+      "division": 7,
+      "card": "LEAD-7",
+      "file": "orchestrator/swarm/divisions/div7.md",
+      "summary": "Lead Sieves & Certificates",
+      "thread": "t-cert-sieve"
+    },
+    {
+      "worker": "lead-8",
+      "division": 8,
+      "card": "LEAD-8",
+      "file": "orchestrator/swarm/divisions/div8.md",
+      "summary": "Lead Literature Witnesses",
+      "thread": "t-geom-lit"
+    },
+    {
+      "worker": "lead-9",
+      "division": 9,
+      "card": "LEAD-9",
+      "file": "orchestrator/swarm/divisions/div9.md",
+      "summary": "Lead Synthesis & Review",
+      "thread": "t-synth-dash"
+    },
+    {
+      "worker": "lead-10",
+      "division": 10,
+      "card": "LEAD-10",
+      "file": "orchestrator/swarm/divisions/div10.md",
+      "summary": "Lead Integration & Dashboard",
+      "thread": "t-synth-dash"
+    },
+    {
+      "worker": "d1-1",
+      "division": 1,
+      "card": "1A",
+      "file": "MagicSquared/Core/PythagoreanEquiv.lean",
+      "summary": "Prove 4-triangle equivalence iff",
+      "thread": "t-core"
+    },
+    {
+      "worker": "d1-2",
+      "division": 1,
+      "card": "1B",
+      "file": "MagicSquared/Core/GaussianForm.lean",
+      "summary": "Prove Gaussian integer formulation",
+      "thread": "t-core"
+    },
+    {
+      "worker": "d1-3",
+      "division": 1,
+      "card": "1C",
+      "file": "MagicSquared/Core/MainTheoremStatement.lean",
+      "summary": "Formalize main conjecture equivalences",
+      "thread": "t-core"
+    },
+    {
+      "worker": "d1-4",
+      "division": 1,
+      "card": "1D",
+      "file": "MagicSquared/Core/NormalFormUniqueness.lean",
+      "summary": "Prove D4 orbit & normal form uniqueness",
+      "thread": "t-core"
+    },
+    {
+      "worker": "d1-5",
+      "division": 1,
+      "card": "1E",
+      "file": "MagicSquared/Core/ThreeAPSquares.lean",
+      "summary": "Parametrize 3-APs of positive squares",
+      "thread": "t-core"
+    },
+    {
+      "worker": "d1-6",
+      "division": 1,
+      "card": "1F",
+      "file": "MagicSquared/Core/CenterParityAndSign.lean",
+      "summary": "Prove primitive odd-root parity laws",
+      "thread": "t-core"
+    },
+    {
+      "worker": "d2a-1",
+      "division": 2,
+      "card": "2U",
+      "file": "MagicSquared/Modular/Mod37.lean",
+      "summary": "Prove ZMod 37 local obstructions",
+      "thread": "t-mod-gauss"
+    },
+    {
+      "worker": "d2a-2",
+      "division": 2,
+      "card": "2V",
+      "file": "MagicSquared/Modular/Mod41.lean",
+      "summary": "Prove ZMod 41 local obstructions",
+      "thread": "t-mod-gauss"
+    },
+    {
+      "worker": "d2a-3",
+      "division": 2,
+      "card": "2W",
+      "file": "MagicSquared/Modular/Mod43And59.lean",
+      "summary": "Exclude primes 3 mod 8 from roots",
+      "thread": "t-mod-gauss"
+    },
+    {
+      "worker": "d2a-4",
+      "division": 2,
+      "card": "2X",
+      "file": "MagicSquared/Modular/ThreeAdicValuations.lean",
+      "summary": "Prove 3-adic step valuation laws",
+      "thread": "t-mod-gauss"
+    },
+    {
+      "worker": "d2a-5",
+      "division": 2,
+      "card": "2Y",
+      "file": "MagicSquared/Modular/FiveAdicValuations.lean",
+      "summary": "Prove 5-adic step valuation dichotomy",
+      "thread": "t-mod-gauss"
+    },
+    {
+      "worker": "d2a-6",
+      "division": 2,
+      "card": "2Z",
+      "file": "MagicSquared/Modular/SevenAdicValuations.lean",
+      "summary": "Prove 7-adic center & step laws",
+      "thread": "t-mod-gauss"
+    },
+    {
+      "worker": "d2b-1",
+      "division": 2,
+      "card": "2AA",
+      "file": "MagicSquared/Modular/ElevenThirteenAdic.lean",
+      "summary": "Prove 11-adic and 13-adic laws",
+      "thread": "t-mod-gauss"
+    },
+    {
+      "worker": "d2b-2",
+      "division": 2,
+      "card": "2AB",
+      "file": "MagicSquared/Modular/Mod64Steps.lean",
+      "summary": "Prove deeper 2-adic mod 64 laws",
+      "thread": "t-mod-gauss"
+    },
+    {
+      "worker": "d2b-3",
+      "division": 2,
+      "card": "2AC",
+      "file": "MagicSquared/Modular/Mod31And47.lean",
+      "summary": "Prove ZMod 31 and 47 exclusions",
+      "thread": "t-mod-gauss"
+    },
+    {
+      "worker": "d2b-4",
+      "division": 2,
+      "card": "2AD",
+      "file": "search/residue_cover.py",
+      "summary": "Compute prime-power residue covers",
+      "thread": "t-mod-gauss"
+    },
+    {
+      "worker": "d3a-1",
+      "division": 3,
+      "card": "3A",
+      "file": "MagicSquared/Gaussian/GaussianUnits.lean",
+      "summary": "Fix & gate GaussianInt unit lemmas",
+      "thread": "t-mod-gauss"
+    },
+    {
+      "worker": "d3a-2",
+      "division": 3,
+      "card": "3B",
+      "file": "MagicSquared/Gaussian/PurePowerCoprime.lean",
+      "summary": "Prove Gaussian prime power coprimality",
+      "thread": "t-mod-gauss"
+    },
+    {
+      "worker": "d3a-3",
+      "division": 3,
+      "card": "3C",
+      "file": "MagicSquared/Gaussian/PrimePowerImpossibility.lean",
+      "summary": "Prove prime-power center impossibility",
+      "thread": "t-mod-gauss"
+    },
+    {
+      "worker": "d3a-4",
+      "division": 3,
+      "card": "3D",
+      "file": "MagicSquared/Gaussian/PrimeCenterDirect.lean",
+      "summary": "Prove direct prime center impossibility",
+      "thread": "t-mod-gauss"
+    },
+    {
+      "worker": "d3a-5",
+      "division": 3,
+      "card": "3E",
+      "file": "MagicSquared/Gaussian/MinFourRepresentations.lean",
+      "summary": "Prove >=4 Pythagorean representations",
+      "thread": "t-mod-gauss"
+    },
+    {
+      "worker": "d3a-6",
+      "division": 3,
+      "card": "3F",
+      "file": "MagicSquared/Gaussian/InertCenterNoAP.lean",
+      "summary": "Prove inert centers forbid 3-APs",
+      "thread": "t-mod-gauss"
+    },
+    {
+      "worker": "d3a-7",
+      "division": 3,
+      "card": "3G",
+      "file": "MagicSquared/Gaussian/CenterOneImpossibility.lean",
+      "summary": "Exclude small centers c <= 5",
+      "thread": "t-mod-gauss"
+    },
+    {
+      "worker": "d3a-8",
+      "division": 3,
+      "card": "3H",
+      "file": "MagicSquared/Gaussian/Center65Impossibility.lean",
+      "summary": "Exclude smallest 2-prime center c=65",
+      "thread": "t-mod-gauss"
+    },
+    {
+      "worker": "d3a-9",
+      "division": 3,
+      "card": "3I",
+      "file": "MagicSquared/Gaussian/TwoPrimeAreaIdentities.lean",
+      "summary": "Prove two-prime area composition laws",
+      "thread": "t-mod-gauss"
+    },
+    {
+      "worker": "d3a-10",
+      "division": 3,
+      "card": "3J",
+      "file": "MagicSquared/Gaussian/BrahmaguptaFibonacci.lean",
+      "summary": "Prove Brahmagupta-Fibonacci identities",
+      "thread": "t-mod-gauss"
+    },
+    {
+      "worker": "d3a-11",
+      "division": 3,
+      "card": "3K",
+      "file": "MagicSquared/Gaussian/StepProductDivisor.lean",
+      "summary": "Prove 3,317,760 divides step product",
+      "thread": "t-mod-gauss"
+    },
+    {
+      "worker": "d346b-1",
+      "division": 3,
+      "card": "3L",
+      "file": "MagicSquared/Gaussian/SingleSplitPrimeImpossibility.lean",
+      "summary": "Prove >=2 primes 1 mod 4 & c>=65",
+      "thread": "t-mod-gauss"
+    },
+    {
+      "worker": "d346b-2",
+      "division": 3,
+      "card": "3M",
+      "file": "MagicSquared/Gaussian/TwoPrimeValuationRigidity.lean",
+      "summary": "Prove p,q valuation rigidity on c=pq",
+      "thread": "t-mod-gauss"
+    },
+    {
+      "worker": "d346b-3",
+      "division": 4,
+      "card": "4I",
+      "file": "MagicSquared/Elliptic/HeightLowerBound.lean",
+      "summary": "Prove abscissa height bound X >= 4225",
+      "thread": "t-ell-desc"
+    },
+    {
+      "worker": "d346b-4",
+      "division": 6,
+      "card": "6B",
+      "file": "MagicSquared/Descent/NoSquareStep.lean",
+      "summary": "Prove no step is a square w^2",
+      "thread": "t-ell-desc"
+    },
+    {
+      "worker": "d346b-5",
+      "division": 6,
+      "card": "6D",
+      "file": "MagicSquared/Descent/NoOppositeFourthPowers.lean",
+      "summary": "Prove no opposite entries are 4th powers",
+      "thread": "t-ell-desc"
+    },
+    {
+      "worker": "d346b-6",
+      "division": 6,
+      "card": "6E",
+      "file": "MagicSquared/Descent/MagicSquareOfFourthPowersImpossible.lean",
+      "summary": "Prove no magic square of 4th powers",
+      "thread": "t-ell-desc"
+    },
+    {
+      "worker": "d346b-7",
+      "division": 6,
+      "card": "6F",
+      "file": "MagicSquared/Descent/SquarefreeCoreBounds.lean",
+      "summary": "Prove step squarefree core & >=120 bound",
+      "thread": "t-ell-desc"
+    },
+    {
+      "worker": "d346b-8",
+      "division": 6,
+      "card": "6K",
+      "file": "MagicSquared/Descent/StepRatioObstructions.lean",
+      "summary": "Prove step product & ratio obstructions",
+      "thread": "t-ell-desc"
+    },
+    {
+      "worker": "d4a-1",
+      "division": 4,
+      "card": "4A",
+      "file": "MagicSquared/Elliptic/CongruentCurve.lean",
+      "summary": "Map magic squares to 4 congruent curves",
+      "thread": "t-ell-desc"
+    },
+    {
+      "worker": "d4a-2",
+      "division": 4,
+      "card": "4B",
+      "file": "MagicSquared/Elliptic/TwoTorsion.lean",
+      "summary": "Classify 2-torsion on E_d",
+      "thread": "t-ell-desc"
+    },
+    {
+      "worker": "d4a-3",
+      "division": 4,
+      "card": "4C",
+      "file": "MagicSquared/Elliptic/CurveScaling.lean",
+      "summary": "Prove quadratic scaling on E_d",
+      "thread": "t-ell-desc"
+    },
+    {
+      "worker": "d4a-4",
+      "division": 4,
+      "card": "4D",
+      "file": "MagicSquared/Elliptic/DuplicationFormula.lean",
+      "summary": "Prove Bachet-Fermat duplication on E_d",
+      "thread": "t-ell-desc"
+    },
+    {
+      "worker": "d4a-5",
+      "division": 4,
+      "card": "4E",
+      "file": "MagicSquared/Elliptic/HomogeneousTwoCover.lean",
+      "summary": "Formalize coupled 2-covering space",
+      "thread": "t-ell-desc"
+    },
+    {
+      "worker": "d4a-6",
+      "division": 4,
+      "card": "4F",
+      "file": "MagicSquared/Elliptic/LinkedGenusFiveSystem.lean",
+      "summary": "Eliminate center across genus-5 system",
+      "thread": "t-ell-desc"
+    },
+    {
+      "worker": "d4a-7",
+      "division": 4,
+      "card": "4G",
+      "file": "MagicSquared/Elliptic/AreaProductIdentity.lean",
+      "summary": "Relate triangle areas to elliptic Y",
+      "thread": "t-ell-desc"
+    },
+    {
+      "worker": "d4b-1",
+      "division": 4,
+      "card": "4J",
+      "file": "MagicSquared/Elliptic/CrossRatioInvariants.lean",
+      "summary": "Prove four-curve pencil invariants",
+      "thread": "t-ell-desc"
+    },
+    {
+      "worker": "d4b-2",
+      "division": 4,
+      "card": "4K",
+      "file": "MagicSquared/Elliptic/OneAndTwoNotCongruent.lean",
+      "summary": "Prove 1 and 2 are not congruent numbers",
+      "thread": "t-ell-desc"
+    },
+    {
+      "worker": "d4b-3",
+      "division": 4,
+      "card": "4L",
+      "file": "MagicSquared/Elliptic/ThreeAPParametrization.lean",
+      "summary": "Prove rational 3-AP curve parametrization",
+      "thread": "t-ell-desc"
+    },
+    {
+      "worker": "d5-1",
+      "division": 5,
+      "card": "5A",
+      "file": "MagicSquared/Geometry/NoBimagic3x3.lean",
+      "summary": "Prove Benson-Jacoby no 3x3 bimagic",
+      "thread": "t-geom-lit"
+    },
+    {
+      "worker": "d5-2",
+      "division": 5,
+      "card": "5B",
+      "file": "MagicSquared/Geometry/MultiplicativeMagicSquares.lean",
+      "summary": "Construct multiplicative magic of squares",
+      "thread": "t-geom-lit"
+    },
+    {
+      "worker": "d5-3",
+      "division": 5,
+      "card": "5C",
+      "file": "MagicSquared/Geometry/FourCenterLinesSolved.lean",
+      "summary": "Verify 4-center-line 9-square witness",
+      "thread": "t-geom-lit"
+    },
+    {
+      "worker": "d5-4",
+      "division": 5,
+      "card": "5D",
+      "file": "MagicSquared/Geometry/LoShuUniqueness.lean",
+      "summary": "Prove Lo Shu normal 3x3 center=5",
+      "thread": "t-geom-lit"
+    },
+    {
+      "worker": "d5-5",
+      "division": 5,
+      "card": "5E",
+      "file": "MagicSquared/Geometry/SixQuadricsVariety.lean",
+      "summary": "Prove 6-quadric variety equivalence",
+      "thread": "t-geom-lit"
+    },
+    {
+      "worker": "d5-6",
+      "division": 5,
+      "card": "5F",
+      "file": "MagicSquared/Geometry/DegenerateClassification.lean",
+      "summary": "Classify 8 degenerate Lucas loci",
+      "thread": "t-geom-lit"
+    },
+    {
+      "worker": "d5-7",
+      "division": 5,
+      "card": "5G",
+      "file": "MagicSquared/Geometry/HourglassInfiniteFamily.lean",
+      "summary": "Construct infinite 7-square hourglasses",
+      "thread": "t-geom-lit"
+    },
+    {
+      "worker": "d5-8",
+      "division": 5,
+      "card": "5H",
+      "file": "MagicSquared/Geometry/CentralCrossInfiniteFamily.lean",
+      "summary": "Construct infinite 5-square crosses",
+      "thread": "t-geom-lit"
+    },
+    {
+      "worker": "d5-9",
+      "division": 5,
+      "card": "5I",
+      "file": "MagicSquared/Geometry/PerimeterSumIdentities.lean",
+      "summary": "Prove corner, edge & knight identities",
+      "thread": "t-geom-lit"
+    },
+    {
+      "worker": "d5-10",
+      "division": 5,
+      "card": "5J",
+      "file": "MagicSquared/Geometry/AntipodalPairs.lean",
+      "summary": "Prove antipodal pair characterization",
+      "thread": "t-geom-lit"
+    },
+    {
+      "worker": "d5-11",
+      "division": 5,
+      "card": "5K",
+      "file": "MagicSquared/Geometry/PowerSumHierarchy.lean",
+      "summary": "Prove k=1,2,3 power-sum hierarchy",
+      "thread": "t-geom-lit"
+    },
+    {
+      "worker": "d6a-1",
+      "division": 6,
+      "card": "6A",
+      "file": "MagicSquared/Descent/FermatDiffFourth.lean",
+      "summary": "Prove a^4 - b^4 != c^2 via descent",
+      "thread": "t-ell-desc"
+    },
+    {
+      "worker": "d6a-2",
+      "division": 6,
+      "card": "6C",
+      "file": "MagicSquared/Descent/NoDoubleSquareStep.lean",
+      "summary": "Prove no step is 2*w^2 via FLT4",
+      "thread": "t-ell-desc"
+    },
+    {
+      "worker": "d6a-3",
+      "division": 6,
+      "card": "6G",
+      "file": "MagicSquared/Descent/MinimumEntryEdgeOnly.lean",
+      "summary": "Prove entry 1 can only sit on an edge",
+      "thread": "t-ell-desc"
+    },
+    {
+      "worker": "d6a-4",
+      "division": 6,
+      "card": "6H",
+      "file": "MagicSquared/Descent/NoSharedPythagoreanLeg.lean",
+      "summary": "Prove all 8 Pythagorean legs distinct",
+      "thread": "t-ell-desc"
+    },
+    {
+      "worker": "d6a-5",
+      "division": 6,
+      "card": "6I",
+      "file": "MagicSquared/Descent/NonNegativeSquaresPrimePower.lean",
+      "summary": "Prove 0 never appears in nonneg magic",
+      "thread": "t-ell-desc"
+    },
+    {
+      "worker": "d6a-6",
+      "division": 6,
+      "card": "6J",
+      "file": "MagicSquared/Descent/RootRatioBounds.lean",
+      "summary": "Prove root sum and ratio bounds",
+      "thread": "t-ell-desc"
+    },
+    {
+      "worker": "d6a-7",
+      "division": 6,
+      "card": "6L",
+      "file": "MagicSquared/Descent/CoprimeStepGCD.lean",
+      "summary": "Prove gcd(C, u, v) = 1 on primitives",
+      "thread": "t-ell-desc"
+    },
+    {
+      "worker": "d6a-8",
+      "division": 7,
+      "card": "7A",
+      "file": "MagicSquared/Certificates/CheckerSoundness.lean",
+      "summary": "Prove unconditional center checker sound",
+      "thread": "t-cert-sieve"
+    },
+    {
+      "worker": "d7910-1",
+      "division": 7,
+      "card": "7G",
+      "file": "search/crosscheck.py",
+      "summary": "Cross-check primitive centers c<=10^6",
+      "thread": "t-cert-sieve"
+    },
+    {
+      "worker": "d7910-2",
+      "division": 7,
+      "card": "7F",
+      "file": "search/smt_probe.py",
+      "summary": "Probe 8-of-9 near-miss configurations",
+      "thread": "t-cert-sieve"
+    },
+    {
+      "worker": "d7910-3",
+      "division": 7,
+      "card": "7D",
+      "file": "search/verify_summary.py",
+      "summary": "Audit search.json and Lean shards",
+      "thread": "t-cert-sieve"
+    },
+    {
+      "worker": "d7910-4",
+      "division": 9,
+      "card": "9F",
+      "file": "orchestrator/swarm/MATHLIB_API.md",
+      "summary": "Map Mathlib v4.16 number-theory APIs",
+      "thread": "t-synth-dash"
+    },
+    {
+      "worker": "d7910-5",
+      "division": 9,
+      "card": "9D",
+      "file": "orchestrator/swarm/reviews/core_modular_review.md",
+      "summary": "Audit Core & Modular statement fidelity",
+      "thread": "t-synth-dash"
+    },
+    {
+      "worker": "d7910-6",
+      "division": 9,
+      "card": "9E",
+      "file": "orchestrator/swarm/reviews/gaussian_descent_review.md",
+      "summary": "Audit Gaussian/Elliptic/Descent fidelity",
+      "thread": "t-synth-dash"
+    },
+    {
+      "worker": "d7910-7",
+      "division": 10,
+      "card": "10A",
+      "file": "orchestrator/integrate.py",
+      "summary": "Build MagicSquared.lean integrator",
+      "thread": "t-synth-dash"
+    },
+    {
+      "worker": "d7910-8",
+      "division": 10,
+      "card": "10D",
+      "file": "orchestrator/extract_graph.py",
+      "summary": "Extract verified Lean dependency DAG",
+      "thread": "t-synth-dash"
+    },
+    {
+      "worker": "d7910-9",
+      "division": 10,
+      "card": "10C",
+      "file": "orchestrator/update_dashboard.py",
+      "summary": "Upgrade HTML DAG & wave dashboard",
+      "thread": "t-synth-dash"
+    },
+    {
+      "worker": "d7910-10",
+      "division": 10,
+      "card": "10E",
+      "file": "orchestrator/status_report.py",
+      "summary": "Generate division & milestone report",
+      "thread": "t-synth-dash"
+    },
+    {
+      "worker": "d7s-1",
+      "division": 7,
+      "card": "7B_01",
+      "file": "MagicSquared/Certificates/Shard01.lean",
+      "summary": "Certify centers 1..5000",
+      "thread": "t-cert-sieve"
+    },
+    {
+      "worker": "d7s-2",
+      "division": 7,
+      "card": "7B_02",
+      "file": "MagicSquared/Certificates/Shard02.lean",
+      "summary": "Certify centers 5001..10000",
+      "thread": "t-cert-sieve"
+    },
+    {
+      "worker": "d7s-3",
+      "division": 7,
+      "card": "7B_03",
+      "file": "MagicSquared/Certificates/Shard03.lean",
+      "summary": "Certify centers 10001..15000",
+      "thread": "t-cert-sieve"
+    },
+    {
+      "worker": "d7s-4",
+      "division": 7,
+      "card": "7B_04",
+      "file": "MagicSquared/Certificates/Shard04.lean",
+      "summary": "Certify centers 15001..20000",
+      "thread": "t-cert-sieve"
+    },
+    {
+      "worker": "d7s-5",
+      "division": 7,
+      "card": "7B_05",
+      "file": "MagicSquared/Certificates/Shard05.lean",
+      "summary": "Certify centers 20001..25000",
+      "thread": "t-cert-sieve"
+    },
+    {
+      "worker": "d7s-6",
+      "division": 7,
+      "card": "7B_06",
+      "file": "MagicSquared/Certificates/Shard06.lean",
+      "summary": "Certify centers 25001..30000",
+      "thread": "t-cert-sieve"
+    },
+    {
+      "worker": "d7s-7",
+      "division": 7,
+      "card": "7B_07",
+      "file": "MagicSquared/Certificates/Shard07.lean",
+      "summary": "Certify centers 30001..35000",
+      "thread": "t-cert-sieve"
+    },
+    {
+      "worker": "d7s-8",
+      "division": 7,
+      "card": "7B_08",
+      "file": "MagicSquared/Certificates/Shard08.lean",
+      "summary": "Certify centers 35001..40000",
+      "thread": "t-cert-sieve"
+    },
+    {
+      "worker": "d7s-9",
+      "division": 7,
+      "card": "7B_09",
+      "file": "MagicSquared/Certificates/Shard09.lean",
+      "summary": "Certify centers 40001..45000",
+      "thread": "t-cert-sieve"
+    },
+    {
+      "worker": "d7s-10",
+      "division": 7,
+      "card": "7B_10",
+      "file": "MagicSquared/Certificates/Shard10.lean",
+      "summary": "Certify centers 45001..50000",
+      "thread": "t-cert-sieve"
+    },
+    {
+      "worker": "d8-1",
+      "division": 8,
+      "card": "8A",
+      "file": "MagicSquared/Literature/ParkerSquare.lean",
+      "summary": "Formalize Parker Square properties",
+      "thread": "t-geom-lit"
+    },
+    {
+      "worker": "d8-2",
+      "division": 8,
+      "card": "8B",
+      "file": "MagicSquared/Literature/RepeatedEightLines.lean",
+      "summary": "Formalize 8-line repeated-square witness",
+      "thread": "t-geom-lit"
+    },
+    {
+      "worker": "d8-3",
+      "division": 8,
+      "card": "8C",
+      "file": "MagicSquared/Literature/EulerSemiMagic.lean",
+      "summary": "Formalize Euler 9-square semi-magic",
+      "thread": "t-geom-lit"
+    },
+    {
+      "worker": "d8-4",
+      "division": 8,
+      "card": "8D",
+      "file": "MagicSquared/Literature/SallowsSevenLines.lean",
+      "summary": "Formalize 7-of-8-line 9-square witness",
+      "thread": "t-geom-lit"
+    },
+    {
+      "worker": "d8-5",
+      "division": 8,
+      "card": "8E",
+      "file": "MagicSquared/Literature/BremnerSevenSquares.lean",
+      "summary": "Formalize Bremner 7-of-9 magic witness",
+      "thread": "t-geom-lit"
+    },
+    {
+      "worker": "d8-6",
+      "division": 8,
+      "card": "8F",
+      "file": "MagicSquared/Literature/SmallTwoPrimeExclusions.lean",
+      "summary": "Prove pure exclusions for c=85 and c=145",
+      "thread": "t-geom-lit"
+    },
+    {
+      "worker": "d8-7",
+      "division": 8,
+      "card": "8G",
+      "file": "MagicSquared/Literature/MorgensternBremnerParam.lean",
+      "summary": "Formalize additional 7-of-9 magic squares",
+      "thread": "t-geom-lit"
+    },
+    {
+      "worker": "d9b-1",
+      "division": 7,
+      "card": "7C",
+      "file": "MagicSquared/Certificates/BoundedImpossibility.lean",
+      "summary": "Glue shards into c > 50,000 theorem",
+      "thread": "t-cert-sieve"
+    },
+    {
+      "worker": "d9b-2",
+      "division": 8,
+      "card": "8H",
+      "file": "MagicSquared/Literature/SharpnessSynthesis.lean",
+      "summary": "Prove unified sharpness synthesis",
+      "thread": "t-geom-lit"
+    },
+    {
+      "worker": "d9b-3",
+      "division": 9,
+      "card": "9A",
+      "file": "MagicSquared/Synthesis/GrandObstructions.lean",
+      "summary": "Prove master unconditional obstructions",
+      "thread": "t-synth-dash"
+    },
+    {
+      "worker": "d9b-4",
+      "division": 9,
+      "card": "9B",
+      "file": "MagicSquared/Synthesis/ReducedConjectureEquivalence.lean",
+      "summary": "Prove reduced conjecture equivalence",
+      "thread": "t-synth-dash"
+    },
+    {
+      "worker": "d9b-5",
+      "division": 9,
+      "card": "9C",
+      "file": "MagicSquared/Synthesis/PowerAndVariantTable.lean",
+      "summary": "Prove power & variant landscape theorem",
+      "thread": "t-synth-dash"
+    },
+    {
+      "worker": "d9b-6",
+      "division": 10,
+      "card": "10B",
+      "file": "MagicSquared/Audit.lean",
+      "summary": "Verify exact types of headline theorems",
+      "thread": "t-synth-dash"
+    },
+    {
+      "worker": "w4cert-1",
+      "division": 7,
+      "card": "7B_11",
+      "file": "MagicSquared/Certificates/Shard11.lean",
+      "summary": "Certify centers 50001..55000",
+      "thread": "t-cert-sieve"
+    },
+    {
+      "worker": "w4cert-2",
+      "division": 7,
+      "card": "7B_12",
+      "file": "MagicSquared/Certificates/Shard12.lean",
+      "summary": "Certify centers 55001..60000",
+      "thread": "t-cert-sieve"
+    },
+    {
+      "worker": "w4cert-3",
+      "division": 7,
+      "card": "7B_13",
+      "file": "MagicSquared/Certificates/Shard13.lean",
+      "summary": "Certify centers 60001..65000",
+      "thread": "t-cert-sieve"
+    },
+    {
+      "worker": "w4cert-4",
+      "division": 7,
+      "card": "7B_14",
+      "file": "MagicSquared/Certificates/Shard14.lean",
+      "summary": "Certify centers 65001..70000",
+      "thread": "t-cert-sieve"
+    },
+    {
+      "worker": "w4cert-5",
+      "division": 7,
+      "card": "7B_15",
+      "file": "MagicSquared/Certificates/Shard15.lean",
+      "summary": "Certify centers 70001..75000",
+      "thread": "t-cert-sieve"
+    },
+    {
+      "worker": "w4cert-6",
+      "division": 7,
+      "card": "7B_16",
+      "file": "MagicSquared/Certificates/Shard16.lean",
+      "summary": "Certify centers 75001..80000",
+      "thread": "t-cert-sieve"
+    },
+    {
+      "worker": "w4cert-7",
+      "division": 7,
+      "card": "7B_17",
+      "file": "MagicSquared/Certificates/Shard17.lean",
+      "summary": "Certify centers 80001..85000",
+      "thread": "t-cert-sieve"
+    },
+    {
+      "worker": "w4cert-8",
+      "division": 7,
+      "card": "7B_18",
+      "file": "MagicSquared/Certificates/Shard18.lean",
+      "summary": "Certify centers 85001..90000",
+      "thread": "t-cert-sieve"
+    },
+    {
+      "worker": "w4cert-9",
+      "division": 7,
+      "card": "7B_19",
+      "file": "MagicSquared/Certificates/Shard19.lean",
+      "summary": "Certify centers 90001..95000",
+      "thread": "t-cert-sieve"
+    },
+    {
+      "worker": "w4cert-10",
+      "division": 7,
+      "card": "7B_20",
+      "file": "MagicSquared/Certificates/Shard20.lean",
+      "summary": "Certify centers 95001..100000",
+      "thread": "t-cert-sieve"
+    },
+    {
+      "worker": "w4cert-11",
+      "division": 7,
+      "card": "7B_21",
+      "file": "MagicSquared/Certificates/Shard21.lean",
+      "summary": "Certify centers 100001..105000",
+      "thread": "t-cert-sieve"
+    },
+    {
+      "worker": "w4cert-12",
+      "division": 7,
+      "card": "7B_22",
+      "file": "MagicSquared/Certificates/Shard22.lean",
+      "summary": "Certify centers 105001..110000",
+      "thread": "t-cert-sieve"
+    },
+    {
+      "worker": "w4cert-13",
+      "division": 7,
+      "card": "7B_23",
+      "file": "MagicSquared/Certificates/Shard23.lean",
+      "summary": "Certify centers 110001..115000",
+      "thread": "t-cert-sieve"
+    },
+    {
+      "worker": "w4cert-14",
+      "division": 7,
+      "card": "7B_24",
+      "file": "MagicSquared/Certificates/Shard24.lean",
+      "summary": "Certify centers 115001..120000",
+      "thread": "t-cert-sieve"
+    },
+    {
+      "worker": "w4cert-15",
+      "division": 7,
+      "card": "7B_25",
+      "file": "MagicSquared/Certificates/Shard25.lean",
+      "summary": "Certify centers 120001..125000",
+      "thread": "t-cert-sieve"
+    },
+    {
+      "worker": "w4cert-16",
+      "division": 7,
+      "card": "7B_26",
+      "file": "MagicSquared/Certificates/Shard26.lean",
+      "summary": "Certify centers 125001..130000",
+      "thread": "t-cert-sieve"
+    },
+    {
+      "worker": "w4cert-17",
+      "division": 7,
+      "card": "7B_27",
+      "file": "MagicSquared/Certificates/Shard27.lean",
+      "summary": "Certify centers 130001..135000",
+      "thread": "t-cert-sieve"
+    },
+    {
+      "worker": "w4cert-18",
+      "division": 7,
+      "card": "7B_28",
+      "file": "MagicSquared/Certificates/Shard28.lean",
+      "summary": "Certify centers 135001..140000",
+      "thread": "t-cert-sieve"
+    },
+    {
+      "worker": "w4cert-19",
+      "division": 7,
+      "card": "7B_29",
+      "file": "MagicSquared/Certificates/Shard29.lean",
+      "summary": "Certify centers 140001..145000",
+      "thread": "t-cert-sieve"
+    },
+    {
+      "worker": "w4cert-20",
+      "division": 7,
+      "card": "7B_30",
+      "file": "MagicSquared/Certificates/Shard30.lean",
+      "summary": "Certify centers 145001..150000",
+      "thread": "t-cert-sieve"
+    },
+    {
+      "worker": "w4d12-1",
+      "division": 1,
+      "card": "1G",
+      "file": "MagicSquared/Core/MagicMatrixEigenvalues.lean",
+      "summary": "Prove Cayley-Hamilton & magic spectrum",
+      "thread": "t-core"
+    },
+    {
+      "worker": "w4d12-2",
+      "division": 1,
+      "card": "1H",
+      "file": "MagicSquared/Core/SemiMagicParametrization.lean",
+      "summary": "Parametrize 5D semi-magic space",
+      "thread": "t-core"
+    },
+    {
+      "worker": "w4d12-3",
+      "division": 1,
+      "card": "1I",
+      "file": "MagicSquared/Core/MagicCubesAndHigherPowers.lean",
+      "summary": "Formalize magic squares of cubes",
+      "thread": "t-core"
+    },
+    {
+      "worker": "w4d12-4",
+      "division": 1,
+      "card": "1J",
+      "file": "MagicSquared/Core/RationalMagicSquares.lean",
+      "summary": "Prove Q-to-Z primitive equivalence",
+      "thread": "t-core"
+    },
+    {
+      "worker": "w4d12-5",
+      "division": 2,
+      "card": "2AE",
+      "file": "MagicSquared/Modular/Mod53.lean",
+      "summary": "Prove ZMod 53 local obstructions",
+      "thread": "t-mod-gauss"
+    },
+    {
+      "worker": "w4d12-6",
+      "division": 2,
+      "card": "2AF",
+      "file": "MagicSquared/Modular/Mod61.lean",
+      "summary": "Prove ZMod 61 local obstructions",
+      "thread": "t-mod-gauss"
+    },
+    {
+      "worker": "w4d12-7",
+      "division": 2,
+      "card": "2AG",
+      "file": "MagicSquared/Modular/Mod71And79.lean",
+      "summary": "Prove ZMod 71 and 79 exclusions",
+      "thread": "t-mod-gauss"
+    },
+    {
+      "worker": "w4d12-8",
+      "division": 2,
+      "card": "2AH",
+      "file": "MagicSquared/Modular/Mod81Steps.lean",
+      "summary": "Prove mod-81 3-adic step congruences",
+      "thread": "t-mod-gauss"
+    },
+    {
+      "worker": "w4d12-9",
+      "division": 2,
+      "card": "2AI",
+      "file": "MagicSquared/Modular/MasterStepDivisor.lean",
+      "summary": "Prove master step-product divisor",
+      "thread": "t-mod-gauss"
+    },
+    {
+      "worker": "w4d12-10",
+      "division": 2,
+      "card": "2AJ",
+      "file": "MagicSquared/Modular/QuadraticResidueObstruction8of9.lean",
+      "summary": "Prove 8-of-9 missing-center QR laws",
+      "thread": "t-mod-gauss"
+    },
+    {
+      "worker": "w4d12-11",
+      "division": 2,
+      "card": "2AK",
+      "file": "MagicSquared/Modular/ModCubesObstruction.lean",
+      "summary": "Prove ZMod 9 cube-magic obstructions",
+      "thread": "t-mod-gauss"
+    },
+    {
+      "worker": "w4gauss-1",
+      "division": 3,
+      "card": "3O",
+      "file": "MagicSquared/Gaussian/PrimitiveValuationZeroTheorem.lean",
+      "summary": "Prove >=3 triangles p-coprime per prime",
+      "thread": "t-mod-gauss"
+    },
+    {
+      "worker": "w4gauss-2",
+      "division": 3,
+      "card": "3P",
+      "file": "MagicSquared/Gaussian/TwoPrimeGeneralStructure.lean",
+      "summary": "Prove 2-prim+1p+1q law for c=p^a*q^b",
+      "thread": "t-mod-gauss"
+    },
+    {
+      "worker": "w4gauss-3",
+      "division": 3,
+      "card": "3Q",
+      "file": "MagicSquared/Gaussian/Center325Impossibility.lean",
+      "summary": "Exclude p^2*q centers 325,425,725,845",
+      "thread": "t-mod-gauss"
+    },
+    {
+      "worker": "w4gauss-4",
+      "division": 3,
+      "card": "3R",
+      "file": "MagicSquared/Gaussian/Center1105Impossibility.lean",
+      "summary": "Exclude 3-prime centers 1105,1885,2465",
+      "thread": "t-mod-gauss"
+    },
+    {
+      "worker": "w4gauss-5",
+      "division": 3,
+      "card": "3S",
+      "file": "MagicSquared/Gaussian/UniversalPureLowerBound1000.lean",
+      "summary": "Prove pure-kernel c > 1500 lower bound",
+      "thread": "t-mod-gauss"
+    },
+    {
+      "worker": "w4gauss-6",
+      "division": 3,
+      "card": "3T",
+      "file": "MagicSquared/Gaussian/RepresentationCountFormula.lean",
+      "summary": "Prove Finset representation count bounds",
+      "thread": "t-mod-gauss"
+    },
+    {
+      "worker": "w4gauss-7",
+      "division": 3,
+      "card": "3U",
+      "file": "MagicSquared/Gaussian/P2QValuationObstruction.lean",
+      "summary": "Prove p^2*q 7-triangle valuation laws",
+      "thread": "t-mod-gauss"
+    },
+    {
+      "worker": "w4gauss-8",
+      "division": 3,
+      "card": "3V",
+      "file": "MagicSquared/Gaussian/ThreePrimeAreaStructure.lean",
+      "summary": "Prove 3-prime c=pqr primitive existence",
+      "thread": "t-mod-gauss"
+    },
+    {
+      "worker": "w4d456-1",
+      "division": 4,
+      "card": "4M",
+      "file": "MagicSquared/Elliptic/SquareAndDoubleSquareTwists.lean",
+      "summary": "Prove E_{k^2} and E_{2k^2} rank-0 over Q",
+      "thread": "t-ell-desc"
+    },
+    {
+      "worker": "w4d456-2",
+      "division": 4,
+      "card": "4N",
+      "file": "MagicSquared/Elliptic/TwoIsogenyDescent.lean",
+      "summary": "Prove 2-isogeny and dual factorization",
+      "thread": "t-ell-desc"
+    },
+    {
+      "worker": "w4d456-3",
+      "division": 4,
+      "card": "4O",
+      "file": "MagicSquared/Elliptic/FourTorsionAbsence.lean",
+      "summary": "Prove no rational 4-torsion on E_d",
+      "thread": "t-ell-desc"
+    },
+    {
+      "worker": "w4d456-4",
+      "division": 4,
+      "card": "4P",
+      "file": "MagicSquared/Elliptic/PointAdditionLaw.lean",
+      "summary": "Prove chord law & 2-torsion translations",
+      "thread": "t-ell-desc"
+    },
+    {
+      "worker": "w4d456-5",
+      "division": 4,
+      "card": "4Q",
+      "file": "MagicSquared/Elliptic/SimultaneousSelmerConditions.lean",
+      "summary": "Prove magic points lie in 2*E_d(Q)",
+      "thread": "t-ell-desc"
+    },
+    {
+      "worker": "w4d456-6",
+      "division": 4,
+      "card": "4R",
+      "file": "MagicSquared/Elliptic/CanonicalCongruentExamples.lean",
+      "summary": "Verify congruent numbers 5,6,7..34",
+      "thread": "t-ell-desc"
+    },
+    {
+      "worker": "w4d456-7",
+      "division": 5,
+      "card": "5L",
+      "file": "MagicSquared/Geometry/MissingCornerAndEdgeOrbits.lean",
+      "summary": "Classify D4 orbits of 8/9 and 7/9",
+      "thread": "t-geom-lit"
+    },
+    {
+      "worker": "w4d456-8",
+      "division": 5,
+      "card": "5M",
+      "file": "MagicSquared/Geometry/GramMatrixAndOrthogonality.lean",
+      "summary": "Prove Frobenius orthogonal Parseval law",
+      "thread": "t-geom-lit"
+    },
+    {
+      "worker": "w4d456-9",
+      "division": 5,
+      "card": "5N",
+      "file": "MagicSquared/Geometry/FourByFourEulerMagicSquares.lean",
+      "summary": "Construct Euler 4x4 of 16 squares",
+      "thread": "t-geom-lit"
+    },
+    {
+      "worker": "w4d456-10",
+      "division": 5,
+      "card": "5O",
+      "file": "MagicSquared/Geometry/HigherMultimagic3x3.lean",
+      "summary": "Prove no distinct (1,3)-magic or trimagic",
+      "thread": "t-geom-lit"
+    },
+    {
+      "worker": "w4d456-11",
+      "division": 5,
+      "card": "5P",
+      "file": "MagicSquared/Geometry/DeterminantZeroLocus.lean",
+      "summary": "Classify determinant vanishing locus",
+      "thread": "t-geom-lit"
+    },
+    {
+      "worker": "w4d456-12",
+      "division": 5,
+      "card": "5Q",
+      "file": "MagicSquared/Geometry/MissingCenterEightSquares.lean",
+      "summary": "Formalize non-square-center 8/9 & 6/9",
+      "thread": "t-geom-lit"
+    },
+    {
+      "worker": "w4d456-13",
+      "division": 6,
+      "card": "6M",
+      "file": "MagicSquared/Descent/NoCongruentStepOneOrTwo.lean",
+      "summary": "Prove every step has odd prime core >=3",
+      "thread": "t-ell-desc"
+    },
+    {
+      "worker": "w4d456-14",
+      "division": 6,
+      "card": "6N",
+      "file": "MagicSquared/Descent/NoEqualStepSquarefreeCores.lean",
+      "summary": "Forbid simultaneous twist-pair curves",
+      "thread": "t-ell-desc"
+    },
+    {
+      "worker": "w4d456-15",
+      "division": 6,
+      "card": "6O",
+      "file": "MagicSquared/Descent/SixthAndTwelfthPowersImpossible.lean",
+      "summary": "Prove 4|m impossible & 6th-power bound",
+      "thread": "t-ell-desc"
+    },
+    {
+      "worker": "w4d456-16",
+      "division": 6,
+      "card": "6P",
+      "file": "MagicSquared/Descent/PellCornerAndEdgeEquations.lean",
+      "summary": "Prove antipodal Pell & GCD laws",
+      "thread": "t-ell-desc"
+    },
+    {
+      "worker": "w4d456-17",
+      "division": 6,
+      "card": "6Q",
+      "file": "MagicSquared/Descent/PythagoreanLegGapBounds.lean",
+      "summary": "Prove leg parity and gap ordering",
+      "thread": "t-ell-desc"
+    },
+    {
+      "worker": "w4d456-18",
+      "division": 6,
+      "card": "6R",
+      "file": "MagicSquared/Descent/StepSumAndDifferenceBounds.lean",
+      "summary": "Prove 4*step_prod < C^4 = c^8 envelope",
+      "thread": "t-ell-desc"
+    },
+    {
+      "worker": "w4d78-1",
+      "division": 7,
+      "card": "7H",
+      "file": "MagicSquared/Certificates/BoundedImpossibility150k.lean",
+      "summary": "Glue Shards 11..30 into c > 150,000",
+      "thread": "t-cert-sieve"
+    },
+    {
+      "worker": "w4d78-2",
+      "division": 7,
+      "card": "7I",
+      "file": "search/sieve_1e9.py",
+      "summary": "Extend Gaussian sieve to c <= 10^9",
+      "thread": "t-cert-sieve"
+    },
+    {
+      "worker": "w4d78-3",
+      "division": 7,
+      "card": "7J",
+      "file": "search/p2q_explorer.py",
+      "summary": "Analyze minimal open p^2*q family",
+      "thread": "t-cert-sieve"
+    },
+    {
+      "worker": "w4d78-4",
+      "division": 7,
+      "card": "7K",
+      "file": "search/congruent_quadruples.py",
+      "summary": "Find congruent quadruples (u,v,u+v,u-v)",
+      "thread": "t-cert-sieve"
+    },
+    {
+      "worker": "w4d78-5",
+      "division": 8,
+      "card": "8I",
+      "file": "MagicSquared/Literature/FourCongruentStepsWitness.lean",
+      "summary": "Verify 4-congruent-step quadruple in Lean",
+      "thread": "t-geom-lit"
+    },
+    {
+      "worker": "w4d78-6",
+      "division": 8,
+      "card": "8J",
+      "file": "MagicSquared/Literature/TwoByTwoImpossibility.lean",
+      "summary": "Prove 2x2 distinct magic square impossible",
+      "thread": "t-geom-lit"
+    },
+    {
+      "worker": "w4d78-7",
+      "division": 8,
+      "card": "8K",
+      "file": "MagicSquared/Literature/BoyerMagicOfSquares5x5.lean",
+      "summary": "Construct 5x5 magic square of 25 squares",
+      "thread": "t-geom-lit"
+    },
+    {
+      "worker": "w4d78-8",
+      "division": 8,
+      "card": "8L",
+      "file": "MagicSquared/Literature/LabrunieSevenOfNine.lean",
+      "summary": "Prove Bremner D4 orbit & non-sq 6/9",
+      "thread": "t-geom-lit"
+    },
+    {
+      "worker": "w4d78-9",
+      "division": 8,
+      "card": "8M",
+      "file": "MagicSquared/Literature/MagicCubesEulerReduction.lean",
+      "summary": "Prove cubic 3-AP reduction to Y^2=X^3-432",
+      "thread": "t-geom-lit"
+    },
+    {
+      "worker": "w4d78-10",
+      "division": 8,
+      "card": "8N",
+      "file": "MagicSquared/Literature/TunnellCriterionExamples.lean",
+      "summary": "Verify congruent vs non-congruent table",
+      "thread": "t-geom-lit"
+    },
+    {
+      "worker": "w4d78-11",
+      "division": 8,
+      "card": "8O",
+      "file": "MagicSquared/Literature/AntimagicAndHeterosquare.lean",
+      "summary": "Construct heterosquare of 1^2..9^2",
+      "thread": "t-geom-lit"
+    },
+    {
+      "worker": "w4d78-12",
+      "division": 8,
+      "card": "8P",
+      "file": "MagicSquared/Literature/NearMissTaxonomicTable.lean",
+      "summary": "Prove 6-benchmark taxonomy tuples",
+      "thread": "t-geom-lit"
+    },
+    {
+      "worker": "w4d910-1",
+      "division": 9,
+      "card": "9G",
+      "file": "MagicSquared/Synthesis/DimensionalLandscape.lean",
+      "summary": "Synthesize n=1,2,3,4,5 dimensional table",
+      "thread": "t-synth-dash"
+    },
+    {
+      "worker": "w4d910-2",
+      "division": 9,
+      "card": "9H",
+      "file": "MagicSquared/Synthesis/TwoPrimeCompleteFrontier.lean",
+      "summary": "Synthesize omega<=2 & c>1500 pure bound",
+      "thread": "t-synth-dash"
+    },
+    {
+      "worker": "w4d910-3",
+      "division": 9,
+      "card": "9I",
+      "file": "MagicSquared/Synthesis/EllipticObstructionIsolation.lean",
+      "summary": "Isolate shared-abscissa elliptic barrier",
+      "thread": "t-synth-dash"
+    },
+    {
+      "worker": "w4d910-4",
+      "division": 9,
+      "card": "9J",
+      "file": "MagicSquared/Synthesis/MultimagicComplete.lean",
+      "summary": "Synthesize (1,2) & (1,3) multimagic ban",
+      "thread": "t-synth-dash"
+    },
+    {
+      "worker": "w4d910-5",
+      "division": 9,
+      "card": "9K",
+      "file": "MagicSquared/Synthesis/UltimateObstructions150k.lean",
+      "summary": "Synthesize c>150k & master obstructions",
+      "thread": "t-synth-dash"
+    },
+    {
+      "worker": "w4d910-6",
+      "division": 9,
+      "card": "9L",
+      "file": "orchestrator/swarm/reviews/wave4_gaussian_elliptic_review.md",
+      "summary": "Audit Wave 4 Core/Mod/Gauss/Ell/Desc",
+      "thread": "t-synth-dash"
+    },
+    {
+      "worker": "w4d910-7",
+      "division": 9,
+      "card": "9M",
+      "file": "orchestrator/swarm/reviews/wave4_geometry_certs_review.md",
+      "summary": "Audit Wave 4 Geom/Certs/Lit/Synth",
+      "thread": "t-synth-dash"
+    },
+    {
+      "worker": "w4d910-8",
+      "division": 10,
+      "card": "10F",
+      "file": "MagicSquared/AuditWave4.lean",
+      "summary": "Kernel-audit Wave 4 pure theorems",
+      "thread": "t-synth-dash"
+    },
+    {
+      "worker": "w4d910-9",
+      "division": 10,
+      "card": "10G",
+      "file": "MagicSquared/CertifiedAudit.lean",
+      "summary": "Kernel-audit certified 50k & 150k bounds",
+      "thread": "t-synth-dash"
+    },
+    {
+      "worker": "w4d910-10",
+      "division": 10,
+      "card": "10H",
+      "file": "orchestrator/fast_audit.py",
+      "summary": "Build <10s whole-library axiom auditor",
+      "thread": "t-synth-dash"
+    },
+    {
+      "worker": "w4d910-11",
+      "division": 10,
+      "card": "10I",
+      "file": "orchestrator/theorem_catalog.py",
+      "summary": "Generate full theorem compendium",
+      "thread": "t-synth-dash"
+    },
+    {
+      "worker": "w4d910-12",
+      "division": 10,
+      "card": "10J",
+      "file": "orchestrator/wave4_reconcile.py",
+      "summary": "Audit 188-agent file-ownership disjointness",
+      "thread": "t-synth-dash"
+    }
+  ]
+}

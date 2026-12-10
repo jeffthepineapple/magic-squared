@@ -1,0 +1,479 @@
+{
+  "status": "VERIFIED",
+  "script": "search/crosscheck.py",
+  "max_center_checked": 1000000,
+  "all_checks_passed": true,
+  "matches_search_json": true,
+  "lean_center_catalog_first_20_match": true,
+  "runtime": {
+    "nice_level": 10,
+    "processes_used": 2,
+    "sieve_seconds": 0.1867,
+    "euclid_seconds": 0.6011,
+    "scan_seconds": 6.3342,
+    "total_seconds": 7.1256
+  },
+  "methodology": {
+    "center_enumeration": "Flat odd prime sieve on [1..max_c] + exact p-adic valuation Jacobi count R(c) = (prod(2e_i+1)-1)/2",
+    "triangle_generation": "Euclid primitive triples (m^2-n^2, 2mn, m^2+n^2) scaled by 1-mod-4 multipliers k, cross-verified against R(c) on 100% of centers",
+    "shares_cornacchia_or_gaussian_dfs_with_rust": false,
+    "primitive_euclid_triples_le_max_c": 159139,
+    "total_pythagorean_triples_verified": 373498
+  },
+  "omega_1_prime_powers_summary": {
+    "centers": 39275,
+    "total_representations": 39415,
+    "total_4_subsets_checked": 134
+  },
+  "milestone_comparison": [
+    {
+      "max_c": 1000,
+      "exact_match": true,
+      "crosscheck": {
+        "max_c": 1000,
+        "centers_omega_ge_2": 36,
+        "total_representations": 159,
+        "total_4_subsets_checked": 206,
+        "additive_triples_found": 0,
+        "bremner_hourglass_7of9_count": 0,
+        "hits_8of9": 0,
+        "hits_9of9": 0,
+        "by_omega": {
+          "2": 36
+        }
+      },
+      "search_json": {
+        "max_c": 1000,
+        "centers_omega_ge_2": 36,
+        "total_representations": 159,
+        "total_4_subsets_checked": 206,
+        "additive_triples_found": 0,
+        "bremner_7of9_count": 0,
+        "hits_8of9": 0,
+        "hits_9of9": 0,
+        "by_omega": {
+          "2": 36
+        }
+      }
+    },
+    {
+      "max_c": 10000,
+      "exact_match": true,
+      "crosscheck": {
+        "max_c": 10000,
+        "centers_omega_ge_2": 448,
+        "total_representations": 2351,
+        "total_4_subsets_checked": 44358,
+        "additive_triples_found": 0,
+        "bremner_hourglass_7of9_count": 0,
+        "hits_8of9": 0,
+        "hits_9of9": 0,
+        "by_omega": {
+          "2": 412,
+          "3": 36
+        }
+      },
+      "search_json": {
+        "max_c": 10000,
+        "centers_omega_ge_2": 448,
+        "total_representations": 2351,
+        "total_4_subsets_checked": 44358,
+        "additive_triples_found": 0,
+        "bremner_7of9_count": 0,
+        "hits_8of9": 0,
+        "hits_9of9": 0,
+        "by_omega": {
+          "2": 412,
+          "3": 36
+        }
+      }
+    },
+    {
+      "max_c": 100000,
+      "exact_match": true,
+      "crosscheck": {
+        "max_c": 100000,
+        "centers_omega_ge_2": 4797,
+        "total_representations": 28996,
+        "total_4_subsets_checked": 2695592,
+        "additive_triples_found": 0,
+        "bremner_hourglass_7of9_count": 0,
+        "hits_8of9": 0,
+        "hits_9of9": 0,
+        "by_omega": {
+          "2": 4071,
+          "3": 714,
+          "4": 12
+        }
+      },
+      "search_json": {
+        "max_c": 100000,
+        "centers_omega_ge_2": 4797,
+        "total_representations": 28996,
+        "total_4_subsets_checked": 2695592,
+        "additive_triples_found": 0,
+        "bremner_7of9_count": 0,
+        "hits_8of9": 0,
+        "hits_9of9": 0,
+        "by_omega": {
+          "2": 4071,
+          "3": 714,
+          "4": 12
+        }
+      }
+    },
+    {
+      "max_c": 1000000,
+      "exact_match": true,
+      "crosscheck": {
+        "max_c": 1000000,
+        "centers_omega_ge_2": 48606,
+        "total_representations": 334083,
+        "total_4_subsets_checked": 112107998,
+        "additive_triples_found": 0,
+        "bremner_hourglass_7of9_count": 0,
+        "hits_8of9": 0,
+        "hits_9of9": 0,
+        "by_omega": {
+          "2": 38308,
+          "3": 9784,
+          "4": 514
+        }
+      },
+      "search_json": {
+        "max_c": 1000000,
+        "centers_omega_ge_2": 48606,
+        "total_representations": 334083,
+        "total_4_subsets_checked": 112107998,
+        "additive_triples_found": 0,
+        "bremner_7of9_count": 0,
+        "hits_8of9": 0,
+        "hits_9of9": 0,
+        "by_omega": {
+          "2": 38308,
+          "3": 9784,
+          "4": 514
+        }
+      }
+    }
+  ],
+  "four_triangle_check": {
+    "max_c": 1000000,
+    "four_subsets_checked_omega_ge_2": 112107998,
+    "four_subsets_checked_omega_eq_1": 134,
+    "four_triangle_additive_solutions": 0,
+    "verified_zero_9of9": true
+  },
+  "three_triangle_check": {
+    "max_c": 1000000,
+    "additive_triples_a3_eq_a1_plus_a2": 0,
+    "ap3_triples_a1_plus_a3_eq_2a2": 0,
+    "double_diff_triples_a3_minus_a1_eq_2a2": 0,
+    "hourglass_7of9_solutions": 0,
+    "center_square_8of9_solutions": 0,
+    "witnesses": [],
+    "note": "Zero 3-triangle additive triples (a3 = a1 + a2), zero 3-APs (a1 + a3 = 2*a2), and zero double-differences (a3 - a1 = 2*a2) exist in H(c) for any 1-mod-4 center c <= 1,000,000 (matching additive_triples_found = 0 in search.json; the smallest 3-pair hourglass 7-of-9 center lies above 500,000,000). Since any center-square 8-of-9 magic square requires at least 3 complete antipodal pairs in 2*H(c), zero center-square 8-of-9 solutions exist for c <= 1,000,000."
+  },
+  "two_triangle_exhaustive_7of9_check": {
+    "max_c": 1000000,
+    "two_subsets_checked": 1875319,
+    "all_six_lucas_step_pair_roles_checked": true,
+    "primitive_all_positive_ge7of9_count": 1,
+    "primitive_signed_ge7of9_count": 0,
+    "primitive_8of9_count": 0,
+    "primitive_9of9_count": 0,
+    "witnesses_all_positive": [
+      {
+        "c": 425,
+        "omega": 2,
+        "u": 138600,
+        "v": 41496,
+        "squares": 7
+      }
+    ],
+    "witnesses_signed": []
+  },
+  "bremner_c425_analysis": {
+    "center_c": 425,
+    "center_C": 180625,
+    "u": 138600,
+    "v": 41496,
+    "magic_sum": 541875,
+    "all_2pq_steps_of_425": [
+      {
+        "p": 65,
+        "q": 420,
+        "gcd_pq": 5,
+        "half_step_pq": 27300,
+        "step_2pq": 54600,
+        "ap_roots": [
+          355,
+          425,
+          485
+        ],
+        "ap_squares": [
+          126025,
+          180625,
+          235225
+        ]
+      },
+      {
+        "p": 87,
+        "q": 416,
+        "gcd_pq": 1,
+        "half_step_pq": 36192,
+        "step_2pq": 72384,
+        "ap_roots": [
+          329,
+          425,
+          503
+        ],
+        "ap_squares": [
+          108241,
+          180625,
+          253009
+        ]
+      },
+      {
+        "p": 119,
+        "q": 408,
+        "gcd_pq": 17,
+        "half_step_pq": 48552,
+        "step_2pq": 97104,
+        "ap_roots": [
+          289,
+          425,
+          527
+        ],
+        "ap_squares": [
+          83521,
+          180625,
+          277729
+        ]
+      },
+      {
+        "p": 180,
+        "q": 385,
+        "gcd_pq": 5,
+        "half_step_pq": 69300,
+        "step_2pq": 138600,
+        "ap_roots": [
+          205,
+          425,
+          565
+        ],
+        "ap_squares": [
+          42025,
+          180625,
+          319225
+        ]
+      },
+      {
+        "p": 200,
+        "q": 375,
+        "gcd_pq": 25,
+        "half_step_pq": 75000,
+        "step_2pq": 150000,
+        "ap_roots": [
+          175,
+          425,
+          575
+        ],
+        "ap_squares": [
+          30625,
+          180625,
+          330625
+        ]
+      },
+      {
+        "p": 255,
+        "q": 340,
+        "gcd_pq": 85,
+        "half_step_pq": 86700,
+        "step_2pq": 173400,
+        "ap_roots": [
+          85,
+          425,
+          595
+        ],
+        "ap_squares": [
+          7225,
+          180625,
+          354025
+        ]
+      },
+      {
+        "p": 297,
+        "q": 304,
+        "gcd_pq": 1,
+        "half_step_pq": 90288,
+        "step_2pq": 180576,
+        "ap_roots": [
+          7,
+          425,
+          601
+        ],
+        "ap_squares": [
+          49,
+          180625,
+          361201
+        ]
+      }
+    ],
+    "four_lucas_steps_membership": {
+      "u": {
+        "value": 138600,
+        "in_2pq_of_425": true,
+        "legs_for_425": [
+          180,
+          385
+        ]
+      },
+      "v": {
+        "value": 41496,
+        "in_2pq_of_425": false,
+        "legs_for_425": null
+      },
+      "u_plus_v": {
+        "value": 180096,
+        "in_2pq_of_425": false,
+        "legs_for_425": null
+      },
+      "u_minus_v": {
+        "value": 97104,
+        "in_2pq_of_425": true,
+        "legs_for_425": [
+          119,
+          408
+        ]
+      }
+    },
+    "entries": [
+      [
+        42025,
+        360721,
+        139129
+      ],
+      [
+        277729,
+        180625,
+        83521
+      ],
+      [
+        222121,
+        529,
+        319225
+      ]
+    ],
+    "roots": [
+      [
+        205,
+        null,
+        373
+      ],
+      [
+        527,
+        425,
+        289
+      ],
+      [
+        null,
+        23,
+        565
+      ]
+    ],
+    "entry_details": {
+      "a00": {
+        "formula": "C - u",
+        "value": 42025,
+        "is_square": true,
+        "root": 205
+      },
+      "a01": {
+        "formula": "C + u + v",
+        "value": 360721,
+        "is_square": false,
+        "root": null,
+        "prime_factors": [
+          [
+            137,
+            1
+          ],
+          [
+            2633,
+            1
+          ]
+        ]
+      },
+      "a02": {
+        "formula": "C - v",
+        "value": 139129,
+        "is_square": true,
+        "root": 373
+      },
+      "a10": {
+        "formula": "C + u - v",
+        "value": 277729,
+        "is_square": true,
+        "root": 527
+      },
+      "a11": {
+        "formula": "C",
+        "value": 180625,
+        "is_square": true,
+        "root": 425
+      },
+      "a12": {
+        "formula": "C - u + v",
+        "value": 83521,
+        "is_square": true,
+        "root": 289
+      },
+      "a20": {
+        "formula": "C + v",
+        "value": 222121,
+        "is_square": false,
+        "root": null,
+        "prime_factors": [
+          [
+            151,
+            1
+          ],
+          [
+            1471,
+            1
+          ]
+        ]
+      },
+      "a21": {
+        "formula": "C - u - v",
+        "value": 529,
+        "is_square": true,
+        "root": 23
+      },
+      "a22": {
+        "formula": "C + u",
+        "value": 319225,
+        "is_square": true,
+        "root": 565
+      }
+    },
+    "non_square_entries_for_pos_u_pos_v": [
+      "a01 = C + u + v = 360721",
+      "a20 = C + v = 222121"
+    ],
+    "check_u_eq_2_275_252": {
+      "product_2_275_252": 138600,
+      "equals_u": true,
+      "hypotenuse_sq_275_252": 139129,
+      "hypotenuse_275_252": 373,
+      "is_step_of_425_via_275_252": false,
+      "actual_425_legs_for_u": [
+        180,
+        385
+      ],
+      "equal_area_identity": "180 * 385 = 252 * 275 = 69300 (area 34650 shared by right triangles of hypotenuses 425 and 373)"
+    },
+    "explanation": "For c = 425 (C = 180625) with (u, v) = (138600, 41496), the seven 2pq steps of 425 are {54600, 72384, 97104, 138600, 150000, 173400, 180576}. Exactly TWO Lucas steps lie in this set: u = 138600 = 2*180*385 (180^2 + 385^2 = 425^2, giving a00 = C-u = 205^2 and a22 = C+u = 565^2) and u - v = 97104 = 2*119*408 (119^2 + 408^2 = 425^2, giving BOTH a12 = C-u+v = 83521 = 289^2 and a10 = C+u-v = 277729 = 527^2 as squares). Meanwhile, u = 2*275*252 = 138600 ALSO holds numerically, not as a hypotenuse-425 triangle, but as the equal-area triangle (252, 275, 373) with 252^2 + 275^2 = 139129 = 373^2 = C - v (area 34650 = 180*385/2 = 252*275/2), which forces (C-v) - u = (275-252)^2 = 23^2 = a21 and (C-v) + u = (275+252)^2 = 527^2 = a10 to be squares. Neither v = 41496 nor u + v = 180096 is a 2pq step of 425, so for (+u, +v) the two non-square entries are a20 = C + v = 222121 (151 * 1471) and a01 = C + u + v = 360721 (137 * 2633), whereas a12 = C - u + v = 289^2 IS a square (under the sign-flipped parametrization (-u, +v), C + v = 222121 and C - (-u) + v = 360721 are the two non-square entries)."
+  }
+}

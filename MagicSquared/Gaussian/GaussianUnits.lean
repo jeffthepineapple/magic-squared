@@ -35,13 +35,16 @@ theorem gaussian_unit_cases (u : GaussianInt) (hu : IsUnit u) :
   obtain ⟨hy1, hy2⟩ := hy1
   have hxs : x = -1 ∨ x = 0 ∨ x = 1 := by omega
   have hys : y = -1 ∨ y = 0 ∨ y = 1 := by omega
-  rcases hxs with rfl | rfl | rfl <;> rcases hys with rfl | rfl | rfl <;>
-    first
-    | (exfalso; norm_num at hx)
-    | (right; left; rfl)
-    | (left; rfl)
-    | (right; right; left; rfl)
-    | (right; right; right; rfl)
+  rcases hxs with rfl | rfl | rfl <;> rcases hys with rfl | rfl | rfl
+  · norm_num at hx
+  · right; left; ext <;> simp
+  · norm_num at hx
+  · right; right; right; rfl
+  · norm_num at hx
+  · right; right; left; rfl
+  · norm_num at hx
+  · left; ext <;> simp
+  · norm_num at hx
 
 /-- Multiplication by a unit, written out coordinatewise. -/
 private theorem mul_unit_cases (a b : ℤ) (u : GaussianInt) (hu : IsUnit u) :

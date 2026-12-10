@@ -19,8 +19,21 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # sandboxed agents can run Lean; fall back to elan if it is missing.
 _LOCAL_BIN = os.path.join(ROOT, ".toolchain", "lean4", "bin")
 ELAN_BIN = _LOCAL_BIN if os.path.exists(os.path.join(_LOCAL_BIN, "lake")) else "/home/dill/.elan/bin"
-NUM_SLOTS = 6
+NUM_SLOTS = 8
 LOCK_PATHS = [f"/tmp/magic_squared_lean_slot{i}.lock" for i in range(NUM_SLOTS)]
+# Do not start a new Lean process unless at least this much RAM is available (swap is tiny).
+MIN_AVAILABLE_MB = 3000
+
+
+def mem_available_mb() -> int:
+    try:
+        with open("/proc/meminfo", "r", encoding="utf-8") as f:
+            for line in f:
+                if line.startswith("MemAvailable:"):
+                    return int(line.split()[1]) // 1024
+    except OSError:
+        pass
+    return 1 << 30
 
 
 def strip_lean_comments(source: str) -> str:
@@ -85,6 +98,9 @@ def find_forbidden_tokens(source: str) -> list[str]:
 def acquire_slot():
     """Acquire one of NUM_SLOTS concurrent Lean slots via non-blocking flock poll."""
     while True:
+        if mem_available_mb() < MIN_AVAILABLE_MB:
+            time.sleep(1.0)
+            continue
         for lp in LOCK_PATHS:
             fd = os.open(lp, os.O_CREAT | os.O_RDWR, 0o666)
             try:

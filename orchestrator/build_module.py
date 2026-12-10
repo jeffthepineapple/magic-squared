@@ -19,6 +19,7 @@ Once a module is VERIFIED it is FROZEN: others may import it, so do not edit it 
 
 import argparse
 import fcntl
+import hashlib
 import json
 import os
 import re
@@ -39,6 +40,8 @@ from check_lean import (  # noqa: E402
 )
 
 BUILD_LOCK = "/tmp/magic_squared_lake_build.lock"
+COLLAB_LOCK = "/tmp/magic_squared_collab.lock"
+CLAIMS_JSON = os.path.join(ROOT, "telemetry", "claims.json")
 VERIF_LOG = os.path.join(ROOT, "telemetry", "verifications.jsonl")
 AUDIT_DIR = os.path.join(ROOT, "scratch", "audit")
 STD_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
@@ -84,6 +87,33 @@ def to_module(arg: str) -> tuple[str, str]:
     return mod, rel
 
 
+def latest_records() -> dict:
+    out = {}
+    if not os.path.exists(VERIF_LOG):
+        return out
+    with open(VERIF_LOG, "r", encoding="utf-8") as f:
+        for line in f:
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                r = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            if r.get("module"):
+                out[r["module"]] = r
+    return out
+
+
+def olean_files(mod: str) -> list[str]:
+    base = os.path.join(ROOT, ".lake", "build", "lib", *mod.split("."))
+    return [base + ext for ext in (".olean", ".ilean", ".trace", ".olean.hash", ".ilean.hash")]
+
+
+def project_imports(cleaned_src: str) -> list[str]:
+    return re.findall(r"^\s*import\s+(\S+)", cleaned_src, re.MULTILINE)
+
+
 def log_record(rec: dict) -> None:
     os.makedirs(os.path.dirname(VERIF_LOG), exist_ok=True)
     with open(VERIF_LOG, "a", encoding="utf-8") as f:
@@ -98,28 +128,75 @@ def main() -> int:
     ap.add_argument("--allow-native", action="store_true",
                     help="Accept Lean.ofReduceBool (native_decide); result is CERTIFIED, not VERIFIED")
     ap.add_argument("--owner", default="", help="Worker/team id (recorded in telemetry)")
+    ap.add_argument("--reverify", action="store_true",
+                    help="(leads / verify_all only) re-gate a module that is already VERIFIED")
     args = ap.parse_args()
 
     mod, rel = to_module(args.module)
     path = os.path.join(ROOT, rel)
     rec = {"module": mod, "file": rel, "owner": args.owner,
            "time": datetime.now().isoformat(timespec="seconds")}
+    prior = latest_records()
+    prev = prior.get(mod)
+    was_gated = bool(prev and prev.get("status") in ("VERIFIED", "CERTIFIED"))
 
     def reject(reason: str) -> int:
         rec.update(status="REJECTED", reason=reason[:2000])
         log_record(rec)
+        if not was_gated:
+            # A rejected module must not stay importable through a stale .olean.
+            for p in olean_files(mod):
+                if os.path.exists(p):
+                    os.remove(p)
         print(f"[REJECTED] {mod}: {reason}")
         return 1
 
     if not os.path.exists(path):
         return reject(f"file not found: {rel}")
+
+    # Enforce dynamic peer-to-peer claim ownership if present in telemetry/claims.json
+    if os.path.exists(CLAIMS_JSON) and not args.reverify and args.owner not in ("", "verify_all", "coordinator"):
+        try:
+            with open(CLAIMS_JSON, "r", encoding="utf-8") as cf:
+                claims_doc = json.load(cf)
+            cl = claims_doc.get("claims", {}).get(rel)
+            if cl and cl.get("status") == "ACTIVE" and cl.get("agent") != args.owner:
+                return reject(
+                    f"[CLAIM_CONFLICT] {rel} is dynamically claimed by `{cl.get('agent')}` "
+                    f"(path={cl.get('path_id')}). Coordinate via post_message or `collab.py handoff`!"
+                )
+        except (json.JSONDecodeError, OSError):
+            pass
+
     with open(path, "r", encoding="utf-8") as f:
         src = f.read()
+    sha = hashlib.sha256(src.encode("utf-8")).hexdigest()
+    rec["sha256"] = sha
+    if was_gated and not args.reverify:
+        if prev.get("sha256") == sha:
+            print(f"[{prev['status']}] {mod}: already gated and unchanged (owner={prev.get('owner')})."
+                  f" Nothing to do.")
+            return 0
+        print(f"[FROZEN] {mod} is already {prev['status']} and FROZEN, but its source differs from the"
+              f" gated version. Do NOT edit verified modules: restore it (git show HEAD:{rel} or ask"
+              f" your lead) and put new results in a NEW file. Nothing was recorded.")
+        return 1
     hits = find_forbidden_tokens(src)
     cleaned = strip_lean_comments(src)
     for pat, what in BANNED_SOURCE:
         if re.search(pat, cleaned, re.MULTILINE):
             hits.append(f"banned construct: {what}")
+    for imp in project_imports(cleaned):
+        if imp == "Mathlib":
+            hits.append("bare `import Mathlib` is banned (memory); import specific Mathlib files")
+        elif imp.startswith("MagicSquared") and imp != mod:
+            dep = prior.get(imp)
+            if not dep or dep.get("status") not in ("VERIFIED", "CERTIFIED"):
+                hits.append(f"imports ungated module {imp} (only VERIFIED/CERTIFIED modules may be"
+                            f" imported; see python3 orchestrator/swarm/modules.py)")
+            elif dep.get("status") == "CERTIFIED" and not args.allow_native:
+                hits.append(f"imports CERTIFIED (native_decide) module {imp}; pass --allow-native only"
+                            f" if your task card permits computational certificates")
     if hits:
         return reject("; ".join(hits))
 
@@ -133,12 +210,12 @@ def main() -> int:
     slot = acquire_slot()
     try:
         proc = subprocess.run([lake_bin, "build", mod], env=env, capture_output=True, text=True,
-                              cwd=ROOT, timeout=1800)
+                              cwd=ROOT, timeout=240)
     except subprocess.TimeoutExpired:
         release_slot(slot)
         fcntl.flock(lock_fd, fcntl.LOCK_UN)
         os.close(lock_fd)
-        return reject("lake build timed out after 1800s")
+        return reject("lake build timed out after 240s (split large decide proofs or optimize tactics)")
     release_slot(slot)
     fcntl.flock(lock_fd, fcntl.LOCK_UN)
     os.close(lock_fd)
@@ -186,6 +263,29 @@ def main() -> int:
     status = "CERTIFIED" if native else "VERIFIED"
     rec.update(status=status, axioms=sorted(STD_AXIOMS | set(native)))
     log_record(rec)
+
+    # Mark any dynamic peer claim on `rel` as COMPLETED in telemetry/claims.json
+    if os.path.exists(CLAIMS_JSON):
+        try:
+            cfd = os.open(COLLAB_LOCK, os.O_CREAT | os.O_RDWR, 0o666)
+            fcntl.flock(cfd, fcntl.LOCK_EX)
+            with open(CLAIMS_JSON, "r", encoding="utf-8") as cf:
+                claims_doc = json.load(cf)
+            cl = claims_doc.get("claims", {}).get(rel)
+            if cl and cl.get("status") == "ACTIVE":
+                cl["status"] = "COMPLETED"
+                cl["gate_status"] = status
+                cl["completed_at"] = rec["time"]
+                cl["updated_at"] = rec["time"]
+                tmp_c = CLAIMS_JSON + ".tmp"
+                with open(tmp_c, "w", encoding="utf-8") as cf:
+                    json.dump(claims_doc, cf, indent=2)
+                os.replace(tmp_c, CLAIMS_JSON)
+            fcntl.flock(cfd, fcntl.LOCK_UN)
+            os.close(cfd)
+        except (json.JSONDecodeError, OSError):
+            pass
+
     print(f"[{status}] {mod}: built in {build_s:.1f}s, {decls} declarations, axioms ⊆ "
           f"{{propext, Classical.choice, Quot.sound}}{' + Lean.ofReduceBool' if native else ''}."
           f" Module is now importable and FROZEN.")

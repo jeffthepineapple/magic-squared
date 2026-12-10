@@ -1,0 +1,1152 @@
+{
+  "status": "VERIFIED",
+  "path_id": "P021",
+  "generated_at_utc": "2026-12-10T05:56:38Z",
+  "exhaustive_max_nonsquare_C": 5000000000,
+  "exhaustive_max_magic_sum_M": 15000000000,
+  "parametric_max_nonsquare_C_generated": 43199232721129,
+  "hits_7of9_nonsquare_center_all_pos": 0,
+  "hits_7of9_nonsquare_center_signed": 0,
+  "hits_8of9_nonsquare_center": 0,
+  "max_squares_achieved_with_nonsquare_center": 6,
+  "summary": "Exhaustive Gaussian sieve over all non-square centers C <= 5,000,000,000 (M <= 15,000,000,000; 22,389,112 admissible non-square centers, 668,344,184 3-subsets, 664 3-pair 6-of-9 grids) PLUS parametric Brahmagupta-Fibonacci conic sweep over N12 <= 5,000,000 (1,085 distinct 3-pair solutions up to C = 43,199,232,721,129) found ZERO 7-of-9 and ZERO 8-of-9 magic squares of 9 distinct positive integers with non-square center a11 = C. 6-of-9 is abundantly realized across all 3 structural families (minimal C = 145 overall; 3-pair minimal C = 1,105 in Case D, C = 25,345 in Case C opposite-corner-missing, and C = 157,441 in Case A hourglass). Bremner uniqueness statements must explicitly state IsPosSquare S.a11 (square-center scope) or cite C <= 5,000,000,000 for non-square centers.",
+  "scope_and_attribution_guidance": {
+    "square_center_7of9_status": "Under IsPosSquare S.a11 (S.a11 = c^2), Bremner's (c=425, M=541,875) 8-element D4 knight's-move orbit is the unique primitive 7-of-9 witness verified in our repo for c <= 50,000 (all centers) and c = p^2*q <= 10,000,000 (plus hourglass/opposite-corner 7-of-9 = 0 for all c <= 1,000,000,000); external literature (Bremner 1999; Morgenstern 2007; MagicNumbers search) reports uniqueness for entries <= (10^8)^2.",
+    "nonsquare_center_7of9_status": "Under \u00acIsSquareInt S.a11, NO 7-of-9 or 8-of-9 witness of 9 distinct positive integers exists for S.a11 = C <= 5,000,000,000 (M <= 15,000,000,000), nor across 1,085 parametric 3-pair solutions up to C = 43,199,232,721,129. Algebraically, \u00acIsSquareInt C eliminates Bremner's (2,2,1,1) knight's-move mechanism (which yields at most 6 squares when C is non-square) and forces the stricter (2,2,2,1) 3-antipodal-pair + 1-square pigeonhole configuration."
+  },
+  "algebraic_reduction_verified": {
+    "mod4_survivors_ge_7_perim": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ]
+    ],
+    "c_eq_2_mod4_impossible": true,
+    "even_c_forces_4_dvd_C_u_v": true,
+    "odd_c_mod8_unique_survivor": [
+      1,
+      0,
+      0
+    ],
+    "nonzero_mod3_unique_survivor": [
+      1,
+      0,
+      0
+    ],
+    "primitive_law_C_mod_24_eq_1_and_24_dvd_u_v": true
+  },
+  "runtime": {
+    "nice_level": 10,
+    "threads": 2,
+    "compile_seconds": 1.37,
+    "unfiltered_10m_validation_seconds": 0.0202,
+    "brute_force_100k_seconds": 0.0249,
+    "exhaustive_5e9_sieve_seconds": 3.6293,
+    "parametric_probe_seconds": 3.7933,
+    "total_wall_seconds": 8.8502,
+    "sieve_peak_rss_mb": 26.992,
+    "max_child_rss_mb_including_rustc": 257.734,
+    "scratch_binary_removed": true,
+    "witnesses_independently_verified": 20
+  },
+  "tier_a_unfiltered_validation": {
+    "brute_force_all_nonsquare_C_le": 100000,
+    "brute_force_hits_7of9": 0,
+    "brute_force_hits_8of9": 0,
+    "brute_force_primitive_6of9_all_mechanisms": 21,
+    "unfiltered_1mod4_max_C": 10000000,
+    "unfiltered_1mod4_centers_tested": 156124,
+    "unfiltered_1mod4_hits_7of9": 0,
+    "unfiltered_1mod4_hits_8of9": 0
+  },
+  "tier_b_exhaustive_5e9": {
+    "overall": {
+      "max_C": 5000000000,
+      "nonsquare_centers_tested": 22389112,
+      "total_representations": 111236210,
+      "total_3_subsets": 668344184,
+      "total_4_subsets": 1929843138,
+      "additive_triples_H": 114,
+      "ap3_triples_H": 190,
+      "diff2_triples_H": 308,
+      "prim_6of9_case_ab": 59,
+      "prim_6of9_case_c": 52,
+      "prim_6of9_case_d": 25,
+      "all_6of9_3pair": 664,
+      "hits_7of9_pos_primitive": 0,
+      "hits_7of9_pos_any": 0,
+      "hits_7of9_signed": 0,
+      "hits_8of9_pos_primitive": 0,
+      "hits_8of9_pos_any": 0
+    },
+    "checkpoints": [
+      {
+        "max_C": 100000,
+        "nonsquare_centers_tested": 290,
+        "total_representations": 1146,
+        "total_3_subsets": 1544,
+        "total_4_subsets": 871,
+        "additive_triples_H": 0,
+        "ap3_triples_H": 2,
+        "diff2_triples_H": 2,
+        "prim_6of9_case_ab": 0,
+        "prim_6of9_case_c": 2,
+        "prim_6of9_case_d": 1,
+        "all_6of9_3pair": 4,
+        "hits_7of9_pos_primitive": 0,
+        "hits_7of9_pos_any": 0,
+        "hits_7of9_signed": 0,
+        "hits_8of9_pos_primitive": 0,
+        "hits_8of9_pos_any": 0
+      },
+      {
+        "max_C": 1000000,
+        "nonsquare_centers_tested": 3482,
+        "total_representations": 14742,
+        "total_3_subsets": 30368,
+        "total_4_subsets": 29055,
+        "additive_triples_H": 3,
+        "ap3_triples_H": 4,
+        "diff2_triples_H": 7,
+        "prim_6of9_case_ab": 4,
+        "prim_6of9_case_c": 3,
+        "prim_6of9_case_d": 2,
+        "all_6of9_3pair": 15,
+        "hits_7of9_pos_primitive": 0,
+        "hits_7of9_pos_any": 0,
+        "hits_7of9_signed": 0,
+        "hits_8of9_pos_primitive": 0,
+        "hits_8of9_pos_any": 0
+      },
+      {
+        "max_C": 5000000,
+        "nonsquare_centers_tested": 18903,
+        "total_representations": 83177,
+        "total_3_subsets": 217347,
+        "total_4_subsets": 268008,
+        "additive_triples_H": 6,
+        "ap3_triples_H": 8,
+        "diff2_triples_H": 14,
+        "prim_6of9_case_ab": 8,
+        "prim_6of9_case_c": 5,
+        "prim_6of9_case_d": 4,
+        "all_6of9_3pair": 31,
+        "hits_7of9_pos_primitive": 0,
+        "hits_7of9_pos_any": 0,
+        "hits_7of9_signed": 0,
+        "hits_8of9_pos_primitive": 0,
+        "hits_8of9_pos_any": 0
+      },
+      {
+        "max_C": 10000000,
+        "nonsquare_centers_tested": 38837,
+        "total_representations": 173467,
+        "total_3_subsets": 498846,
+        "total_4_subsets": 681663,
+        "additive_triples_H": 6,
+        "ap3_triples_H": 12,
+        "diff2_triples_H": 17,
+        "prim_6of9_case_ab": 8,
+        "prim_6of9_case_c": 8,
+        "prim_6of9_case_d": 4,
+        "all_6of9_3pair": 38,
+        "hits_7of9_pos_primitive": 0,
+        "hits_7of9_pos_any": 0,
+        "hits_7of9_signed": 0,
+        "hits_8of9_pos_primitive": 0,
+        "hits_8of9_pos_any": 0
+      },
+      {
+        "max_C": 100000000,
+        "nonsquare_centers_tested": 416404,
+        "total_representations": 1944465,
+        "total_3_subsets": 7547803,
+        "total_4_subsets": 14064531,
+        "additive_triples_H": 18,
+        "ap3_triples_H": 30,
+        "diff2_triples_H": 51,
+        "prim_6of9_case_ab": 14,
+        "prim_6of9_case_c": 14,
+        "prim_6of9_case_d": 7,
+        "all_6of9_3pair": 107,
+        "hits_7of9_pos_primitive": 0,
+        "hits_7of9_pos_any": 0,
+        "hits_7of9_signed": 0,
+        "hits_8of9_pos_primitive": 0,
+        "hits_8of9_pos_any": 0
+      },
+      {
+        "max_C": 1000000000,
+        "nonsquare_centers_tested": 4368999,
+        "total_representations": 21193031,
+        "total_3_subsets": 107367558,
+        "total_4_subsets": 261884113,
+        "additive_triples_H": 51,
+        "ap3_triples_H": 94,
+        "diff2_triples_H": 149,
+        "prim_6of9_case_ab": 31,
+        "prim_6of9_case_c": 31,
+        "prim_6of9_case_d": 17,
+        "all_6of9_3pair": 317,
+        "hits_7of9_pos_primitive": 0,
+        "hits_7of9_pos_any": 0,
+        "hits_7of9_signed": 0,
+        "hits_8of9_pos_primitive": 0,
+        "hits_8of9_pos_any": 0
+      },
+      {
+        "max_C": 5000000000,
+        "nonsquare_centers_tested": 22389112,
+        "total_representations": 111236210,
+        "total_3_subsets": 668344184,
+        "total_4_subsets": 1929843138,
+        "additive_triples_H": 114,
+        "ap3_triples_H": 190,
+        "diff2_triples_H": 308,
+        "prim_6of9_case_ab": 59,
+        "prim_6of9_case_c": 52,
+        "prim_6of9_case_d": 25,
+        "all_6of9_3pair": 664,
+        "hits_7of9_pos_primitive": 0,
+        "hits_7of9_pos_any": 0,
+        "hits_7of9_signed": 0,
+        "hits_8of9_pos_primitive": 0,
+        "hits_8of9_pos_any": 0
+      }
+    ],
+    "smallest_primitive_6of9_by_mechanism": {
+      "case_AB_hourglass_additive": [
+        {
+          "kind": "6of9_case_A",
+          "center_C": 157441,
+          "u": 135240,
+          "v": 19800,
+          "magic_sum": 472323,
+          "is_entry_primitive": true,
+          "all_entries_positive": true,
+          "pos_squares_count": 6,
+          "distinct_pos_squares_count": 6,
+          "entries": [
+            [
+              22201,
+              312481,
+              137641
+            ],
+            [
+              272881,
+              157441,
+              42001
+            ],
+            [
+              177241,
+              2401,
+              292681
+            ]
+          ],
+          "roots": [
+            [
+              149,
+              559,
+              371
+            ],
+            [
+              null,
+              null,
+              null
+            ],
+            [
+              421,
+              49,
+              541
+            ]
+          ]
+        },
+        {
+          "kind": "6of9_case_A",
+          "center_C": 411625,
+          "u": 204600,
+          "v": 170544,
+          "magic_sum": 1234875,
+          "is_entry_primitive": true,
+          "all_entries_positive": true,
+          "pos_squares_count": 6,
+          "distinct_pos_squares_count": 6,
+          "entries": [
+            [
+              207025,
+              786769,
+              241081
+            ],
+            [
+              445681,
+              411625,
+              377569
+            ],
+            [
+              582169,
+              36481,
+              616225
+            ]
+          ],
+          "roots": [
+            [
+              455,
+              887,
+              491
+            ],
+            [
+              null,
+              null,
+              null
+            ],
+            [
+              763,
+              191,
+              785
+            ]
+          ]
+        },
+        {
+          "kind": "6of9_case_A",
+          "center_C": 786361,
+          "u": 556920,
+          "v": 99120,
+          "magic_sum": 2359083,
+          "is_entry_primitive": true,
+          "all_entries_positive": true,
+          "pos_squares_count": 6,
+          "distinct_pos_squares_count": 6,
+          "entries": [
+            [
+              229441,
+              1442401,
+              687241
+            ],
+            [
+              1244161,
+              786361,
+              328561
+            ],
+            [
+              885481,
+              130321,
+              1343281
+            ]
+          ],
+          "roots": [
+            [
+              479,
+              1201,
+              829
+            ],
+            [
+              null,
+              null,
+              null
+            ],
+            [
+              941,
+              361,
+              1159
+            ]
+          ]
+        },
+        {
+          "kind": "6of9_case_B2",
+          "center_C": 786361,
+          "u": 656040,
+          "v": 99120,
+          "magic_sum": 2359083,
+          "is_entry_primitive": true,
+          "all_entries_positive": true,
+          "pos_squares_count": 6,
+          "distinct_pos_squares_count": 6,
+          "entries": [
+            [
+              130321,
+              1541521,
+              687241
+            ],
+            [
+              1343281,
+              786361,
+              229441
+            ],
+            [
+              885481,
+              31201,
+              1442401
+            ]
+          ],
+          "roots": [
+            [
+              361,
+              null,
+              829
+            ],
+            [
+              1159,
+              null,
+              479
+            ],
+            [
+              941,
+              null,
+              1201
+            ]
+          ]
+        },
+        {
+          "kind": "6of9_case_A",
+          "center_C": 1199809,
+          "u": 1119720,
+          "v": 61320,
+          "magic_sum": 3599427,
+          "is_entry_primitive": true,
+          "all_entries_positive": true,
+          "pos_squares_count": 6,
+          "distinct_pos_squares_count": 6,
+          "entries": [
+            [
+              80089,
+              2380849,
+              1138489
+            ],
+            [
+              2258209,
+              1199809,
+              141409
+            ],
+            [
+              1261129,
+              18769,
+              2319529
+            ]
+          ],
+          "roots": [
+            [
+              283,
+              1543,
+              1067
+            ],
+            [
+              null,
+              null,
+              null
+            ],
+            [
+              1123,
+              137,
+              1523
+            ]
+          ]
+        }
+      ],
+      "case_C_opposite_corner_ap3": [
+        {
+          "kind": "6of9_case_C",
+          "center_C": 25345,
+          "u": 13464,
+          "v": 10920,
+          "magic_sum": 76035,
+          "is_entry_primitive": true,
+          "all_entries_positive": true,
+          "pos_squares_count": 6,
+          "distinct_pos_squares_count": 6,
+          "entries": [
+            [
+              11881,
+              49729,
+              14425
+            ],
+            [
+              27889,
+              25345,
+              22801
+            ],
+            [
+              36265,
+              961,
+              38809
+            ]
+          ],
+          "roots": [
+            [
+              109,
+              223,
+              null
+            ],
+            [
+              167,
+              null,
+              151
+            ],
+            [
+              null,
+              31,
+              197
+            ]
+          ]
+        },
+        {
+          "kind": "6of9_case_C",
+          "center_C": 99025,
+          "u": 61776,
+          "v": 31920,
+          "magic_sum": 297075,
+          "is_entry_primitive": true,
+          "all_entries_positive": true,
+          "pos_squares_count": 6,
+          "distinct_pos_squares_count": 6,
+          "entries": [
+            [
+              37249,
+              192721,
+              67105
+            ],
+            [
+              128881,
+              99025,
+              69169
+            ],
+            [
+              130945,
+              5329,
+              160801
+            ]
+          ],
+          "roots": [
+            [
+              193,
+              439,
+              null
+            ],
+            [
+              359,
+              null,
+              263
+            ],
+            [
+              null,
+              73,
+              401
+            ]
+          ]
+        },
+        {
+          "kind": "6of9_case_C",
+          "center_C": 743665,
+          "u": 450984,
+          "v": 286440,
+          "magic_sum": 2230995,
+          "is_entry_primitive": true,
+          "all_entries_positive": true,
+          "pos_squares_count": 6,
+          "distinct_pos_squares_count": 6,
+          "entries": [
+            [
+              292681,
+              1481089,
+              457225
+            ],
+            [
+              908209,
+              743665,
+              579121
+            ],
+            [
+              1030105,
+              6241,
+              1194649
+            ]
+          ],
+          "roots": [
+            [
+              541,
+              1217,
+              null
+            ],
+            [
+              953,
+              null,
+              761
+            ],
+            [
+              null,
+              79,
+              1093
+            ]
+          ]
+        },
+        {
+          "kind": "6of9_case_C",
+          "center_C": 1006561,
+          "u": 503880,
+          "v": 341880,
+          "magic_sum": 3019683,
+          "is_entry_primitive": true,
+          "all_entries_positive": true,
+          "pos_squares_count": 6,
+          "distinct_pos_squares_count": 6,
+          "entries": [
+            [
+              502681,
+              1852321,
+              664681
+            ],
+            [
+              1168561,
+              1006561,
+              844561
+            ],
+            [
+              1348441,
+              160801,
+              1510441
+            ]
+          ],
+          "roots": [
+            [
+              709,
+              1361,
+              null
+            ],
+            [
+              1081,
+              null,
+              919
+            ],
+            [
+              null,
+              401,
+              1229
+            ]
+          ]
+        },
+        {
+          "kind": "6of9_case_C",
+          "center_C": 4658425,
+          "u": 4132800,
+          "v": 456456,
+          "magic_sum": 13975275,
+          "is_entry_primitive": true,
+          "all_entries_positive": true,
+          "pos_squares_count": 6,
+          "distinct_pos_squares_count": 6,
+          "entries": [
+            [
+              525625,
+              9247681,
+              4201969
+            ],
+            [
+              8334769,
+              4658425,
+              982081
+            ],
+            [
+              5114881,
+              69169,
+              8791225
+            ]
+          ],
+          "roots": [
+            [
+              725,
+              3041,
+              null
+            ],
+            [
+              2887,
+              null,
+              991
+            ],
+            [
+              null,
+              263,
+              2965
+            ]
+          ]
+        }
+      ],
+      "case_D_edge_missing_diff2": [
+        {
+          "kind": "6of9_case_D",
+          "center_C": 1105,
+          "u": 840,
+          "v": 264,
+          "magic_sum": 3315,
+          "is_entry_primitive": true,
+          "all_entries_positive": true,
+          "pos_squares_count": 6,
+          "distinct_pos_squares_count": 6,
+          "entries": [
+            [
+              265,
+              2209,
+              841
+            ],
+            [
+              1681,
+              1105,
+              529
+            ],
+            [
+              1369,
+              1,
+              1945
+            ]
+          ],
+          "roots": [
+            [
+              null,
+              47,
+              29
+            ],
+            [
+              41,
+              null,
+              23
+            ],
+            [
+              37,
+              1,
+              null
+            ]
+          ]
+        },
+        {
+          "kind": "6of9_case_D",
+          "center_C": 553705,
+          "u": 425040,
+          "v": 100776,
+          "magic_sum": 1661115,
+          "is_entry_primitive": true,
+          "all_entries_positive": true,
+          "pos_squares_count": 6,
+          "distinct_pos_squares_count": 6,
+          "entries": [
+            [
+              128665,
+              1079521,
+              452929
+            ],
+            [
+              877969,
+              553705,
+              229441
+            ],
+            [
+              654481,
+              27889,
+              978745
+            ]
+          ],
+          "roots": [
+            [
+              null,
+              1039,
+              673
+            ],
+            [
+              937,
+              null,
+              479
+            ],
+            [
+              809,
+              167,
+              null
+            ]
+          ]
+        },
+        {
+          "kind": "6of9_case_D",
+          "center_C": 1690225,
+          "u": 939120,
+          "v": 672144,
+          "magic_sum": 5070675,
+          "is_entry_primitive": true,
+          "all_entries_positive": true,
+          "pos_squares_count": 6,
+          "distinct_pos_squares_count": 6,
+          "entries": [
+            [
+              751105,
+              3301489,
+              1018081
+            ],
+            [
+              1957201,
+              1690225,
+              1423249
+            ],
+            [
+              2362369,
+              78961,
+              2629345
+            ]
+          ],
+          "roots": [
+            [
+              null,
+              1817,
+              1009
+            ],
+            [
+              1399,
+              null,
+              1193
+            ],
+            [
+              1537,
+              281,
+              null
+            ]
+          ]
+        },
+        {
+          "kind": "6of9_case_D",
+          "center_C": 3056881,
+          "u": 1899240,
+          "v": 1149720,
+          "magic_sum": 9170643,
+          "is_entry_primitive": true,
+          "all_entries_positive": true,
+          "pos_squares_count": 6,
+          "distinct_pos_squares_count": 6,
+          "entries": [
+            [
+              1157641,
+              6105841,
+              1907161
+            ],
+            [
+              3806401,
+              3056881,
+              2307361
+            ],
+            [
+              4206601,
+              7921,
+              4956121
+            ]
+          ],
+          "roots": [
+            [
+              null,
+              2471,
+              1381
+            ],
+            [
+              1951,
+              null,
+              1519
+            ],
+            [
+              2051,
+              89,
+              null
+            ]
+          ]
+        },
+        {
+          "kind": "6of9_case_D",
+          "center_C": 12311689,
+          "u": 6588120,
+          "v": 2843760,
+          "magic_sum": 36935067,
+          "is_entry_primitive": true,
+          "all_entries_positive": true,
+          "pos_squares_count": 6,
+          "distinct_pos_squares_count": 6,
+          "entries": [
+            [
+              5723569,
+              21743569,
+              9467929
+            ],
+            [
+              16056049,
+              12311689,
+              8567329
+            ],
+            [
+              15155449,
+              2879809,
+              18899809
+            ]
+          ],
+          "roots": [
+            [
+              null,
+              4663,
+              3077
+            ],
+            [
+              4007,
+              null,
+              2927
+            ],
+            [
+              3893,
+              1697,
+              null
+            ]
+          ]
+        }
+      ]
+    },
+    "discovered_7of9_all_pos": [],
+    "discovered_7of9_signed": [],
+    "discovered_8of9": []
+  },
+  "tier_c_parametric_bilinear_probe": {
+    "max_n12_base": 5000000,
+    "elapsed_seconds": 3.793275,
+    "n12_bases_scanned": 241741,
+    "pair_bases_scanned": 822857,
+    "conic_discriminants_tested": 52662848,
+    "distinct_3pair_solutions_generated": 1085,
+    "max_center_C_generated": 43199232721129,
+    "prim_6of9_above_5e9": 381,
+    "hits_7of9_pos": 0,
+    "hits_7of9_signed": 0,
+    "hits_8of9_pos": 0,
+    "largest_6of9_examples": [
+      {
+        "kind": "param_6of9_giant",
+        "center_C": 23322852713905,
+        "u": 4507931475216,
+        "v": 4441170278160,
+        "magic_sum": 69968558141715,
+        "is_entry_primitive": true,
+        "all_entries_positive": true,
+        "pos_squares_count": 6,
+        "distinct_pos_squares_count": 6,
+        "entries": [
+          [
+            18814921238689,
+            32271954467281,
+            18881682435745
+          ],
+          [
+            23389613910961,
+            23322852713905,
+            23256091516849
+          ],
+          [
+            27764022992065,
+            14373750960529,
+            27830784189121
+          ]
+        ],
+        "roots": [
+          [
+            4337617,
+            5680841,
+            null
+          ],
+          [
+            4836281,
+            null,
+            4822457
+          ],
+          [
+            null,
+            3791273,
+            5275489
+          ]
+        ]
+      },
+      {
+        "kind": "param_6of9_giant",
+        "center_C": 24156075602305,
+        "u": 4045685141784,
+        "v": 4001333255640,
+        "magic_sum": 72468226806915,
+        "is_entry_primitive": true,
+        "all_entries_positive": true,
+        "pos_squares_count": 6,
+        "distinct_pos_squares_count": 6,
+        "entries": [
+          [
+            20110390460521,
+            32203093999729,
+            20154742346665
+          ],
+          [
+            24200427488449,
+            24156075602305,
+            24111723716161
+          ],
+          [
+            28157408857945,
+            16109057204881,
+            28201760744089
+          ]
+        ],
+        "roots": [
+          [
+            4484461,
+            5674777,
+            null
+          ],
+          [
+            4919393,
+            null,
+            4910369
+          ],
+          [
+            null,
+            4013609,
+            5310533
+          ]
+        ]
+      },
+      {
+        "kind": "param_6of9_giant",
+        "center_C": 43199232721129,
+        "u": 9628414316040,
+        "v": 7537996000920,
+        "magic_sum": 129597698163387,
+        "is_entry_primitive": true,
+        "all_entries_positive": true,
+        "pos_squares_count": 6,
+        "distinct_pos_squares_count": 6,
+        "entries": [
+          [
+            33570818405089,
+            60365643038089,
+            35661236720209
+          ],
+          [
+            45289651036249,
+            43199232721129,
+            41108814406009
+          ],
+          [
+            50737228722049,
+            26032822404169,
+            52827647037169
+          ]
+        ],
+        "roots": [
+          [
+            5794033,
+            7769533,
+            5971703
+          ],
+          [
+            null,
+            null,
+            null
+          ],
+          [
+            7123007,
+            5102237,
+            7268263
+          ]
+        ]
+      },
+      {
+        "kind": "param_6of9_giant",
+        "center_C": 43199232721129,
+        "u": 17166410316960,
+        "v": 9628414316040,
+        "magic_sum": 129597698163387,
+        "is_entry_primitive": true,
+        "all_entries_positive": true,
+        "pos_squares_count": 6,
+        "distinct_pos_squares_count": 6,
+        "entries": [
+          [
+            26032822404169,
+            69994057354129,
+            33570818405089
+          ],
+          [
+            50737228722049,
+            43199232721129,
+            35661236720209
+          ],
+          [
+            52827647037169,
+            16404408088129,
+            60365643038089
+          ]
+        ],
+        "roots": [
+          [
+            5102237,
+            null,
+            5794033
+          ],
+          [
+            7123007,
+            null,
+            5971703
+          ],
+          [
+            7268263,
+            null,
+            7769533
+          ]
+        ]
+      },
+      {
+        "kind": "param_6of9_giant",
+        "center_C": 43199232721129,
+        "u": 17166410316960,
+        "v": 7537996000920,
+        "magic_sum": 129597698163387,
+        "is_entry_primitive": true,
+        "all_entries_positive": true,
+        "pos_squares_count": 6,
+        "distinct_pos_squares_count": 6,
+        "entries": [
+          [
+            26032822404169,
+            67903639039009,
+            35661236720209
+          ],
+          [
+            52827647037169,
+            43199232721129,
+            33570818405089
+          ],
+          [
+            50737228722049,
+            18494826403249,
+            60365643038089
+          ]
+        ],
+        "roots": [
+          [
+            5102237,
+            null,
+            5971703
+          ],
+          [
+            7268263,
+            null,
+            5794033
+          ],
+          [
+            7123007,
+            null,
+            7769533
+          ]
+        ]
+      }
+    ],
+    "hits_7of9_examples": [],
+    "hits_8of9_examples": []
+  }
+}

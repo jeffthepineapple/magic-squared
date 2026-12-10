@@ -1,759 +1,3390 @@
 {
+  "updated_at": "2026-12-10T01:45:59",
+  "total_swarm_agents": 188,
   "agents": [
     {
-      "wave": 1,
-      "team": "Team 1A",
-      "model": "Neon",
-      "role": "Core Basic & D4 Symmetries",
+      "wave": 3,
+      "worker": "lead-1",
+      "card": "LEAD-1",
+      "division": "Core",
+      "division_num": 1,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Lead",
+      "role": "[lead-1 \u00b7 LEAD-1] Lead Core & Equivalences",
       "files": [
-        "MagicSquared/Core/Basic.lean"
+        "orchestrator/swarm/divisions/div1.md"
       ],
-      "thread": "<t3-thread://v2/a705f8a0-3dbb-4a98-8972-ddf6cd54e8e6/thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Areq-1e048e465ca7>",
-      "status": "DONE"
-    },
-    {
-      "wave": 1,
-      "team": "Team 1S",
-      "model": "Neon",
-      "role": "Rust Gaussian Sieve & Near-Misses",
-      "files": [
-        "search/src/main.rs"
-      ],
-      "thread": "<t3-thread://v2/a705f8a0-3dbb-4a98-8972-ddf6cd54e8e6/thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Areq-b3b247fe24ea>",
-      "status": "DONE"
-    },
-    {
-      "wave": 1,
-      "team": "Team 1B",
-      "model": "Neon",
-      "role": "Lucas Parametrization & D4 Normal Form",
-      "files": [
-        "MagicSquared/Core/Lucas.lean"
-      ],
-      "thread": "<t3-thread://v2/a705f8a0-3dbb-4a98-8972-ddf6cd54e8e6/thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Areq-b4a6ea63977a>",
-      "status": "DONE"
-    },
-    {
-      "wave": 1,
-      "team": "Team 1C",
-      "model": "Opus",
-      "role": "Primitive Root-Grid Reduction",
-      "files": [
-        "MagicSquared/Core/Primitive.lean"
-      ],
-      "thread": "<t3-thread://v2/a705f8a0-3dbb-4a98-8972-ddf6cd54e8e6/thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Areq-5afc24334153>",
-      "status": "DONE"
-    },
-    {
-      "wave": 1,
-      "team": "Team 1D",
-      "model": "Opus",
-      "role": "Four Equal-Hypotenuse Pythagorean Triangles",
-      "files": [
-        "MagicSquared/Core/Pythagorean.lean"
-      ],
-      "thread": "<t3-thread://v2/a705f8a0-3dbb-4a98-8972-ddf6cd54e8e6/thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Areq-97958a8666af>",
-      "status": "DONE"
-    },
-    {
-      "wave": 2,
-      "team": "Team 1E",
-      "model": "Neon",
-      "role": "Affine & Sign-Flip Invariance",
-      "files": [
-        "MagicSquared/Core/AffineInvariance.lean"
-      ],
-      "thread": "<t3-thread://v2/a705f8a0-3dbb-4a98-8972-ddf6cd54e8e6/thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw2-Team%25201E-4f2b4cb0>",
-      "childThreadId": "thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw2-Team%25201E-4f2b4cb0",
-      "taskId": "node:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw2-Team%25201E-4f2b4cb0",
-      "status": "DONE",
-      "thread_status": "running",
-      "check_msg": "OK (2.49s)"
-    },
-    {
-      "wave": 2,
-      "team": "Team 1F",
-      "model": "Neon",
-      "role": "Four-AP & Quadratic Moments",
-      "files": [
-        "MagicSquared/Core/FourAPAndMoments.lean"
-      ],
-      "thread": "<t3-thread://v2/a705f8a0-3dbb-4a98-8972-ddf6cd54e8e6/thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw2-Team%25201F-682aae09>",
-      "childThreadId": "thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw2-Team%25201F-682aae09",
-      "taskId": "node:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw2-Team%25201F-682aae09",
-      "status": "DONE",
-      "thread_status": "running",
-      "check_msg": "OK (1.75s)"
-    },
-    {
-      "wave": 2,
-      "team": "Team 1G",
-      "model": "Opus",
-      "role": "Determinant & Spectral Polynomials",
-      "files": [
-        "MagicSquared/Core/Determinant.lean"
-      ],
-      "thread": "<t3-thread://v2/a705f8a0-3dbb-4a98-8972-ddf6cd54e8e6/thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw2-Team%25201G-e0ccf535>",
-      "childThreadId": "thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw2-Team%25201G-e0ccf535",
-      "taskId": "node:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw2-Team%25201G-e0ccf535",
-      "status": "DONE",
-      "check_msg": "OK (1.61s)"
-    },
-    {
-      "wave": 2,
-      "team": "Team 1H",
-      "model": "Neon",
-      "role": "Entry Ordering & Bounds",
-      "files": [
-        "MagicSquared/Core/EntryBounds.lean"
-      ],
-      "thread": "<t3-thread://v2/a705f8a0-3dbb-4a98-8972-ddf6cd54e8e6/thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw2-Team%25201H-c8ea0ce8>",
-      "childThreadId": "thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw2-Team%25201H-c8ea0ce8",
-      "taskId": "node:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw2-Team%25201H-c8ea0ce8",
-      "status": "DONE",
-      "thread_status": "running",
-      "check_msg": "OK (4.44s)"
-    },
-    {
-      "wave": 2,
-      "team": "Team 1I",
-      "model": "Opus",
-      "role": "Line Rank & Dependence",
-      "files": [
-        "MagicSquared/Core/LineDependence.lean"
-      ],
-      "thread": "<t3-thread://v2/a705f8a0-3dbb-4a98-8972-ddf6cd54e8e6/thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw2-Team%25201I-d96c9498>",
-      "childThreadId": "thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw2-Team%25201I-d96c9498",
-      "taskId": "node:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw2-Team%25201I-d96c9498",
-      "status": "DONE",
-      "thread_status": "running",
-      "check_msg": "OK (7.53s)"
-    },
-    {
-      "wave": 2,
-      "team": "Team 2A",
-      "model": "Neon",
-      "role": "Mod 24 & Coprime-6 Obstruction",
-      "files": [
-        "MagicSquared/Modular/Mod24.lean"
-      ],
-      "thread": "<t3-thread://v2/a705f8a0-3dbb-4a98-8972-ddf6cd54e8e6/thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw2-Team%25202A-42e08ce4>",
-      "childThreadId": "thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw2-Team%25202A-42e08ce4",
-      "taskId": "node:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw2-Team%25202A-42e08ce4",
-      "status": "DONE",
-      "thread_status": "running",
-      "check_msg": "OK (7.50s)"
-    },
-    {
-      "wave": 2,
-      "team": "Team 2B",
-      "model": "Opus",
-      "role": "Primes 3 mod 4 Obstruction",
-      "files": [
-        "MagicSquared/Modular/PrimeMod4.lean"
-      ],
-      "thread": "<t3-thread://v2/a705f8a0-3dbb-4a98-8972-ddf6cd54e8e6/thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw2-Team%25202B-retry-f410a2>",
-      "childThreadId": "thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw2-Team%25202B-retry-f410a2",
-      "taskId": "node:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw2-Team%25202B-retry-f410a2",
-      "status": "DONE",
-      "retried_preset": "opus-claude",
-      "check_msg": "OK (2.90s)"
-    },
-    {
-      "wave": 2,
-      "team": "Team 2C",
-      "model": "Neon",
-      "role": "Mod 5 Step Divisibility",
-      "files": [
-        "MagicSquared/Modular/Mod5.lean"
-      ],
-      "thread": "<t3-thread://v2/a705f8a0-3dbb-4a98-8972-ddf6cd54e8e6/thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw2-Team%25202C-ec4758a6>",
-      "childThreadId": "thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw2-Team%25202C-ec4758a6",
-      "taskId": "node:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw2-Team%25202C-ec4758a6",
-      "status": "DONE",
-      "thread_status": "running",
-      "check_msg": "OK (3.24s)"
-    },
-    {
-      "wave": 2,
-      "team": "Team 2D",
-      "model": "Opus",
-      "role": "p-adic Ultrametric Valuation Theorem",
-      "files": [
-        "MagicSquared/Modular/Ultrametric.lean"
-      ],
-      "thread": "<t3-thread://v2/a705f8a0-3dbb-4a98-8972-ddf6cd54e8e6/thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw2-Team%25202D-a47d7dc6>",
-      "childThreadId": "thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw2-Team%25202D-a47d7dc6",
-      "taskId": "node:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw2-Team%25202D-a47d7dc6",
-      "status": "DONE",
-      "thread_status": "running",
-      "check_msg": "OK (4.36s)"
-    },
-    {
-      "wave": 2,
-      "team": "Team 2E",
-      "model": "Opus",
-      "role": "Primes 3 mod 8 Exclusion",
-      "files": [
-        "MagicSquared/Modular/PrimeThreeModEight.lean"
-      ],
-      "thread": "<t3-thread://v2/a705f8a0-3dbb-4a98-8972-ddf6cd54e8e6/thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw2-Team%25202E-d883965c>",
-      "childThreadId": "thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw2-Team%25202E-d883965c",
-      "taskId": "node:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw2-Team%25202E-d883965c",
-      "status": "DONE",
-      "thread_status": "running",
-      "check_msg": "OK (5.62s)"
-    },
-    {
-      "wave": 2,
-      "team": "Team 2F",
-      "model": "Opus",
-      "role": "Primes 5 mod 8 Perimeter Coupling",
-      "files": [
-        "MagicSquared/Modular/PrimeFiveModEight.lean"
-      ],
-      "thread": "<t3-thread://v2/a705f8a0-3dbb-4a98-8972-ddf6cd54e8e6/thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw2-Team%25202F-de92a14a>",
-      "childThreadId": "thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw2-Team%25202F-de92a14a",
-      "taskId": "node:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw2-Team%25202F-de92a14a",
-      "status": "DONE",
-      "thread_status": "running",
-      "check_msg": "OK (3.31s)"
-    },
-    {
-      "wave": 2,
-      "team": "Team 2G",
-      "model": "Neon",
-      "role": "Mod 8 & Mod 24 Root Congruences",
-      "files": [
-        "MagicSquared/Modular/Mod8Roots.lean"
-      ],
-      "thread": "<t3-thread://v2/a705f8a0-3dbb-4a98-8972-ddf6cd54e8e6/thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw2-Team%25202G-c55885ac>",
-      "childThreadId": "thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw2-Team%25202G-c55885ac",
-      "taskId": "node:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw2-Team%25202G-c55885ac",
-      "status": "DONE",
-      "thread_status": "running",
-      "check_msg": "OK (3.72s)"
-    },
-    {
-      "wave": 2,
-      "team": "Team 2H",
-      "model": "Neon",
-      "role": "ZMod 16 Local Analysis",
-      "files": [
-        "MagicSquared/Modular/Mod16.lean"
-      ],
-      "thread": "<t3-thread://v2/a705f8a0-3dbb-4a98-8972-ddf6cd54e8e6/thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw2-Team%25202H-9603e125>",
-      "childThreadId": "thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw2-Team%25202H-9603e125",
-      "taskId": "node:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw2-Team%25202H-9603e125",
-      "status": "DONE",
-      "thread_status": "running",
-      "check_msg": "OK (10.45s)"
-    },
-    {
-      "wave": 2,
-      "team": "Team 2I",
-      "model": "Neon",
-      "role": "ZMod 32 Local Analysis",
-      "files": [
-        "MagicSquared/Modular/Mod32.lean"
-      ],
-      "thread": "<t3-thread://v2/a705f8a0-3dbb-4a98-8972-ddf6cd54e8e6/thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw2-Team%25202I-5720a998>",
-      "childThreadId": "thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw2-Team%25202I-5720a998",
-      "taskId": "node:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw2-Team%25202I-5720a998",
-      "status": "DONE",
-      "thread_status": "running",
-      "check_msg": "OK (10.88s)"
-    },
-    {
-      "wave": 2,
-      "team": "Team 2J",
-      "model": "Neon",
-      "role": "ZMod 9 Local Analysis",
-      "files": [
-        "MagicSquared/Modular/Mod9.lean"
-      ],
-      "thread": "<t3-thread://v2/a705f8a0-3dbb-4a98-8972-ddf6cd54e8e6/thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw2-Team%25202J-retry-6a1c52>",
-      "childThreadId": "thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw2-Team%25202J-retry-6a1c52",
-      "taskId": "node:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw2-Team%25202J-retry-6a1c52",
       "status": "RUNNING",
-      "retried_preset": "neon",
-      "check_msg": "MISSING",
-      "thread_status": "running"
-    },
-    {
-      "wave": 2,
-      "team": "Team 2K",
-      "model": "Neon",
-      "role": "ZMod 27 Local Analysis",
-      "files": [
-        "MagicSquared/Modular/Mod27.lean"
-      ],
-      "thread": "<t3-thread://v2/a705f8a0-3dbb-4a98-8972-ddf6cd54e8e6/thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw2-Team%25202K-8dbed6cb>",
-      "childThreadId": "thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw2-Team%25202K-8dbed6cb",
-      "taskId": "node:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw2-Team%25202K-8dbed6cb",
-      "status": "DONE",
-      "thread_status": "running",
-      "check_msg": "OK (7.14s)"
-    },
-    {
-      "wave": 2,
-      "team": "Team 2L",
-      "model": "Neon",
-      "role": "ZMod 25 Local Analysis",
-      "files": [
-        "MagicSquared/Modular/Mod25.lean"
-      ],
-      "thread": "<t3-thread://v2/a705f8a0-3dbb-4a98-8972-ddf6cd54e8e6/thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw2-Team%25202L-647fff0a>",
-      "childThreadId": "thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw2-Team%25202L-647fff0a",
-      "taskId": "node:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw2-Team%25202L-647fff0a",
-      "status": "DONE",
-      "thread_status": "running",
-      "check_msg": "OK (7.22s)"
-    },
-    {
-      "wave": 2,
-      "team": "Team 2M",
-      "model": "Neon",
-      "role": "ZMod 7 Local Analysis",
-      "files": [
-        "MagicSquared/Modular/Mod7.lean"
-      ],
-      "thread": "<t3-thread://v2/a705f8a0-3dbb-4a98-8972-ddf6cd54e8e6/thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw2-Team%25202M-6577883a>",
-      "childThreadId": "thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw2-Team%25202M-6577883a",
-      "taskId": "node:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw2-Team%25202M-6577883a",
-      "status": "DONE",
-      "thread_status": "running",
-      "check_msg": "OK (34.06s)"
-    },
-    {
-      "wave": 2,
-      "team": "Team 2N",
-      "model": "Neon",
-      "role": "ZMod 11 Local Analysis",
-      "files": [
-        "MagicSquared/Modular/Mod11.lean"
-      ],
-      "thread": "<t3-thread://v2/a705f8a0-3dbb-4a98-8972-ddf6cd54e8e6/thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw2-Team%25202N-687226a5>",
-      "childThreadId": "thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw2-Team%25202N-687226a5",
-      "taskId": "node:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw2-Team%25202N-687226a5",
-      "status": "DONE",
-      "thread_status": "running",
-      "check_msg": "OK (7.72s)"
-    },
-    {
-      "wave": 2,
-      "team": "Team 2O",
-      "model": "Neon",
-      "role": "ZMod 13 Local Analysis",
-      "files": [
-        "MagicSquared/Modular/Mod13.lean"
-      ],
-      "thread": "<t3-thread://v2/a705f8a0-3dbb-4a98-8972-ddf6cd54e8e6/thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw2-Team%25202O-f9cb7bed>",
-      "childThreadId": "thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw2-Team%25202O-f9cb7bed",
-      "taskId": "node:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw2-Team%25202O-f9cb7bed",
-      "status": "DONE",
-      "thread_status": "running",
-      "check_msg": "OK (5.63s)"
-    },
-    {
-      "wave": 2,
-      "team": "Team 2P",
-      "model": "Neon",
-      "role": "ZMod 17 Local Analysis",
-      "files": [
-        "MagicSquared/Modular/Mod17.lean"
-      ],
-      "thread": "<t3-thread://v2/a705f8a0-3dbb-4a98-8972-ddf6cd54e8e6/thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw2-Team%25202P-0713c5f8>",
-      "childThreadId": "thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw2-Team%25202P-0713c5f8",
-      "taskId": "node:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw2-Team%25202P-0713c5f8",
-      "status": "DONE",
-      "thread_status": "running",
-      "check_msg": "OK (7.37s)"
-    },
-    {
-      "wave": 2,
-      "team": "Team 2Q",
-      "model": "Neon",
-      "role": "ZMod 19 Local Analysis",
-      "files": [
-        "MagicSquared/Modular/Mod19.lean"
-      ],
-      "thread": "<t3-thread://v2/a705f8a0-3dbb-4a98-8972-ddf6cd54e8e6/thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw2-Team%25202Q-831f7058>",
-      "childThreadId": "thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw2-Team%25202Q-831f7058",
-      "taskId": "node:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw2-Team%25202Q-831f7058",
-      "status": "DONE",
-      "thread_status": "running",
-      "check_msg": "OK (8.01s)"
-    },
-    {
-      "wave": 2,
-      "team": "Team 2R",
-      "model": "Neon",
-      "role": "ZMod 23 Local Analysis",
-      "files": [
-        "MagicSquared/Modular/Mod23.lean"
-      ],
-      "thread": "<t3-thread://v2/a705f8a0-3dbb-4a98-8972-ddf6cd54e8e6/thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw2-Team%25202R-9e75c519>",
-      "childThreadId": "thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw2-Team%25202R-9e75c519",
-      "taskId": "node:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw2-Team%25202R-9e75c519",
-      "status": "DONE",
-      "thread_status": "running",
-      "check_msg": "OK (8.46s)"
-    },
-    {
-      "wave": 2,
-      "team": "Team 2S",
-      "model": "Neon",
-      "role": "ZMod 29 Local Analysis",
-      "files": [
-        "MagicSquared/Modular/Mod29.lean"
-      ],
-      "thread": "<t3-thread://v2/a705f8a0-3dbb-4a98-8972-ddf6cd54e8e6/thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw2-Team%25202S-aff6ee86>",
-      "childThreadId": "thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw2-Team%25202S-aff6ee86",
-      "taskId": "node:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw2-Team%25202S-aff6ee86",
-      "status": "DONE",
-      "thread_status": "running",
-      "check_msg": "OK (7.15s)"
-    },
-    {
-      "wave": 2,
-      "team": "Team 2T",
-      "model": "Opus",
-      "role": "2-adic Step Valuation (2^13 Divisibility)",
-      "files": [
-        "MagicSquared/Modular/TwoAdicValuations.lean"
-      ],
-      "thread": "<t3-thread://v2/a705f8a0-3dbb-4a98-8972-ddf6cd54e8e6/thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw2-Team%25202T-6adf8751>",
-      "childThreadId": "thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw2-Team%25202T-6adf8751",
-      "taskId": "node:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw2-Team%25202T-6adf8751",
-      "status": "DONE",
-      "thread_status": "running",
-      "check_msg": "OK (3.16s)"
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": null,
+      "decls": null
     },
     {
       "wave": 3,
-      "team": "Team 3A",
-      "model": "Opus",
-      "role": "Gaussian Int Units & First Quadrant",
+      "worker": "lead-2",
+      "card": "LEAD-2",
+      "division": "Modular",
+      "division_num": 2,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Lead",
+      "role": "[lead-2 \u00b7 LEAD-2] Lead Modular & p-adic",
+      "files": [
+        "orchestrator/swarm/divisions/div2.md"
+      ],
+      "status": "RUNNING",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": null,
+      "decls": null
+    },
+    {
+      "wave": 3,
+      "worker": "lead-3",
+      "card": "LEAD-3",
+      "division": "Gaussian",
+      "division_num": 3,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Lead",
+      "role": "[lead-3 \u00b7 LEAD-3] Lead Gaussian & omega(c)",
+      "files": [
+        "orchestrator/swarm/divisions/div3.md"
+      ],
+      "status": "RUNNING",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": null,
+      "decls": null
+    },
+    {
+      "wave": 3,
+      "worker": "lead-4",
+      "card": "LEAD-4",
+      "division": "Elliptic",
+      "division_num": 4,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Lead",
+      "role": "[lead-4 \u00b7 LEAD-4] Lead Elliptic Curves",
+      "files": [
+        "orchestrator/swarm/divisions/div4.md"
+      ],
+      "status": "RUNNING",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": null,
+      "decls": null
+    },
+    {
+      "wave": 3,
+      "worker": "lead-5",
+      "card": "LEAD-5",
+      "division": "Geometry",
+      "division_num": 5,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Lead",
+      "role": "[lead-5 \u00b7 LEAD-5] Lead Algebraic Geometry",
+      "files": [
+        "orchestrator/swarm/divisions/div5.md"
+      ],
+      "status": "RUNNING",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": null,
+      "decls": null
+    },
+    {
+      "wave": 3,
+      "worker": "lead-6",
+      "card": "LEAD-6",
+      "division": "Descent",
+      "division_num": 6,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Lead",
+      "role": "[lead-6 \u00b7 LEAD-6] Lead Infinite Descent",
+      "files": [
+        "orchestrator/swarm/divisions/div6.md"
+      ],
+      "status": "RUNNING",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": null,
+      "decls": null
+    },
+    {
+      "wave": 3,
+      "worker": "lead-7",
+      "card": "LEAD-7",
+      "division": "Certificates",
+      "division_num": 7,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Lead",
+      "role": "[lead-7 \u00b7 LEAD-7] Lead Sieves & Certificates",
+      "files": [
+        "orchestrator/swarm/divisions/div7.md"
+      ],
+      "status": "RUNNING",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": null,
+      "decls": null
+    },
+    {
+      "wave": 3,
+      "worker": "lead-8",
+      "card": "LEAD-8",
+      "division": "Literature",
+      "division_num": 8,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Lead",
+      "role": "[lead-8 \u00b7 LEAD-8] Lead Literature Witnesses",
+      "files": [
+        "orchestrator/swarm/divisions/div8.md"
+      ],
+      "status": "RUNNING",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": null,
+      "decls": null
+    },
+    {
+      "wave": 3,
+      "worker": "lead-9",
+      "card": "LEAD-9",
+      "division": "Synthesis",
+      "division_num": 9,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Lead",
+      "role": "[lead-9 \u00b7 LEAD-9] Lead Synthesis & Review",
+      "files": [
+        "orchestrator/swarm/divisions/div9.md"
+      ],
+      "status": "RUNNING",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": null,
+      "decls": null
+    },
+    {
+      "wave": 3,
+      "worker": "lead-10",
+      "card": "LEAD-10",
+      "division": "Audit",
+      "division_num": 10,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Lead",
+      "role": "[lead-10 \u00b7 LEAD-10] Lead Integration & Dashboard",
+      "files": [
+        "orchestrator/swarm/divisions/div10.md"
+      ],
+      "status": "RUNNING",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": null,
+      "decls": null
+    },
+    {
+      "wave": 3,
+      "worker": "d1-1",
+      "card": "1A",
+      "division": "Core",
+      "division_num": 1,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d1-1 \u00b7 1A] Prove 4-triangle equivalence iff",
+      "files": [
+        "MagicSquared/Core/PythagoreanEquiv.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 10
+    },
+    {
+      "wave": 3,
+      "worker": "d1-2",
+      "card": "1B",
+      "division": "Core",
+      "division_num": 1,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d1-2 \u00b7 1B] Prove Gaussian integer formulation",
+      "files": [
+        "MagicSquared/Core/GaussianForm.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 21
+    },
+    {
+      "wave": 3,
+      "worker": "d1-3",
+      "card": "1C",
+      "division": "Core",
+      "division_num": 1,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d1-3 \u00b7 1C] Formalize main conjecture equivalences",
+      "files": [
+        "MagicSquared/Core/MainTheoremStatement.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 14
+    },
+    {
+      "wave": 3,
+      "worker": "d1-4",
+      "card": "1D",
+      "division": "Core",
+      "division_num": 1,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d1-4 \u00b7 1D] Prove D4 orbit & normal form uniqueness",
+      "files": [
+        "MagicSquared/Core/NormalFormUniqueness.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 30
+    },
+    {
+      "wave": 3,
+      "worker": "d1-5",
+      "card": "1E",
+      "division": "Core",
+      "division_num": 1,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d1-5 \u00b7 1E] Parametrize 3-APs of positive squares",
+      "files": [
+        "MagicSquared/Core/ThreeAPSquares.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 24
+    },
+    {
+      "wave": 3,
+      "worker": "d1-6",
+      "card": "1F",
+      "division": "Core",
+      "division_num": 1,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d1-6 \u00b7 1F] Prove primitive odd-root parity laws",
+      "files": [
+        "MagicSquared/Core/CenterParityAndSign.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 18
+    },
+    {
+      "wave": 3,
+      "worker": "d2a-1",
+      "card": "2U",
+      "division": "Modular",
+      "division_num": 2,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d2a-1 \u00b7 2U] Prove ZMod 37 local obstructions",
+      "files": [
+        "MagicSquared/Modular/Mod37.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 53
+    },
+    {
+      "wave": 3,
+      "worker": "d2a-2",
+      "card": "2V",
+      "division": "Modular",
+      "division_num": 2,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d2a-2 \u00b7 2V] Prove ZMod 41 local obstructions",
+      "files": [
+        "MagicSquared/Modular/Mod41.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 36
+    },
+    {
+      "wave": 3,
+      "worker": "d2a-3",
+      "card": "2W",
+      "division": "Modular",
+      "division_num": 2,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d2a-3 \u00b7 2W] Exclude primes 3 mod 8 from roots",
+      "files": [
+        "MagicSquared/Modular/Mod43And59.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 39
+    },
+    {
+      "wave": 3,
+      "worker": "d2a-4",
+      "card": "2X",
+      "division": "Modular",
+      "division_num": 2,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d2a-4 \u00b7 2X] Prove 3-adic step valuation laws",
+      "files": [
+        "MagicSquared/Modular/ThreeAdicValuations.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 21
+    },
+    {
+      "wave": 3,
+      "worker": "d2a-5",
+      "card": "2Y",
+      "division": "Modular",
+      "division_num": 2,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d2a-5 \u00b7 2Y] Prove 5-adic step valuation dichotomy",
+      "files": [
+        "MagicSquared/Modular/FiveAdicValuations.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 12
+    },
+    {
+      "wave": 3,
+      "worker": "d2a-6",
+      "card": "2Z",
+      "division": "Modular",
+      "division_num": 2,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d2a-6 \u00b7 2Z] Prove 7-adic center & step laws",
+      "files": [
+        "MagicSquared/Modular/SevenAdicValuations.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 19
+    },
+    {
+      "wave": 3,
+      "worker": "d2b-1",
+      "card": "2AA",
+      "division": "Modular",
+      "division_num": 2,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d2b-1 \u00b7 2AA] Prove 11-adic and 13-adic laws",
+      "files": [
+        "MagicSquared/Modular/ElevenThirteenAdic.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 18
+    },
+    {
+      "wave": 3,
+      "worker": "d2b-2",
+      "card": "2AB",
+      "division": "Modular",
+      "division_num": 2,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d2b-2 \u00b7 2AB] Prove deeper 2-adic mod 64 laws",
+      "files": [
+        "MagicSquared/Modular/Mod64Steps.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 18
+    },
+    {
+      "wave": 3,
+      "worker": "d2b-3",
+      "card": "2AC",
+      "division": "Modular",
+      "division_num": 2,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d2b-3 \u00b7 2AC] Prove ZMod 31 and 47 exclusions",
+      "files": [
+        "MagicSquared/Modular/Mod31And47.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 32
+    },
+    {
+      "wave": 3,
+      "worker": "d2b-4",
+      "card": "2AD",
+      "division": "Modular",
+      "division_num": 2,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d2b-4 \u00b7 2AD] Compute prime-power residue covers",
+      "files": [
+        "search/residue_cover.py"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": null,
+      "decls": null
+    },
+    {
+      "wave": 3,
+      "worker": "d3a-1",
+      "card": "3A",
+      "division": "Gaussian",
+      "division_num": 3,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d3a-1 \u00b7 3A] Fix & gate GaussianInt unit lemmas",
       "files": [
         "MagicSquared/Gaussian/GaussianUnits.lean"
       ],
-      "thread": "<t3-thread://v2/a705f8a0-3dbb-4a98-8972-ddf6cd54e8e6/thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw3-Team%25203A-8d81ba6d>",
-      "childThreadId": "thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw3-Team%25203A-8d81ba6d",
-      "taskId": "node:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw3-Team%25203A-8d81ba6d",
-      "status": "RUNNING"
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 6
     },
     {
       "wave": 3,
-      "team": "Team 3B",
-      "model": "Opus",
-      "role": "Gaussian Pure Power Coprimality",
+      "worker": "d3a-2",
+      "card": "3B",
+      "division": "Gaussian",
+      "division_num": 3,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d3a-2 \u00b7 3B] Prove Gaussian prime power coprimality",
       "files": [
         "MagicSquared/Gaussian/PurePowerCoprime.lean"
       ],
-      "thread": "<t3-thread://v2/a705f8a0-3dbb-4a98-8972-ddf6cd54e8e6/thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw3-Team%25203B-3dce63f9>",
-      "childThreadId": "thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw3-Team%25203B-3dce63f9",
-      "taskId": "node:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw3-Team%25203B-3dce63f9",
-      "status": "RUNNING"
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 13
     },
     {
       "wave": 3,
-      "team": "Team 3C",
-      "model": "Opus",
-      "role": "Prime-Power Center Impossibility",
+      "worker": "d3a-3",
+      "card": "3C",
+      "division": "Gaussian",
+      "division_num": 3,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d3a-3 \u00b7 3C] Prove prime-power center impossibility",
       "files": [
         "MagicSquared/Gaussian/PrimePowerImpossibility.lean"
       ],
-      "thread": "<t3-thread://v2/a705f8a0-3dbb-4a98-8972-ddf6cd54e8e6/thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw3-Team%25203C-4fe45095>",
-      "childThreadId": "thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw3-Team%25203C-4fe45095",
-      "taskId": "node:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw3-Team%25203C-4fe45095",
-      "status": "RUNNING"
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 5
     },
     {
       "wave": 3,
-      "team": "Team 3D",
-      "model": "Opus",
-      "role": "Direct Prime Center Impossibility",
+      "worker": "d3a-4",
+      "card": "3D",
+      "division": "Gaussian",
+      "division_num": 3,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d3a-4 \u00b7 3D] Prove direct prime center impossibility",
       "files": [
         "MagicSquared/Gaussian/PrimeCenterDirect.lean"
       ],
-      "thread": "<t3-thread://v2/a705f8a0-3dbb-4a98-8972-ddf6cd54e8e6/thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw3-Team%25203D-b7d1f99a>",
-      "childThreadId": "thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw3-Team%25203D-b7d1f99a",
-      "taskId": "node:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw3-Team%25203D-b7d1f99a",
-      "status": "RUNNING"
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 2
     },
     {
       "wave": 3,
-      "team": "Team 3E",
-      "model": "Neon",
-      "role": "Minimum Four Pythagorean Representations",
+      "worker": "d3a-5",
+      "card": "3E",
+      "division": "Gaussian",
+      "division_num": 3,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d3a-5 \u00b7 3E] Prove >=4 Pythagorean representations",
       "files": [
         "MagicSquared/Gaussian/MinFourRepresentations.lean"
       ],
-      "thread": "<t3-thread://v2/a705f8a0-3dbb-4a98-8972-ddf6cd54e8e6/thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw3-Team%25203E-2511ad33>",
-      "childThreadId": "thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw3-Team%25203E-2511ad33",
-      "taskId": "node:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw3-Team%25203E-2511ad33",
-      "status": "RUNNING"
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 16
     },
     {
       "wave": 3,
-      "team": "Team 3F",
-      "model": "Neon",
-      "role": "Inert Centers Forbid Any 3-AP",
+      "worker": "d3a-6",
+      "card": "3F",
+      "division": "Gaussian",
+      "division_num": 3,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d3a-6 \u00b7 3F] Prove inert centers forbid 3-APs",
       "files": [
         "MagicSquared/Gaussian/InertCenterNoAP.lean"
       ],
-      "thread": "<t3-thread://v2/a705f8a0-3dbb-4a98-8972-ddf6cd54e8e6/thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw3-Team%25203F-aeff4516>",
-      "childThreadId": "thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw3-Team%25203F-aeff4516",
-      "taskId": "node:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw3-Team%25203F-aeff4516",
-      "status": "RUNNING"
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 6
     },
     {
       "wave": 3,
-      "team": "Team 3G",
-      "model": "Neon",
-      "role": "Small Center Exclusions (1..4)",
+      "worker": "d3a-7",
+      "card": "3G",
+      "division": "Gaussian",
+      "division_num": 3,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d3a-7 \u00b7 3G] Exclude small centers c <= 5",
       "files": [
         "MagicSquared/Gaussian/CenterOneImpossibility.lean"
       ],
-      "thread": "<t3-thread://v2/a705f8a0-3dbb-4a98-8972-ddf6cd54e8e6/thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw3-Team%25203G-2b6d460b>",
-      "childThreadId": "thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw3-Team%25203G-2b6d460b",
-      "taskId": "node:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw3-Team%25203G-2b6d460b",
-      "status": "RUNNING"
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 11
     },
     {
       "wave": 3,
-      "team": "Team 3H",
-      "model": "Neon",
-      "role": "Explicit Exclusion of c = 65",
+      "worker": "d3a-8",
+      "card": "3H",
+      "division": "Gaussian",
+      "division_num": 3,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d3a-8 \u00b7 3H] Exclude smallest 2-prime center c=65",
       "files": [
         "MagicSquared/Gaussian/Center65Impossibility.lean"
       ],
-      "thread": "<t3-thread://v2/a705f8a0-3dbb-4a98-8972-ddf6cd54e8e6/thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw3-Team%25203H-680f87f1>",
-      "childThreadId": "thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw3-Team%25203H-680f87f1",
-      "taskId": "node:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw3-Team%25203H-680f87f1",
-      "status": "RUNNING"
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 7
     },
     {
       "wave": 3,
-      "team": "Team 3I",
-      "model": "Opus",
-      "role": "Two-Prime Area Composition Identities",
+      "worker": "d3a-9",
+      "card": "3I",
+      "division": "Gaussian",
+      "division_num": 3,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d3a-9 \u00b7 3I] Prove two-prime area composition laws",
       "files": [
         "MagicSquared/Gaussian/TwoPrimeAreaIdentities.lean"
       ],
-      "thread": "<t3-thread://v2/a705f8a0-3dbb-4a98-8972-ddf6cd54e8e6/thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw3-Team%25203I-1381bf3c>",
-      "childThreadId": "thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw3-Team%25203I-1381bf3c",
-      "taskId": "node:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw3-Team%25203I-1381bf3c",
-      "status": "RUNNING"
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 42
     },
     {
       "wave": 3,
-      "team": "Team 3J",
-      "model": "Neon",
-      "role": "Brahmagupta-Fibonacci Leg Identities",
+      "worker": "d3a-10",
+      "card": "3J",
+      "division": "Gaussian",
+      "division_num": 3,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d3a-10 \u00b7 3J] Prove Brahmagupta-Fibonacci identities",
       "files": [
         "MagicSquared/Gaussian/BrahmaguptaFibonacci.lean"
       ],
-      "thread": "<t3-thread://v2/a705f8a0-3dbb-4a98-8972-ddf6cd54e8e6/thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw3-Team%25203J-d46df9f3>",
-      "childThreadId": "thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw3-Team%25203J-d46df9f3",
-      "taskId": "node:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw3-Team%25203J-d46df9f3",
-      "status": "RUNNING"
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 43
     },
     {
       "wave": 3,
-      "team": "Team 3K",
-      "model": "Neon",
-      "role": "Step Product Divisibility by 3,317,760",
+      "worker": "d3a-11",
+      "card": "3K",
+      "division": "Gaussian",
+      "division_num": 3,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d3a-11 \u00b7 3K] Prove 3,317,760 divides step product",
       "files": [
         "MagicSquared/Gaussian/StepProductDivisor.lean"
       ],
-      "thread": "<t3-thread://v2/a705f8a0-3dbb-4a98-8972-ddf6cd54e8e6/thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw3-Team%25203K-b533f871>",
-      "childThreadId": "thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw3-Team%25203K-b533f871",
-      "taskId": "node:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw3-Team%25203K-b533f871",
-      "status": "RUNNING"
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 9
     },
     {
       "wave": 3,
-      "team": "Team 4A",
-      "model": "Opus",
-      "role": "Congruent Number Elliptic Curve Equivalence",
+      "worker": "d346b-1",
+      "card": "3L",
+      "division": "Gaussian",
+      "division_num": 3,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d346b-1 \u00b7 3L] Prove >=2 primes 1 mod 4 & c>=65",
+      "files": [
+        "MagicSquared/Gaussian/SingleSplitPrimeImpossibility.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 18
+    },
+    {
+      "wave": 3,
+      "worker": "d346b-2",
+      "card": "3M",
+      "division": "Gaussian",
+      "division_num": 3,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d346b-2 \u00b7 3M] Prove p,q valuation rigidity on c=pq",
+      "files": [
+        "MagicSquared/Gaussian/TwoPrimeValuationRigidity.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 24
+    },
+    {
+      "wave": 3,
+      "worker": "d346b-3",
+      "card": "4I",
+      "division": "Elliptic",
+      "division_num": 4,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d346b-3 \u00b7 4I] Prove abscissa height bound X >= 4225",
+      "files": [
+        "MagicSquared/Elliptic/HeightLowerBound.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 18
+    },
+    {
+      "wave": 3,
+      "worker": "d346b-4",
+      "card": "6B",
+      "division": "Descent",
+      "division_num": 6,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d346b-4 \u00b7 6B] Prove no step is a square w^2",
+      "files": [
+        "MagicSquared/Descent/NoSquareStep.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 9
+    },
+    {
+      "wave": 3,
+      "worker": "d346b-5",
+      "card": "6D",
+      "division": "Descent",
+      "division_num": 6,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d346b-5 \u00b7 6D] Prove no opposite entries are 4th powers",
+      "files": [
+        "MagicSquared/Descent/NoOppositeFourthPowers.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 13
+    },
+    {
+      "wave": 3,
+      "worker": "d346b-6",
+      "card": "6E",
+      "division": "Descent",
+      "division_num": 6,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d346b-6 \u00b7 6E] Prove no magic square of 4th powers",
+      "files": [
+        "MagicSquared/Descent/MagicSquareOfFourthPowersImpossible.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 22
+    },
+    {
+      "wave": 3,
+      "worker": "d346b-7",
+      "card": "6F",
+      "division": "Descent",
+      "division_num": 6,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d346b-7 \u00b7 6F] Prove step squarefree core & >=120 bound",
+      "files": [
+        "MagicSquared/Descent/SquarefreeCoreBounds.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 21
+    },
+    {
+      "wave": 3,
+      "worker": "d346b-8",
+      "card": "6K",
+      "division": "Descent",
+      "division_num": 6,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d346b-8 \u00b7 6K] Prove step product & ratio obstructions",
+      "files": [
+        "MagicSquared/Descent/StepRatioObstructions.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 27
+    },
+    {
+      "wave": 3,
+      "worker": "d4a-1",
+      "card": "4A",
+      "division": "Elliptic",
+      "division_num": 4,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d4a-1 \u00b7 4A] Map magic squares to 4 congruent curves",
       "files": [
         "MagicSquared/Elliptic/CongruentCurve.lean"
       ],
-      "thread": "<t3-thread://v2/a705f8a0-3dbb-4a98-8972-ddf6cd54e8e6/thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw3-Team%25204A-371af06e>",
-      "childThreadId": "thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw3-Team%25204A-371af06e",
-      "taskId": "node:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw3-Team%25204A-371af06e",
-      "status": "RUNNING"
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 23
     },
     {
       "wave": 3,
-      "team": "Team 4B",
-      "model": "Neon",
-      "role": "Elliptic Curve 2-Torsion Classification",
+      "worker": "d4a-2",
+      "card": "4B",
+      "division": "Elliptic",
+      "division_num": 4,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d4a-2 \u00b7 4B] Classify 2-torsion on E_d",
       "files": [
         "MagicSquared/Elliptic/TwoTorsion.lean"
       ],
-      "thread": "<t3-thread://v2/a705f8a0-3dbb-4a98-8972-ddf6cd54e8e6/thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw3-Team%25204B-b0520ff3>",
-      "childThreadId": "thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw3-Team%25204B-b0520ff3",
-      "taskId": "node:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw3-Team%25204B-b0520ff3",
-      "status": "RUNNING"
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 21
     },
     {
       "wave": 3,
-      "team": "Team 4C",
-      "model": "Neon",
-      "role": "Elliptic Curve Quadratic Scaling",
+      "worker": "d4a-3",
+      "card": "4C",
+      "division": "Elliptic",
+      "division_num": 4,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d4a-3 \u00b7 4C] Prove quadratic scaling on E_d",
       "files": [
         "MagicSquared/Elliptic/CurveScaling.lean"
       ],
-      "thread": "<t3-thread://v2/a705f8a0-3dbb-4a98-8972-ddf6cd54e8e6/thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw3-Team%25204C-0601a782>",
-      "childThreadId": "thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw3-Team%25204C-0601a782",
-      "taskId": "node:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw3-Team%25204C-0601a782",
-      "status": "RUNNING"
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 31
     },
     {
       "wave": 3,
-      "team": "Team 4D",
-      "model": "Opus",
-      "role": "Bachet-Fermat Duplication Formula",
+      "worker": "d4a-4",
+      "card": "4D",
+      "division": "Elliptic",
+      "division_num": 4,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d4a-4 \u00b7 4D] Prove Bachet-Fermat duplication on E_d",
       "files": [
         "MagicSquared/Elliptic/DuplicationFormula.lean"
       ],
-      "thread": "<t3-thread://v2/a705f8a0-3dbb-4a98-8972-ddf6cd54e8e6/thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw3-Team%25204D-176ca7b2>",
-      "childThreadId": "thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw3-Team%25204D-176ca7b2",
-      "taskId": "node:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw3-Team%25204D-176ca7b2",
-      "status": "RUNNING"
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 35
     },
     {
       "wave": 3,
-      "team": "Team 4E",
-      "model": "Opus",
-      "role": "Homogeneous 2-Covering Space",
+      "worker": "d4a-5",
+      "card": "4E",
+      "division": "Elliptic",
+      "division_num": 4,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d4a-5 \u00b7 4E] Formalize coupled 2-covering space",
       "files": [
         "MagicSquared/Elliptic/HomogeneousTwoCover.lean"
       ],
-      "thread": "<t3-thread://v2/a705f8a0-3dbb-4a98-8972-ddf6cd54e8e6/thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw3-Team%25204E-b6357eb7>",
-      "childThreadId": "thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw3-Team%25204E-b6357eb7",
-      "taskId": "node:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw3-Team%25204E-b6357eb7",
-      "status": "RUNNING"
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 36
     },
     {
       "wave": 3,
-      "team": "Team 4F",
-      "model": "Neon",
-      "role": "Linked Genus-5 Curve Elimination",
+      "worker": "d4a-6",
+      "card": "4F",
+      "division": "Elliptic",
+      "division_num": 4,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d4a-6 \u00b7 4F] Eliminate center across genus-5 system",
       "files": [
         "MagicSquared/Elliptic/LinkedGenusFiveSystem.lean"
       ],
-      "thread": "<t3-thread://v2/a705f8a0-3dbb-4a98-8972-ddf6cd54e8e6/thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw3-Team%25204F-38fe4da2>",
-      "childThreadId": "thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw3-Team%25204F-38fe4da2",
-      "taskId": "node:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw3-Team%25204F-38fe4da2",
-      "status": "RUNNING"
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 71
     },
     {
       "wave": 3,
-      "team": "Team 4G",
-      "model": "Neon",
-      "role": "Four-Triangle Area Product Identity",
+      "worker": "d4a-7",
+      "card": "4G",
+      "division": "Elliptic",
+      "division_num": 4,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d4a-7 \u00b7 4G] Relate triangle areas to elliptic Y",
       "files": [
         "MagicSquared/Elliptic/AreaProductIdentity.lean"
       ],
-      "thread": "<t3-thread://v2/a705f8a0-3dbb-4a98-8972-ddf6cd54e8e6/thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw3-Team%25204G-219065e9>",
-      "childThreadId": "thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw3-Team%25204G-219065e9",
-      "taskId": "node:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw3-Team%25204G-219065e9",
-      "status": "RUNNING"
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 18
     },
     {
       "wave": 3,
-      "team": "Team 5A",
-      "model": "Opus",
-      "role": "Benson-Jacoby No Bimagic 3x3 Theorem",
+      "worker": "d4b-1",
+      "card": "4J",
+      "division": "Elliptic",
+      "division_num": 4,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d4b-1 \u00b7 4J] Prove four-curve pencil invariants",
+      "files": [
+        "MagicSquared/Elliptic/CrossRatioInvariants.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 49
+    },
+    {
+      "wave": 3,
+      "worker": "d4b-2",
+      "card": "4K",
+      "division": "Elliptic",
+      "division_num": 4,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d4b-2 \u00b7 4K] Prove 1 and 2 are not congruent numbers",
+      "files": [
+        "MagicSquared/Elliptic/OneAndTwoNotCongruent.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 17
+    },
+    {
+      "wave": 3,
+      "worker": "d4b-3",
+      "card": "4L",
+      "division": "Elliptic",
+      "division_num": 4,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d4b-3 \u00b7 4L] Prove rational 3-AP curve parametrization",
+      "files": [
+        "MagicSquared/Elliptic/ThreeAPParametrization.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 43
+    },
+    {
+      "wave": 3,
+      "worker": "d5-1",
+      "card": "5A",
+      "division": "Geometry",
+      "division_num": 5,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d5-1 \u00b7 5A] Prove Benson-Jacoby no 3x3 bimagic",
       "files": [
         "MagicSquared/Geometry/NoBimagic3x3.lean"
       ],
-      "thread": "<t3-thread://v2/a705f8a0-3dbb-4a98-8972-ddf6cd54e8e6/thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw3-Team%25205A-31672993>",
-      "childThreadId": "thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw3-Team%25205A-31672993",
-      "taskId": "node:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw3-Team%25205A-31672993",
-      "status": "RUNNING"
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 11
     },
     {
       "wave": 3,
-      "team": "Team 5B",
-      "model": "Neon",
-      "role": "Multiplicative Magic Square of Distinct Squares",
+      "worker": "d5-2",
+      "card": "5B",
+      "division": "Geometry",
+      "division_num": 5,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d5-2 \u00b7 5B] Construct multiplicative magic of squares",
       "files": [
         "MagicSquared/Geometry/MultiplicativeMagicSquares.lean"
       ],
-      "thread": "<t3-thread://v2/a705f8a0-3dbb-4a98-8972-ddf6cd54e8e6/thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw3-Team%25205B-f5097210>",
-      "childThreadId": "thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw3-Team%25205B-f5097210",
-      "taskId": "node:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw3-Team%25205B-f5097210",
-      "status": "RUNNING"
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 29
     },
     {
       "wave": 3,
-      "team": "Team 5C",
-      "model": "Neon",
-      "role": "Four Center Lines Solved Witness",
+      "worker": "d5-3",
+      "card": "5C",
+      "division": "Geometry",
+      "division_num": 5,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d5-3 \u00b7 5C] Verify 4-center-line 9-square witness",
       "files": [
         "MagicSquared/Geometry/FourCenterLinesSolved.lean"
       ],
-      "thread": "<t3-thread://v2/a705f8a0-3dbb-4a98-8972-ddf6cd54e8e6/thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw3-Team%25205C-ed58d0c2>",
-      "childThreadId": "thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw3-Team%25205C-ed58d0c2",
-      "taskId": "node:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw3-Team%25205C-ed58d0c2",
-      "status": "RUNNING"
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 16
     },
     {
       "wave": 3,
-      "team": "Team 5D",
-      "model": "Neon",
-      "role": "Lo Shu & Normal 3x3 Classification",
+      "worker": "d5-4",
+      "card": "5D",
+      "division": "Geometry",
+      "division_num": 5,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d5-4 \u00b7 5D] Prove Lo Shu normal 3x3 center=5",
       "files": [
         "MagicSquared/Geometry/LoShuUniqueness.lean"
       ],
-      "thread": "<t3-thread://v2/a705f8a0-3dbb-4a98-8972-ddf6cd54e8e6/thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw3-Team%25205D-484068b0>",
-      "childThreadId": "thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw3-Team%25205D-484068b0",
-      "taskId": "node:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw3-Team%25205D-484068b0",
-      "status": "RUNNING"
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 34
     },
     {
       "wave": 3,
-      "team": "Team 6A",
-      "model": "Opus",
-      "role": "Fermat Difference of Fourth Powers",
+      "worker": "d5-5",
+      "card": "5E",
+      "division": "Geometry",
+      "division_num": 5,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d5-5 \u00b7 5E] Prove 6-quadric variety equivalence",
+      "files": [
+        "MagicSquared/Geometry/SixQuadricsVariety.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 35
+    },
+    {
+      "wave": 3,
+      "worker": "d5-6",
+      "card": "5F",
+      "division": "Geometry",
+      "division_num": 5,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d5-6 \u00b7 5F] Classify 8 degenerate Lucas loci",
+      "files": [
+        "MagicSquared/Geometry/DegenerateClassification.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 29
+    },
+    {
+      "wave": 3,
+      "worker": "d5-7",
+      "card": "5G",
+      "division": "Geometry",
+      "division_num": 5,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d5-7 \u00b7 5G] Construct infinite 7-square hourglasses",
+      "files": [
+        "MagicSquared/Geometry/HourglassInfiniteFamily.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 33
+    },
+    {
+      "wave": 3,
+      "worker": "d5-8",
+      "card": "5H",
+      "division": "Geometry",
+      "division_num": 5,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d5-8 \u00b7 5H] Construct infinite 5-square crosses",
+      "files": [
+        "MagicSquared/Geometry/CentralCrossInfiniteFamily.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 47
+    },
+    {
+      "wave": 3,
+      "worker": "d5-9",
+      "card": "5I",
+      "division": "Geometry",
+      "division_num": 5,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d5-9 \u00b7 5I] Prove corner, edge & knight identities",
+      "files": [
+        "MagicSquared/Geometry/PerimeterSumIdentities.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 17
+    },
+    {
+      "wave": 3,
+      "worker": "d5-10",
+      "card": "5J",
+      "division": "Geometry",
+      "division_num": 5,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d5-10 \u00b7 5J] Prove antipodal pair characterization",
+      "files": [
+        "MagicSquared/Geometry/AntipodalPairs.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 23
+    },
+    {
+      "wave": 3,
+      "worker": "d5-11",
+      "card": "5K",
+      "division": "Geometry",
+      "division_num": 5,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d5-11 \u00b7 5K] Prove k=1,2,3 power-sum hierarchy",
+      "files": [
+        "MagicSquared/Geometry/PowerSumHierarchy.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 43
+    },
+    {
+      "wave": 3,
+      "worker": "d6a-1",
+      "card": "6A",
+      "division": "Descent",
+      "division_num": 6,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d6a-1 \u00b7 6A] Prove a^4 - b^4 != c^2 via descent",
       "files": [
         "MagicSquared/Descent/FermatDiffFourth.lean"
       ],
-      "thread": "<t3-thread://v2/a705f8a0-3dbb-4a98-8972-ddf6cd54e8e6/thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw3-Team%25206A-cb2dd411>",
-      "childThreadId": "thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw3-Team%25206A-cb2dd411",
-      "taskId": "node:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw3-Team%25206A-cb2dd411",
-      "status": "RUNNING"
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 6
     },
     {
       "wave": 3,
-      "team": "Team 6C",
-      "model": "Opus",
-      "role": "No Double-Square Step (FLT4)",
+      "worker": "d6a-2",
+      "card": "6C",
+      "division": "Descent",
+      "division_num": 6,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d6a-2 \u00b7 6C] Prove no step is 2*w^2 via FLT4",
       "files": [
         "MagicSquared/Descent/NoDoubleSquareStep.lean"
       ],
-      "thread": "<t3-thread://v2/a705f8a0-3dbb-4a98-8972-ddf6cd54e8e6/thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw3-Team%25206C-aaa287b4>",
-      "childThreadId": "thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw3-Team%25206C-aaa287b4",
-      "taskId": "node:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw3-Team%25206C-aaa287b4",
-      "status": "RUNNING"
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 7
     },
     {
       "wave": 3,
-      "team": "Team 7A",
-      "model": "Opus",
-      "role": "Soundness of Bounded Center Checker",
+      "worker": "d6a-3",
+      "card": "6G",
+      "division": "Descent",
+      "division_num": 6,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d6a-3 \u00b7 6G] Prove entry 1 can only sit on an edge",
+      "files": [
+        "MagicSquared/Descent/MinimumEntryEdgeOnly.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 19
+    },
+    {
+      "wave": 3,
+      "worker": "d6a-4",
+      "card": "6H",
+      "division": "Descent",
+      "division_num": 6,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d6a-4 \u00b7 6H] Prove all 8 Pythagorean legs distinct",
+      "files": [
+        "MagicSquared/Descent/NoSharedPythagoreanLeg.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 7
+    },
+    {
+      "wave": 3,
+      "worker": "d6a-5",
+      "card": "6I",
+      "division": "Descent",
+      "division_num": 6,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d6a-5 \u00b7 6I] Prove 0 never appears in nonneg magic",
+      "files": [
+        "MagicSquared/Descent/NonNegativeSquaresPrimePower.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 14
+    },
+    {
+      "wave": 3,
+      "worker": "d6a-6",
+      "card": "6J",
+      "division": "Descent",
+      "division_num": 6,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d6a-6 \u00b7 6J] Prove root sum and ratio bounds",
+      "files": [
+        "MagicSquared/Descent/RootRatioBounds.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 27
+    },
+    {
+      "wave": 3,
+      "worker": "d6a-7",
+      "card": "6L",
+      "division": "Descent",
+      "division_num": 6,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d6a-7 \u00b7 6L] Prove gcd(C, u, v) = 1 on primitives",
+      "files": [
+        "MagicSquared/Descent/CoprimeStepGCD.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 16
+    },
+    {
+      "wave": 3,
+      "worker": "d6a-8",
+      "card": "7A",
+      "division": "Certificates",
+      "division_num": 7,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d6a-8 \u00b7 7A] Prove unconditional center checker sound",
       "files": [
         "MagicSquared/Certificates/CheckerSoundness.lean"
       ],
-      "thread": "<t3-thread://v2/a705f8a0-3dbb-4a98-8972-ddf6cd54e8e6/thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw3-Team%25207A-36565dbf>",
-      "childThreadId": "thread:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw3-Team%25207A-36565dbf",
-      "taskId": "node:delegated-task:command%3Amcp%3A4ba107f4-0e94-4030-9c8a-8a2f9b8c47d2%3Adelegate-task%3Amw3-Team%25207A-36565dbf",
-      "status": "RUNNING"
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 14
+    },
+    {
+      "wave": 3,
+      "worker": "d7910-1",
+      "card": "7G",
+      "division": "Certificates",
+      "division_num": 7,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d7910-1 \u00b7 7G] Cross-check primitive centers c<=10^6",
+      "files": [
+        "search/crosscheck.py"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": null,
+      "decls": null
+    },
+    {
+      "wave": 3,
+      "worker": "d7910-2",
+      "card": "7F",
+      "division": "Certificates",
+      "division_num": 7,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d7910-2 \u00b7 7F] Probe 8-of-9 near-miss configurations",
+      "files": [
+        "search/smt_probe.py"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": null,
+      "decls": null
+    },
+    {
+      "wave": 3,
+      "worker": "d7910-3",
+      "card": "7D",
+      "division": "Certificates",
+      "division_num": 7,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d7910-3 \u00b7 7D] Audit search.json and Lean shards",
+      "files": [
+        "search/verify_summary.py"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": null,
+      "decls": null
+    },
+    {
+      "wave": 3,
+      "worker": "d7910-4",
+      "card": "9F",
+      "division": "Synthesis",
+      "division_num": 9,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d7910-4 \u00b7 9F] Map Mathlib v4.16 number-theory APIs",
+      "files": [
+        "orchestrator/swarm/MATHLIB_API.md"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": null,
+      "decls": null
+    },
+    {
+      "wave": 3,
+      "worker": "d7910-5",
+      "card": "9D",
+      "division": "Synthesis",
+      "division_num": 9,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d7910-5 \u00b7 9D] Audit Core & Modular statement fidelity",
+      "files": [
+        "orchestrator/swarm/reviews/core_modular_review.md"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": null,
+      "decls": null
+    },
+    {
+      "wave": 3,
+      "worker": "d7910-6",
+      "card": "9E",
+      "division": "Synthesis",
+      "division_num": 9,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d7910-6 \u00b7 9E] Audit Gaussian/Elliptic/Descent fidelity",
+      "files": [
+        "orchestrator/swarm/reviews/gaussian_descent_review.md"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": null,
+      "decls": null
+    },
+    {
+      "wave": 3,
+      "worker": "d7910-7",
+      "card": "10A",
+      "division": "Audit",
+      "division_num": 10,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d7910-7 \u00b7 10A] Build MagicSquared.lean integrator",
+      "files": [
+        "orchestrator/integrate.py"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": null,
+      "decls": null
+    },
+    {
+      "wave": 3,
+      "worker": "d7910-8",
+      "card": "10D",
+      "division": "Audit",
+      "division_num": 10,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d7910-8 \u00b7 10D] Extract verified Lean dependency DAG",
+      "files": [
+        "orchestrator/extract_graph.py"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": null,
+      "decls": null
+    },
+    {
+      "wave": 3,
+      "worker": "d7910-9",
+      "card": "10C",
+      "division": "Audit",
+      "division_num": 10,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d7910-9 \u00b7 10C] Upgrade HTML DAG & wave dashboard",
+      "files": [
+        "orchestrator/update_dashboard.py"
+      ],
+      "status": "RUNNING",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": null,
+      "decls": null
+    },
+    {
+      "wave": 3,
+      "worker": "d7910-10",
+      "card": "10E",
+      "division": "Audit",
+      "division_num": 10,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d7910-10 \u00b7 10E] Generate division & milestone report",
+      "files": [
+        "orchestrator/status_report.py"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": null,
+      "decls": null
+    },
+    {
+      "wave": 3,
+      "worker": "d7s-1",
+      "card": "7B_01",
+      "division": "Certificates",
+      "division_num": 7,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d7s-1 \u00b7 7B_01] Certify centers 1..5000",
+      "files": [
+        "MagicSquared/Certificates/Shard01.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "CERTIFIED",
+      "decls": 1
+    },
+    {
+      "wave": 3,
+      "worker": "d7s-2",
+      "card": "7B_02",
+      "division": "Certificates",
+      "division_num": 7,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d7s-2 \u00b7 7B_02] Certify centers 5001..10000",
+      "files": [
+        "MagicSquared/Certificates/Shard02.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "CERTIFIED",
+      "decls": 1
+    },
+    {
+      "wave": 3,
+      "worker": "d7s-3",
+      "card": "7B_03",
+      "division": "Certificates",
+      "division_num": 7,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d7s-3 \u00b7 7B_03] Certify centers 10001..15000",
+      "files": [
+        "MagicSquared/Certificates/Shard03.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "CERTIFIED",
+      "decls": 1
+    },
+    {
+      "wave": 3,
+      "worker": "d7s-4",
+      "card": "7B_04",
+      "division": "Certificates",
+      "division_num": 7,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d7s-4 \u00b7 7B_04] Certify centers 15001..20000",
+      "files": [
+        "MagicSquared/Certificates/Shard04.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "CERTIFIED",
+      "decls": 1
+    },
+    {
+      "wave": 3,
+      "worker": "d7s-5",
+      "card": "7B_05",
+      "division": "Certificates",
+      "division_num": 7,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d7s-5 \u00b7 7B_05] Certify centers 20001..25000",
+      "files": [
+        "MagicSquared/Certificates/Shard05.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "CERTIFIED",
+      "decls": 1
+    },
+    {
+      "wave": 3,
+      "worker": "d7s-6",
+      "card": "7B_06",
+      "division": "Certificates",
+      "division_num": 7,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d7s-6 \u00b7 7B_06] Certify centers 25001..30000",
+      "files": [
+        "MagicSquared/Certificates/Shard06.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "CERTIFIED",
+      "decls": 1
+    },
+    {
+      "wave": 3,
+      "worker": "d7s-7",
+      "card": "7B_07",
+      "division": "Certificates",
+      "division_num": 7,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d7s-7 \u00b7 7B_07] Certify centers 30001..35000",
+      "files": [
+        "MagicSquared/Certificates/Shard07.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "CERTIFIED",
+      "decls": 1
+    },
+    {
+      "wave": 3,
+      "worker": "d7s-8",
+      "card": "7B_08",
+      "division": "Certificates",
+      "division_num": 7,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d7s-8 \u00b7 7B_08] Certify centers 35001..40000",
+      "files": [
+        "MagicSquared/Certificates/Shard08.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "CERTIFIED",
+      "decls": 1
+    },
+    {
+      "wave": 3,
+      "worker": "d7s-9",
+      "card": "7B_09",
+      "division": "Certificates",
+      "division_num": 7,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d7s-9 \u00b7 7B_09] Certify centers 40001..45000",
+      "files": [
+        "MagicSquared/Certificates/Shard09.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "CERTIFIED",
+      "decls": 1
+    },
+    {
+      "wave": 3,
+      "worker": "d7s-10",
+      "card": "7B_10",
+      "division": "Certificates",
+      "division_num": 7,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d7s-10 \u00b7 7B_10] Certify centers 45001..50000",
+      "files": [
+        "MagicSquared/Certificates/Shard10.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "CERTIFIED",
+      "decls": 1
+    },
+    {
+      "wave": 3,
+      "worker": "d8-1",
+      "card": "8A",
+      "division": "Literature",
+      "division_num": 8,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d8-1 \u00b7 8A] Formalize Parker Square properties",
+      "files": [
+        "MagicSquared/Literature/ParkerSquare.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 30
+    },
+    {
+      "wave": 3,
+      "worker": "d8-2",
+      "card": "8B",
+      "division": "Literature",
+      "division_num": 8,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d8-2 \u00b7 8B] Formalize 8-line repeated-square witness",
+      "files": [
+        "MagicSquared/Literature/RepeatedEightLines.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 22
+    },
+    {
+      "wave": 3,
+      "worker": "d8-3",
+      "card": "8C",
+      "division": "Literature",
+      "division_num": 8,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d8-3 \u00b7 8C] Formalize Euler 9-square semi-magic",
+      "files": [
+        "MagicSquared/Literature/EulerSemiMagic.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 47
+    },
+    {
+      "wave": 3,
+      "worker": "d8-4",
+      "card": "8D",
+      "division": "Literature",
+      "division_num": 8,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d8-4 \u00b7 8D] Formalize 7-of-8-line 9-square witness",
+      "files": [
+        "MagicSquared/Literature/SallowsSevenLines.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 29
+    },
+    {
+      "wave": 3,
+      "worker": "d8-5",
+      "card": "8E",
+      "division": "Literature",
+      "division_num": 8,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d8-5 \u00b7 8E] Formalize Bremner 7-of-9 magic witness",
+      "files": [
+        "MagicSquared/Literature/BremnerSevenSquares.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 24
+    },
+    {
+      "wave": 3,
+      "worker": "d8-6",
+      "card": "8F",
+      "division": "Literature",
+      "division_num": 8,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d8-6 \u00b7 8F] Prove pure exclusions for c=85 and c=145",
+      "files": [
+        "MagicSquared/Literature/SmallTwoPrimeExclusions.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 43
+    },
+    {
+      "wave": 3,
+      "worker": "d8-7",
+      "card": "8G",
+      "division": "Literature",
+      "division_num": 8,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d8-7 \u00b7 8G] Formalize additional 7-of-9 magic squares",
+      "files": [
+        "MagicSquared/Literature/MorgensternBremnerParam.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 25
+    },
+    {
+      "wave": 3,
+      "worker": "d9b-1",
+      "card": "7C",
+      "division": "Certificates",
+      "division_num": 7,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d9b-1 \u00b7 7C] Glue shards into c > 50,000 theorem",
+      "files": [
+        "MagicSquared/Certificates/BoundedImpossibility.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "CERTIFIED",
+      "decls": 9
+    },
+    {
+      "wave": 3,
+      "worker": "d9b-2",
+      "card": "8H",
+      "division": "Literature",
+      "division_num": 8,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d9b-2 \u00b7 8H] Prove unified sharpness synthesis",
+      "files": [
+        "MagicSquared/Literature/SharpnessSynthesis.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 21
+    },
+    {
+      "wave": 3,
+      "worker": "d9b-3",
+      "card": "9A",
+      "division": "Synthesis",
+      "division_num": 9,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d9b-3 \u00b7 9A] Prove master unconditional obstructions",
+      "files": [
+        "MagicSquared/Synthesis/GrandObstructions.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 3
+    },
+    {
+      "wave": 3,
+      "worker": "d9b-4",
+      "card": "9B",
+      "division": "Synthesis",
+      "division_num": 9,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d9b-4 \u00b7 9B] Prove reduced conjecture equivalence",
+      "files": [
+        "MagicSquared/Synthesis/ReducedConjectureEquivalence.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 7
+    },
+    {
+      "wave": 3,
+      "worker": "d9b-5",
+      "card": "9C",
+      "division": "Synthesis",
+      "division_num": 9,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d9b-5 \u00b7 9C] Prove power & variant landscape theorem",
+      "files": [
+        "MagicSquared/Synthesis/PowerAndVariantTable.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 16
+    },
+    {
+      "wave": 3,
+      "worker": "d9b-6",
+      "card": "10B",
+      "division": "Audit",
+      "division_num": 10,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[d9b-6 \u00b7 10B] Verify exact types of headline theorems",
+      "files": [
+        "MagicSquared/Audit.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 38
+    },
+    {
+      "wave": 3,
+      "worker": "w4cert-1",
+      "card": "7B_11",
+      "division": "Certificates",
+      "division_num": 7,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[w4cert-1 \u00b7 7B_11] Certify centers 50001..55000",
+      "files": [
+        "MagicSquared/Certificates/Shard11.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "CERTIFIED",
+      "decls": 1
+    },
+    {
+      "wave": 3,
+      "worker": "w4cert-2",
+      "card": "7B_12",
+      "division": "Certificates",
+      "division_num": 7,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[w4cert-2 \u00b7 7B_12] Certify centers 55001..60000",
+      "files": [
+        "MagicSquared/Certificates/Shard12.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "CERTIFIED",
+      "decls": 1
+    },
+    {
+      "wave": 3,
+      "worker": "w4cert-3",
+      "card": "7B_13",
+      "division": "Certificates",
+      "division_num": 7,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[w4cert-3 \u00b7 7B_13] Certify centers 60001..65000",
+      "files": [
+        "MagicSquared/Certificates/Shard13.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "CERTIFIED",
+      "decls": 1
+    },
+    {
+      "wave": 3,
+      "worker": "w4cert-4",
+      "card": "7B_14",
+      "division": "Certificates",
+      "division_num": 7,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[w4cert-4 \u00b7 7B_14] Certify centers 65001..70000",
+      "files": [
+        "MagicSquared/Certificates/Shard14.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "CERTIFIED",
+      "decls": 1
+    },
+    {
+      "wave": 3,
+      "worker": "w4cert-5",
+      "card": "7B_15",
+      "division": "Certificates",
+      "division_num": 7,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[w4cert-5 \u00b7 7B_15] Certify centers 70001..75000",
+      "files": [
+        "MagicSquared/Certificates/Shard15.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "CERTIFIED",
+      "decls": 1
+    },
+    {
+      "wave": 3,
+      "worker": "w4cert-6",
+      "card": "7B_16",
+      "division": "Certificates",
+      "division_num": 7,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[w4cert-6 \u00b7 7B_16] Certify centers 75001..80000",
+      "files": [
+        "MagicSquared/Certificates/Shard16.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "CERTIFIED",
+      "decls": 1
+    },
+    {
+      "wave": 3,
+      "worker": "w4cert-7",
+      "card": "7B_17",
+      "division": "Certificates",
+      "division_num": 7,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[w4cert-7 \u00b7 7B_17] Certify centers 80001..85000",
+      "files": [
+        "MagicSquared/Certificates/Shard17.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "CERTIFIED",
+      "decls": 1
+    },
+    {
+      "wave": 3,
+      "worker": "w4cert-8",
+      "card": "7B_18",
+      "division": "Certificates",
+      "division_num": 7,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[w4cert-8 \u00b7 7B_18] Certify centers 85001..90000",
+      "files": [
+        "MagicSquared/Certificates/Shard18.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "CERTIFIED",
+      "decls": 1
+    },
+    {
+      "wave": 3,
+      "worker": "w4cert-9",
+      "card": "7B_19",
+      "division": "Certificates",
+      "division_num": 7,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[w4cert-9 \u00b7 7B_19] Certify centers 90001..95000",
+      "files": [
+        "MagicSquared/Certificates/Shard19.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "CERTIFIED",
+      "decls": 1
+    },
+    {
+      "wave": 3,
+      "worker": "w4cert-10",
+      "card": "7B_20",
+      "division": "Certificates",
+      "division_num": 7,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[w4cert-10 \u00b7 7B_20] Certify centers 95001..100000",
+      "files": [
+        "MagicSquared/Certificates/Shard20.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "CERTIFIED",
+      "decls": 1
+    },
+    {
+      "wave": 3,
+      "worker": "w4cert-11",
+      "card": "7B_21",
+      "division": "Certificates",
+      "division_num": 7,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[w4cert-11 \u00b7 7B_21] Certify centers 100001..105000",
+      "files": [
+        "MagicSquared/Certificates/Shard21.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "CERTIFIED",
+      "decls": 1
+    },
+    {
+      "wave": 3,
+      "worker": "w4cert-12",
+      "card": "7B_22",
+      "division": "Certificates",
+      "division_num": 7,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[w4cert-12 \u00b7 7B_22] Certify centers 105001..110000",
+      "files": [
+        "MagicSquared/Certificates/Shard22.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "CERTIFIED",
+      "decls": 1
+    },
+    {
+      "wave": 3,
+      "worker": "w4cert-13",
+      "card": "7B_23",
+      "division": "Certificates",
+      "division_num": 7,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[w4cert-13 \u00b7 7B_23] Certify centers 110001..115000",
+      "files": [
+        "MagicSquared/Certificates/Shard23.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "CERTIFIED",
+      "decls": 1
+    },
+    {
+      "wave": 3,
+      "worker": "w4cert-14",
+      "card": "7B_24",
+      "division": "Certificates",
+      "division_num": 7,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[w4cert-14 \u00b7 7B_24] Certify centers 115001..120000",
+      "files": [
+        "MagicSquared/Certificates/Shard24.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "CERTIFIED",
+      "decls": 1
+    },
+    {
+      "wave": 3,
+      "worker": "w4cert-15",
+      "card": "7B_25",
+      "division": "Certificates",
+      "division_num": 7,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[w4cert-15 \u00b7 7B_25] Certify centers 120001..125000",
+      "files": [
+        "MagicSquared/Certificates/Shard25.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "CERTIFIED",
+      "decls": 1
+    },
+    {
+      "wave": 3,
+      "worker": "w4cert-16",
+      "card": "7B_26",
+      "division": "Certificates",
+      "division_num": 7,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[w4cert-16 \u00b7 7B_26] Certify centers 125001..130000",
+      "files": [
+        "MagicSquared/Certificates/Shard26.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "CERTIFIED",
+      "decls": 1
+    },
+    {
+      "wave": 3,
+      "worker": "w4cert-17",
+      "card": "7B_27",
+      "division": "Certificates",
+      "division_num": 7,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[w4cert-17 \u00b7 7B_27] Certify centers 130001..135000",
+      "files": [
+        "MagicSquared/Certificates/Shard27.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "CERTIFIED",
+      "decls": 1
+    },
+    {
+      "wave": 3,
+      "worker": "w4cert-18",
+      "card": "7B_28",
+      "division": "Certificates",
+      "division_num": 7,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[w4cert-18 \u00b7 7B_28] Certify centers 135001..140000",
+      "files": [
+        "MagicSquared/Certificates/Shard28.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "CERTIFIED",
+      "decls": 1
+    },
+    {
+      "wave": 3,
+      "worker": "w4cert-19",
+      "card": "7B_29",
+      "division": "Certificates",
+      "division_num": 7,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[w4cert-19 \u00b7 7B_29] Certify centers 140001..145000",
+      "files": [
+        "MagicSquared/Certificates/Shard29.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "CERTIFIED",
+      "decls": 1
+    },
+    {
+      "wave": 3,
+      "worker": "w4cert-20",
+      "card": "7B_30",
+      "division": "Certificates",
+      "division_num": 7,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[w4cert-20 \u00b7 7B_30] Certify centers 145001..150000",
+      "files": [
+        "MagicSquared/Certificates/Shard30.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "CERTIFIED",
+      "decls": 1
+    },
+    {
+      "wave": 3,
+      "worker": "w4d12-1",
+      "card": "1G",
+      "division": "Core",
+      "division_num": 1,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[w4d12-1 \u00b7 1G] Prove Cayley-Hamilton & magic spectrum",
+      "files": [
+        "MagicSquared/Core/MagicMatrixEigenvalues.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 87
+    },
+    {
+      "wave": 3,
+      "worker": "w4d12-2",
+      "card": "1H",
+      "division": "Core",
+      "division_num": 1,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[w4d12-2 \u00b7 1H] Parametrize 5D semi-magic space",
+      "files": [
+        "MagicSquared/Core/SemiMagicParametrization.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 67
+    },
+    {
+      "wave": 3,
+      "worker": "w4d12-3",
+      "card": "1I",
+      "division": "Core",
+      "division_num": 1,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[w4d12-3 \u00b7 1I] Formalize magic squares of cubes",
+      "files": [
+        "MagicSquared/Core/MagicCubesAndHigherPowers.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 59
+    },
+    {
+      "wave": 3,
+      "worker": "w4d12-4",
+      "card": "1J",
+      "division": "Core",
+      "division_num": 1,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[w4d12-4 \u00b7 1J] Prove Q-to-Z primitive equivalence",
+      "files": [
+        "MagicSquared/Core/RationalMagicSquares.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 71
+    },
+    {
+      "wave": 3,
+      "worker": "w4d12-5",
+      "card": "2AE",
+      "division": "Modular",
+      "division_num": 2,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[w4d12-5 \u00b7 2AE] Prove ZMod 53 local obstructions",
+      "files": [
+        "MagicSquared/Modular/Mod53.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 54
+    },
+    {
+      "wave": 3,
+      "worker": "w4d12-6",
+      "card": "2AF",
+      "division": "Modular",
+      "division_num": 2,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[w4d12-6 \u00b7 2AF] Prove ZMod 61 local obstructions",
+      "files": [
+        "MagicSquared/Modular/Mod61.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 62
+    },
+    {
+      "wave": 3,
+      "worker": "w4d12-7",
+      "card": "2AG",
+      "division": "Modular",
+      "division_num": 2,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[w4d12-7 \u00b7 2AG] Prove ZMod 71 and 79 exclusions",
+      "files": [
+        "MagicSquared/Modular/Mod71And79.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 113
+    },
+    {
+      "wave": 3,
+      "worker": "w4d12-8",
+      "card": "2AH",
+      "division": "Modular",
+      "division_num": 2,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[w4d12-8 \u00b7 2AH] Prove mod-81 3-adic step congruences",
+      "files": [
+        "MagicSquared/Modular/Mod81Steps.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 12
+    },
+    {
+      "wave": 3,
+      "worker": "w4d12-9",
+      "card": "2AI",
+      "division": "Modular",
+      "division_num": 2,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[w4d12-9 \u00b7 2AI] Prove master step-product divisor",
+      "files": [
+        "MagicSquared/Modular/MasterStepDivisor.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 23
+    },
+    {
+      "wave": 3,
+      "worker": "w4d12-10",
+      "card": "2AJ",
+      "division": "Modular",
+      "division_num": 2,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[w4d12-10 \u00b7 2AJ] Prove 8-of-9 missing-center QR laws",
+      "files": [
+        "MagicSquared/Modular/QuadraticResidueObstruction8of9.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 28
+    },
+    {
+      "wave": 3,
+      "worker": "w4d12-11",
+      "card": "2AK",
+      "division": "Modular",
+      "division_num": 2,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[w4d12-11 \u00b7 2AK] Prove ZMod 9 cube-magic obstructions",
+      "files": [
+        "MagicSquared/Modular/ModCubesObstruction.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 33
+    },
+    {
+      "wave": 3,
+      "worker": "w4gauss-1",
+      "card": "3O",
+      "division": "Gaussian",
+      "division_num": 3,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[w4gauss-1 \u00b7 3O] Prove >=3 triangles p-coprime per prime",
+      "files": [
+        "MagicSquared/Gaussian/PrimitiveValuationZeroTheorem.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 11
+    },
+    {
+      "wave": 3,
+      "worker": "w4gauss-2",
+      "card": "3P",
+      "division": "Gaussian",
+      "division_num": 3,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[w4gauss-2 \u00b7 3P] Prove 2-prim+1p+1q law for c=p^a*q^b",
+      "files": [
+        "MagicSquared/Gaussian/TwoPrimeGeneralStructure.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 13
+    },
+    {
+      "wave": 3,
+      "worker": "w4gauss-3",
+      "card": "3Q",
+      "division": "Gaussian",
+      "division_num": 3,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[w4gauss-3 \u00b7 3Q] Exclude p^2*q centers 325,425,725,845",
+      "files": [
+        "MagicSquared/Gaussian/Center325Impossibility.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 49
+    },
+    {
+      "wave": 3,
+      "worker": "w4gauss-4",
+      "card": "3R",
+      "division": "Gaussian",
+      "division_num": 3,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[w4gauss-4 \u00b7 3R] Exclude 3-prime centers 1105,1885,2465",
+      "files": [
+        "MagicSquared/Gaussian/Center1105Impossibility.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 16
+    },
+    {
+      "wave": 3,
+      "worker": "w4gauss-5",
+      "card": "3S",
+      "division": "Gaussian",
+      "division_num": 3,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[w4gauss-5 \u00b7 3S] Prove pure-kernel c > 1500 lower bound",
+      "files": [
+        "MagicSquared/Gaussian/UniversalPureLowerBound1000.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 24
+    },
+    {
+      "wave": 3,
+      "worker": "w4gauss-6",
+      "card": "3T",
+      "division": "Gaussian",
+      "division_num": 3,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[w4gauss-6 \u00b7 3T] Prove Finset representation count bounds",
+      "files": [
+        "MagicSquared/Gaussian/RepresentationCountFormula.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 31
+    },
+    {
+      "wave": 3,
+      "worker": "w4gauss-7",
+      "card": "3U",
+      "division": "Gaussian",
+      "division_num": 3,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[w4gauss-7 \u00b7 3U] Prove p^2*q 7-triangle valuation laws",
+      "files": [
+        "MagicSquared/Gaussian/P2QValuationObstruction.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 23
+    },
+    {
+      "wave": 3,
+      "worker": "w4gauss-8",
+      "card": "3V",
+      "division": "Gaussian",
+      "division_num": 3,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[w4gauss-8 \u00b7 3V] Prove 3-prime c=pqr primitive existence",
+      "files": [
+        "MagicSquared/Gaussian/ThreePrimeAreaStructure.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 29
+    },
+    {
+      "wave": 3,
+      "worker": "w4d456-1",
+      "card": "4M",
+      "division": "Elliptic",
+      "division_num": 4,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[w4d456-1 \u00b7 4M] Prove E_{k^2} and E_{2k^2} rank-0 over Q",
+      "files": [
+        "MagicSquared/Elliptic/SquareAndDoubleSquareTwists.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 24
+    },
+    {
+      "wave": 3,
+      "worker": "w4d456-2",
+      "card": "4N",
+      "division": "Elliptic",
+      "division_num": 4,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[w4d456-2 \u00b7 4N] Prove 2-isogeny and dual factorization",
+      "files": [
+        "MagicSquared/Elliptic/TwoIsogenyDescent.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 48
+    },
+    {
+      "wave": 3,
+      "worker": "w4d456-3",
+      "card": "4O",
+      "division": "Elliptic",
+      "division_num": 4,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[w4d456-3 \u00b7 4O] Prove no rational 4-torsion on E_d",
+      "files": [
+        "MagicSquared/Elliptic/FourTorsionAbsence.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 37
+    },
+    {
+      "wave": 3,
+      "worker": "w4d456-4",
+      "card": "4P",
+      "division": "Elliptic",
+      "division_num": 4,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[w4d456-4 \u00b7 4P] Prove chord law & 2-torsion translations",
+      "files": [
+        "MagicSquared/Elliptic/PointAdditionLaw.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 57
+    },
+    {
+      "wave": 3,
+      "worker": "w4d456-5",
+      "card": "4Q",
+      "division": "Elliptic",
+      "division_num": 4,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[w4d456-5 \u00b7 4Q] Prove magic points lie in 2*E_d(Q)",
+      "files": [
+        "MagicSquared/Elliptic/SimultaneousSelmerConditions.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 27
+    },
+    {
+      "wave": 3,
+      "worker": "w4d456-6",
+      "card": "4R",
+      "division": "Elliptic",
+      "division_num": 4,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[w4d456-6 \u00b7 4R] Verify congruent numbers 5,6,7..34",
+      "files": [
+        "MagicSquared/Elliptic/CanonicalCongruentExamples.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 42
+    },
+    {
+      "wave": 3,
+      "worker": "w4d456-7",
+      "card": "5L",
+      "division": "Geometry",
+      "division_num": 5,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[w4d456-7 \u00b7 5L] Classify D4 orbits of 8/9 and 7/9",
+      "files": [
+        "MagicSquared/Geometry/MissingCornerAndEdgeOrbits.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 157
+    },
+    {
+      "wave": 3,
+      "worker": "w4d456-8",
+      "card": "5M",
+      "division": "Geometry",
+      "division_num": 5,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[w4d456-8 \u00b7 5M] Prove Frobenius orthogonal Parseval law",
+      "files": [
+        "MagicSquared/Geometry/GramMatrixAndOrthogonality.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 67
+    },
+    {
+      "wave": 3,
+      "worker": "w4d456-9",
+      "card": "5N",
+      "division": "Geometry",
+      "division_num": 5,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[w4d456-9 \u00b7 5N] Construct Euler 4x4 of 16 squares",
+      "files": [
+        "MagicSquared/Geometry/FourByFourEulerMagicSquares.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 81
+    },
+    {
+      "wave": 3,
+      "worker": "w4d456-10",
+      "card": "5O",
+      "division": "Geometry",
+      "division_num": 5,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[w4d456-10 \u00b7 5O] Prove no distinct (1,3)-magic or trimagic",
+      "files": [
+        "MagicSquared/Geometry/HigherMultimagic3x3.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 18
+    },
+    {
+      "wave": 3,
+      "worker": "w4d456-11",
+      "card": "5P",
+      "division": "Geometry",
+      "division_num": 5,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[w4d456-11 \u00b7 5P] Classify determinant vanishing locus",
+      "files": [
+        "MagicSquared/Geometry/DeterminantZeroLocus.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 36
+    },
+    {
+      "wave": 3,
+      "worker": "w4d456-12",
+      "card": "5Q",
+      "division": "Geometry",
+      "division_num": 5,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[w4d456-12 \u00b7 5Q] Formalize non-square-center 8/9 & 6/9",
+      "files": [
+        "MagicSquared/Geometry/MissingCenterEightSquares.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 36
+    },
+    {
+      "wave": 3,
+      "worker": "w4d456-13",
+      "card": "6M",
+      "division": "Descent",
+      "division_num": 6,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[w4d456-13 \u00b7 6M] Prove every step has odd prime core >=3",
+      "files": [
+        "MagicSquared/Descent/NoCongruentStepOneOrTwo.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 32
+    },
+    {
+      "wave": 3,
+      "worker": "w4d456-14",
+      "card": "6N",
+      "division": "Descent",
+      "division_num": 6,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[w4d456-14 \u00b7 6N] Forbid simultaneous twist-pair curves",
+      "files": [
+        "MagicSquared/Descent/NoEqualStepSquarefreeCores.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 49
+    },
+    {
+      "wave": 3,
+      "worker": "w4d456-15",
+      "card": "6O",
+      "division": "Descent",
+      "division_num": 6,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[w4d456-15 \u00b7 6O] Prove 4|m impossible & 6th-power bound",
+      "files": [
+        "MagicSquared/Descent/SixthAndTwelfthPowersImpossible.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 43
+    },
+    {
+      "wave": 3,
+      "worker": "w4d456-16",
+      "card": "6P",
+      "division": "Descent",
+      "division_num": 6,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[w4d456-16 \u00b7 6P] Prove antipodal Pell & GCD laws",
+      "files": [
+        "MagicSquared/Descent/PellCornerAndEdgeEquations.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 15
+    },
+    {
+      "wave": 3,
+      "worker": "w4d456-17",
+      "card": "6Q",
+      "division": "Descent",
+      "division_num": 6,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[w4d456-17 \u00b7 6Q] Prove leg parity and gap ordering",
+      "files": [
+        "MagicSquared/Descent/PythagoreanLegGapBounds.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 18
+    },
+    {
+      "wave": 3,
+      "worker": "w4d456-18",
+      "card": "6R",
+      "division": "Descent",
+      "division_num": 6,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[w4d456-18 \u00b7 6R] Prove 4*step_prod < C^4 = c^8 envelope",
+      "files": [
+        "MagicSquared/Descent/StepSumAndDifferenceBounds.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 31
+    },
+    {
+      "wave": 3,
+      "worker": "w4d78-1",
+      "card": "7H",
+      "division": "Certificates",
+      "division_num": 7,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[w4d78-1 \u00b7 7H] Glue Shards 11..30 into c > 150,000",
+      "files": [
+        "MagicSquared/Certificates/BoundedImpossibility150k.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "CERTIFIED",
+      "decls": 8
+    },
+    {
+      "wave": 3,
+      "worker": "w4d78-2",
+      "card": "7I",
+      "division": "Certificates",
+      "division_num": 7,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[w4d78-2 \u00b7 7I] Extend Gaussian sieve to c <= 10^9",
+      "files": [
+        "search/sieve_1e9.py"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": null,
+      "decls": null
+    },
+    {
+      "wave": 3,
+      "worker": "w4d78-3",
+      "card": "7J",
+      "division": "Certificates",
+      "division_num": 7,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[w4d78-3 \u00b7 7J] Analyze minimal open p^2*q family",
+      "files": [
+        "search/p2q_explorer.py"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": null,
+      "decls": null
+    },
+    {
+      "wave": 3,
+      "worker": "w4d78-4",
+      "card": "7K",
+      "division": "Certificates",
+      "division_num": 7,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[w4d78-4 \u00b7 7K] Find congruent quadruples (u,v,u+v,u-v)",
+      "files": [
+        "search/congruent_quadruples.py"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": null,
+      "decls": null
+    },
+    {
+      "wave": 3,
+      "worker": "w4d78-5",
+      "card": "8I",
+      "division": "Literature",
+      "division_num": 8,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[w4d78-5 \u00b7 8I] Verify 4-congruent-step quadruple in Lean",
+      "files": [
+        "MagicSquared/Literature/FourCongruentStepsWitness.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 27
+    },
+    {
+      "wave": 3,
+      "worker": "w4d78-6",
+      "card": "8J",
+      "division": "Literature",
+      "division_num": 8,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[w4d78-6 \u00b7 8J] Prove 2x2 distinct magic square impossible",
+      "files": [
+        "MagicSquared/Literature/TwoByTwoImpossibility.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 78
+    },
+    {
+      "wave": 3,
+      "worker": "w4d78-7",
+      "card": "8K",
+      "division": "Literature",
+      "division_num": 8,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[w4d78-7 \u00b7 8K] Construct 5x5 magic square of 25 squares",
+      "files": [
+        "MagicSquared/Literature/BoyerMagicOfSquares5x5.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 88
+    },
+    {
+      "wave": 3,
+      "worker": "w4d78-8",
+      "card": "8L",
+      "division": "Literature",
+      "division_num": 8,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[w4d78-8 \u00b7 8L] Prove Bremner D4 orbit & non-sq 6/9",
+      "files": [
+        "MagicSquared/Literature/LabrunieSevenOfNine.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 43
+    },
+    {
+      "wave": 3,
+      "worker": "w4d78-9",
+      "card": "8M",
+      "division": "Literature",
+      "division_num": 8,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[w4d78-9 \u00b7 8M] Prove cubic 3-AP reduction to Y^2=X^3-432",
+      "files": [
+        "MagicSquared/Literature/MagicCubesEulerReduction.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 22
+    },
+    {
+      "wave": 3,
+      "worker": "w4d78-10",
+      "card": "8N",
+      "division": "Literature",
+      "division_num": 8,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[w4d78-10 \u00b7 8N] Verify congruent vs non-congruent table",
+      "files": [
+        "MagicSquared/Literature/TunnellCriterionExamples.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 37
+    },
+    {
+      "wave": 3,
+      "worker": "w4d78-11",
+      "card": "8O",
+      "division": "Literature",
+      "division_num": 8,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[w4d78-11 \u00b7 8O] Construct heterosquare of 1^2..9^2",
+      "files": [
+        "MagicSquared/Literature/AntimagicAndHeterosquare.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 44
+    },
+    {
+      "wave": 3,
+      "worker": "w4d78-12",
+      "card": "8P",
+      "division": "Literature",
+      "division_num": 8,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[w4d78-12 \u00b7 8P] Prove 6-benchmark taxonomy tuples",
+      "files": [
+        "MagicSquared/Literature/NearMissTaxonomicTable.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 60
+    },
+    {
+      "wave": 3,
+      "worker": "w4d910-1",
+      "card": "9G",
+      "division": "Synthesis",
+      "division_num": 9,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[w4d910-1 \u00b7 9G] Synthesize n=1,2,3,4,5 dimensional table",
+      "files": [
+        "MagicSquared/Synthesis/DimensionalLandscape.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 51
+    },
+    {
+      "wave": 3,
+      "worker": "w4d910-2",
+      "card": "9H",
+      "division": "Synthesis",
+      "division_num": 9,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[w4d910-2 \u00b7 9H] Synthesize omega<=2 & c>1500 pure bound",
+      "files": [
+        "MagicSquared/Synthesis/TwoPrimeCompleteFrontier.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 7
+    },
+    {
+      "wave": 3,
+      "worker": "w4d910-3",
+      "card": "9I",
+      "division": "Synthesis",
+      "division_num": 9,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[w4d910-3 \u00b7 9I] Isolate shared-abscissa elliptic barrier",
+      "files": [
+        "MagicSquared/Synthesis/EllipticObstructionIsolation.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 13
+    },
+    {
+      "wave": 3,
+      "worker": "w4d910-4",
+      "card": "9J",
+      "division": "Synthesis",
+      "division_num": 9,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[w4d910-4 \u00b7 9J] Synthesize (1,2) & (1,3) multimagic ban",
+      "files": [
+        "MagicSquared/Synthesis/MultimagicComplete.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 20
+    },
+    {
+      "wave": 3,
+      "worker": "w4d910-5",
+      "card": "9K",
+      "division": "Synthesis",
+      "division_num": 9,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[w4d910-5 \u00b7 9K] Synthesize c>150k & master obstructions",
+      "files": [
+        "MagicSquared/Synthesis/UltimateObstructions150k.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "CERTIFIED",
+      "decls": 7
+    },
+    {
+      "wave": 3,
+      "worker": "w4d910-6",
+      "card": "9L",
+      "division": "Synthesis",
+      "division_num": 9,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[w4d910-6 \u00b7 9L] Audit Wave 4 Core/Mod/Gauss/Ell/Desc",
+      "files": [
+        "orchestrator/swarm/reviews/wave4_gaussian_elliptic_review.md"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": null,
+      "decls": null
+    },
+    {
+      "wave": 3,
+      "worker": "w4d910-7",
+      "card": "9M",
+      "division": "Synthesis",
+      "division_num": 9,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[w4d910-7 \u00b7 9M] Audit Wave 4 Geom/Certs/Lit/Synth",
+      "files": [
+        "orchestrator/swarm/reviews/wave4_geometry_certs_review.md"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": null,
+      "decls": null
+    },
+    {
+      "wave": 3,
+      "worker": "w4d910-8",
+      "card": "10F",
+      "division": "Audit",
+      "division_num": 10,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[w4d910-8 \u00b7 10F] Kernel-audit Wave 4 pure theorems",
+      "files": [
+        "MagicSquared/AuditWave4.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "VERIFIED",
+      "decls": 40
+    },
+    {
+      "wave": 3,
+      "worker": "w4d910-9",
+      "card": "10G",
+      "division": "Audit",
+      "division_num": 10,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[w4d910-9 \u00b7 10G] Kernel-audit certified 50k & 150k bounds",
+      "files": [
+        "MagicSquared/CertifiedAudit.lean"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": "CERTIFIED",
+      "decls": 62
+    },
+    {
+      "wave": 3,
+      "worker": "w4d910-10",
+      "card": "10H",
+      "division": "Audit",
+      "division_num": 10,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[w4d910-10 \u00b7 10H] Build <10s whole-library axiom auditor",
+      "files": [
+        "orchestrator/fast_audit.py"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": null,
+      "decls": null
+    },
+    {
+      "wave": 3,
+      "worker": "w4d910-11",
+      "card": "10I",
+      "division": "Audit",
+      "division_num": 10,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[w4d910-11 \u00b7 10I] Generate full theorem compendium",
+      "files": [
+        "orchestrator/theorem_catalog.py"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": null,
+      "decls": null
+    },
+    {
+      "wave": 3,
+      "worker": "w4d910-12",
+      "card": "10J",
+      "division": "Audit",
+      "division_num": 10,
+      "model": "Gemini 4 Carbon (Medium)",
+      "tier": "Swarm",
+      "role": "[w4d910-12 \u00b7 10J] Audit 188-agent file-ownership disjointness",
+      "files": [
+        "orchestrator/wave4_reconcile.py"
+      ],
+      "status": "DONE",
+      "swarm_state": "working",
+      "last_post_time": "",
+      "gate_status": null,
+      "decls": null
     }
   ]
 }

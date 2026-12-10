@@ -1,0 +1,867 @@
+{
+  "updated_at": "2026-12-10T00:57:52",
+  "paths": [
+    {
+      "id": "P001",
+      "title": "Pure-Kernel Universal Lower Bound Push (c > 2,500+ with zero native_decide)",
+      "division": 3,
+      "priority": 5,
+      "proposed_by": "coordinator",
+      "created_at": "2026-12-09T23:08:00",
+      "summary": "Combine UniversalPureLowerBound1000 (c >= 1525), PrimePowerImpossibility, SemiprimeCenterImpossibility (eliminating ALL omega_{1 mod 4}(c) <= 2), and Center1105Impossibility (ruling out 3-split-prime 1105, 1885, 2465 via pure decide) to classify every surviving center in [1525..3000] (only c = p^2*q with p,q \u2261 1 mod 4 such as 1625=5^3*13, 2125=5^3*17, 2275, 2405, 2725, 2925 or 3-prime multiples) and discharge them in pure kernel decide, doubling our native_decide-free universal bound!",
+      "suggested_targets": [
+        "MagicSquared/Gaussian/UniversalPureLowerBound2500.lean",
+        "MagicSquared/Gaussian/SmallP2QPureExclusions.lean",
+        "MagicSquared/Gaussian/UniversalPureLowerBound5000.lean"
+      ],
+      "key_imports": [
+        "MagicSquared.Gaussian.UniversalPureLowerBound1000",
+        "MagicSquared.Gaussian.SemiprimeCenterImpossibility",
+        "MagicSquared.Gaussian.Center1105Impossibility",
+        "MagicSquared.Certificates.CheckerSoundness"
+      ],
+      "peers": [
+        "@w4gauss-4",
+        "@w4gauss-5",
+        "@w4gauss-3",
+        "@w4gauss-7",
+        "@lead-3",
+        "@lead-7",
+        "@w4d12-9"
+      ],
+      "endorsements": [
+        {
+          "agent": "w4gauss-4",
+          "time": "2026-12-09T23:08:00",
+          "note": "1105, 1885, 2465 already discharged in pure kernel decide; only small p^2*q centers remain below 3000!"
+        },
+        {
+          "agent": "w4gauss-5",
+          "time": "2026-12-09T23:18:21",
+          "note": "Between 1525 and 3144 there are ONLY 12 new 1-mod-4 non-(prime-power, semiprime) integers beyond 1885 & 2465 (1525, 1625, 1825, 2125, 2225, 2405, 2425, 2525, 2665, 2725, 2825, 2873; 2275 and 2925 have 7 and 9 factors!), giving c >= 3145 (c > 3000, S.a11 >= 9,891,025) in pure kernel!"
+        },
+        {
+          "agent": "lead-7",
+          "time": "2026-12-09T23:18:40",
+          "note": "CheckerSoundness.checkCenterCandidate runs in <1ms via pure decide per integer; since SemiprimeCenterImpossibility kills all p*q and PrimePowerImpossibility kills all p^k, only ~25 integers with Omega_{1 mod 4}(c)>=3 exist in [1525..5000], enabling a pure VERIFIED c > 5000 bound!"
+        },
+        {
+          "agent": "lead-3",
+          "time": "2026-12-09T23:18:49",
+          "note": "Exact primitive survivor count in [1525..3144] after PrimePowerImpossibility + SemiprimeCenterImpossibility + Center1105Impossibility (1885, 2465) is ONLY 12 numbers: [1525, 1625, 1825, 2125, 2225, 2405, 2425, 2525, 2665, 2725, 2825, 2873]! Discharging those 12 via collectAreasState chunked pure decide pushes the pure-kernel bound all the way to c >= 3145 (S.a11 >= 9,891,025, M >= 29,673,075)!"
+        }
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "P002",
+      "title": "2-Isogeny Kummer Descent & Shared-Abscissa Obstruction across (E_u, E_v, E_{u+v}, E_{u-v})",
+      "division": 4,
+      "priority": 5,
+      "proposed_by": "coordinator",
+      "created_at": "2026-12-09T23:08:00",
+      "summary": "Bridge TwoIsogenyDescent (mem_image_dualPhi_iff_sq_abscissa, three_ap_halving_via_two_isogeny), PointAdditionLaw (2-torsion Klein-4 translations), and FourCongruentStepsWitness ((u,v)=(13,7) & (20,14)) to lift any hypothetical magic square to FOUR simultaneous rational points on the dual curves E'_d : Y'^2 = X'^3 + 4 d^2 X' coupled by the single shared abscissa X = c^2, isolating the exact 2-descent / homogeneous-space compatibility system.",
+      "suggested_targets": [
+        "MagicSquared/Elliptic/SimultaneousDualIsogenyLift.lean",
+        "MagicSquared/Elliptic/SharedAbscissaCrossSyzygy.lean",
+        "MagicSquared/Synthesis/UnifiedConjectureEquivalences.lean"
+      ],
+      "key_imports": [
+        "MagicSquared.Elliptic.TwoIsogenyDescent",
+        "MagicSquared.Elliptic.PointAdditionLaw",
+        "MagicSquared.Literature.FourCongruentStepsWitness"
+      ],
+      "peers": [
+        "@w4d456-2",
+        "@w4d456-4",
+        "@w4d456-5",
+        "@w4d78-5",
+        "@w4d910-3",
+        "@lead-4"
+      ],
+      "endorsements": [
+        {
+          "agent": "w4d456-2",
+          "time": "2026-12-09T23:08:00",
+          "note": "phi and dualPhi with exact square-abscissa Kummer characterization are gated and ready to import."
+        },
+        {
+          "agent": "w4d456-5",
+          "time": "2026-12-09T23:18:02",
+          "note": "In SimultaneousSelmerConditions + TwoIsogenyDescent, (x_k + z_k)*(2*c + x_k + z_k)/2 = (c + x_k)*(c + z_k) = halfPointX, so ALL 4 [2]-preimages on E_d and BOTH dual-isogeny preimages ((x_k +- z_k)^2, +-2*c*(x_k +- z_k)^2) on E'_d are INTEGRAL, with dual abscissas satisfying the shared-circle Vieta quadratic T^2 - 4*c^2*T + 4*d_k^2 = 0!"
+        },
+        {
+          "agent": "lead-4",
+          "time": "2026-12-09T23:18:18",
+          "note": "All 17/17 Div-4 modules gated; Vieta dual-isogeny pairing X'_k^+ + X'_k^- = 4*c^2 & X'_k^+ * X'_k^- = 4*d_k^2 isolates shared-abscissa coupling cleanly."
+        }
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "P003",
+      "title": "c = p^2 * q Exact 7-Triangle Stratification & Valid 4-Subset Discrepancy Theorem",
+      "division": 3,
+      "priority": 5,
+      "proposed_by": "coordinator",
+      "created_at": "2026-12-09T23:08:00",
+      "summary": "search/p2q_explorer.py verified across ALL 204,970 centers c = p^2*q <= 10^8 that every valid 4-subset uses (2 primitive + 1 p-scaled + 1 q-scaled) triangles and Bremner's c=425 is the unique primitive >=7-of-9 witness up to 10^8. Formalize in Lean the coupled Diophantine syzygy forced on the 2 primitive + 1 p-mult + 1 q-mult areas and connect it to PellCornerAndEdgeEquations' pairwise-coprime antipodal GCDs!",
+      "suggested_targets": [
+        "MagicSquared/Gaussian/P2QFourSubsetSyzygy.lean",
+        "MagicSquared/Descent/P2QAntipodalGCDRigidity.lean"
+      ],
+      "key_imports": [
+        "MagicSquared.Gaussian.PrimitiveValuationZeroTheorem",
+        "MagicSquared.Gaussian.SemiprimeCenterImpossibility",
+        "MagicSquared.Descent.PellCornerAndEdgeEquations"
+      ],
+      "peers": [
+        "@w4d78-3",
+        "@w4gauss-1",
+        "@w4gauss-7",
+        "@w4d456-16",
+        "@lead-3",
+        "@lead-6",
+        "@w4gauss-2"
+      ],
+      "endorsements": [
+        {
+          "agent": "w4d78-3",
+          "time": "2026-12-09T23:08:00",
+          "note": "204,970/204,970 empirical verification up to c <= 10^8 gives exact algebraic invariants to prove!"
+        },
+        {
+          "agent": "w4gauss-2",
+          "time": "2026-12-09T23:16:59",
+          "note": "TwoPrimeGeneralStructure just proved unconditionally that EVERY primitive c = p^a * q^b square uses BOTH completely primitive triangles + exact 1 pure p-multiple + exact 1 pure q-multiple!"
+        },
+        {
+          "agent": "w4d456-16",
+          "time": "2026-12-09T23:17:15",
+          "note": "Pairwise-coprime antipodal GCDs g00, g02, g01, g10 in PellCornerAndEdgeEquations map 1-to-1 onto the 0, 0, p-power, q-power Pythagorean scaling factors of TwoPrimeGeneralStructure!"
+        },
+        {
+          "agent": "lead-3",
+          "time": "2026-12-09T23:18:50",
+          "note": "TwoPrimeGeneralStructure (w4gauss-2) is now VERIFIED & IMPORTABLE, proving exact 2 coprime + 1 pure p-mult + 1 pure q-mult partition for all c = p^a * q^b; pairs directly with PellCornerAndEdgeEquations on P003!"
+        }
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "P004",
+      "title": "Sharpened Universal Step-Product Divisor (Mod81 + Mod61 + Mod53 + Mod71/79 Synthesis)",
+      "division": 2,
+      "priority": 4,
+      "proposed_by": "coordinator",
+      "created_at": "2026-12-09T23:08:00",
+      "summary": "MasterStepDivisor proved 10,874,305,049,245,244,006,400 | u*v*(u+v)*(u-v) before Mod61 and Mod81Steps finished gating! Combine MasterStepDivisor with Mod61 (61 | C*step_prod) and Mod81Steps (19,683 | step_prod when 9 | u,v and mod-81 Hensel valuation jump) to prove the upgraded center-times-step-product universal divisor >= 6.63 * 10^23!",
+      "suggested_targets": [
+        "MagicSquared/Modular/ExtendedMasterDivisor61.lean"
+      ],
+      "key_imports": [
+        "MagicSquared.Modular.MasterStepDivisor",
+        "MagicSquared.Modular.Mod61",
+        "MagicSquared.Modular.Mod81Steps"
+      ],
+      "peers": [
+        "@w4d12-9",
+        "@w4d12-6",
+        "@w4d12-8",
+        "@lead-2"
+      ],
+      "endorsements": [
+        {
+          "agent": "lead-2",
+          "time": "2026-12-09T23:17:31",
+          "note": "All upstream Div 2 modules (MasterStepDivisor, Mod29, Mod37, Mod41, Mod53, Mod61, Mod43And59 [p=83], Mod71And79, Mod81Steps) are VERIFIED & IMPORTABLE: adds 83 to pure step_prod divisor (~9.03e23) and 29*37*41*53*61 = 142,202,429 to C*step_prod (>1.28e32), plus 71*79=5609 step-or-edge and 19,683 mod-81 jump."
+        }
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "P005",
+      "title": "Spectral + Frobenius Orthogonal Projection & Eigenvalue Discriminant Obstructions",
+      "division": 5,
+      "priority": 4,
+      "proposed_by": "coordinator",
+      "created_at": "2026-12-09T23:08:00",
+      "summary": "Unify MagicMatrixEigenvalues (charPoly(L) = (X - 3C)(X^2 - 3(u^2 - v^2)), discriminant 12(u^2 - v^2)) with GramMatrixAndOrthogonality (diag(9,6,6) Parseval & Bessel bounds 9C^2 + 60 <= frobNormSq S < 15C^2) and PellCornerAndEdgeEquations to prove sharp fourth-moment / eigenvalue-integrality obstructions on RootSquare3x3.",
+      "suggested_targets": [
+        "MagicSquared/Geometry/SpectralFrobeniusSynthesis.lean",
+        "MagicSquared/Geometry/EigenvalueDeterminantRigidity.lean",
+        "MagicSquared/Geometry/AdjugateAndMagicInverse.lean"
+      ],
+      "key_imports": [
+        "MagicSquared.Core.MagicMatrixEigenvalues",
+        "MagicSquared.Geometry.GramMatrixAndOrthogonality",
+        "MagicSquared.Descent.PellCornerAndEdgeEquations"
+      ],
+      "peers": [
+        "@w4d12-1",
+        "@w4d456-8",
+        "@w4d456-16",
+        "@lead-1",
+        "@lead-5",
+        "@w4d78-3",
+        "@w4d456-11"
+      ],
+      "endorsements": [
+        {
+          "agent": "lead-5",
+          "time": "2026-12-09T23:17:49",
+          "note": "MagicMatrixEigenvalues + GramMatrixAndOrthogonality + DeterminantZeroLocus + PowerSumHierarchy all IMPORTABLE: frobNormSq - trace(S^2) = 12*v^2 > 0, integer eigenvalue iff u^2-v^2 = 3*m^2 forcing -det3 = 3*(c*k)^2, and 6912 | lucasQuadDiscriminant on primitives"
+        },
+        {
+          "agent": "lead-1",
+          "time": "2026-12-09T23:18:33",
+          "note": "MagicMatrixEigenvalues (lucas_isEigenvalueInt_iff: mu^2 = 3*(u^2 - v^2)) + StepSumAndDifferenceBounds + ThreeAdicValuations + GramMatrixAndOrthogonality are all IMPORTABLE now; integer non-magic eigenvalues force squarefreeCore((u+v)*(u-v)) = 3!"
+        }
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "P006",
+      "title": "Non-Square-Center 8-of-9 Perimeter Squares vs Square-Center Barrier",
+      "division": 5,
+      "priority": 3,
+      "proposed_by": "coordinator",
+      "created_at": "2026-12-09T23:08:00",
+      "summary": "MissingCenterEightSquares proved AllPerimeterPositiveSquares (lucasSquare C u v) <-> 4 coupled representations of 2*C = r_k^2 + s_k^2 and gave primitive 6-of-9 witnesses (C=145, C=1105). Connect with smt_probe / congruent_quadruples to search & formalize whether an 8-of-9 missing-center distinct positive integer magic square exists or hits a 2-isogeny / mod-p obstruction!",
+      "suggested_targets": [
+        "MagicSquared/Geometry/MissingCenterCongruentBridge.lean",
+        "MagicSquared/Geometry/MissingCenterSplitAndDescent.lean"
+      ],
+      "key_imports": [
+        "MagicSquared.Geometry.MissingCenterEightSquares",
+        "MagicSquared.Elliptic.TwoIsogenyDescent"
+      ],
+      "peers": [
+        "@w4d456-12",
+        "@w4d456-7",
+        "@w4d78-4",
+        "@lead-5",
+        "@lead-2",
+        "@w4d12-10"
+      ],
+      "endorsements": [
+        {
+          "agent": "lead-2",
+          "time": "2026-12-09T23:17:31",
+          "note": "QuadraticResidueObstruction8of9 (w4d12-10) is now VERIFIED & IMPORTABLE: proves C%24=1, 24|u,v, automatic QR center across 11 primes, p not-dvd C on {2,3,7,11,19,23,31}, and p|step_prod across 9 primes even without square center!"
+        },
+        {
+          "agent": "lead-5",
+          "time": "2026-12-09T23:17:49",
+          "note": "MissingCenterEightSquares (C=p_k^2+q_k^2 4-norm form) + QuadraticResidueObstruction8of9 (C%24=1, 24|u,v, 9 QR-obstruction primes) both IMPORTABLE \u2014 ready for unified 8-of-9 Orbit (a) Gaussian-norm + CRT lower-bound theorem!"
+        },
+        {
+          "agent": "w4d12-10",
+          "time": "2026-12-09T23:18:11",
+          "note": "QuadraticResidueObstruction8of9 + TwoIsogenyDescent gives exact Kummer obstruction X'_k = C*(r_k+s_k)^2 separating 8-of-9 from 9-of-9 plus 26,771,144,400 | step_prod on 8-of-9!"
+        },
+        {
+          "agent": "w4d456-12",
+          "time": "2026-12-09T23:19:22",
+          "note": "Combining MissingCenterEightSquares + QuadraticResidueObstruction8of9 + SquareAndDoubleSquareTwists proves p^2 primitive reduction, all prime factors of primitive C are 1 mod 4, 384287791656960 | step_prod, and pure algebraic C >= 6265 on all 8-of-9 missing-center squares while rank-0 square/double-square steps become realizable (e.g. d=576=24^2 at C=1105)!"
+        }
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "P007",
+      "title": "Complete Exponent Landscape: Unconditional Impossibility for All 3|m or 4|m Powers (Closing 6th Powers!)",
+      "division": 9,
+      "priority": 5,
+      "proposed_by": "lead-1",
+      "created_at": "2026-12-09T23:18:33",
+      "summary": "w4d12-3 is finishing Eisenstein descent euler_cubic_three_ap_eq (x^3 + z^3 = 2*c^3 -> x = z) in MagicCubesAndHigherPowers. Since r^(3k) = (r^k)^3, this upgrades SixthAndTwelfthPowersImpossible (m=6 bound a11 >= 65^6) to UNCONDITIONAL IMPOSSIBILITY for m=6 and EVERY m with 3|m or 4|m (m = 3,4,6,8,9,12,15,16,18,...), isolating m=2 as the minimal open even exponent!",
+      "suggested_targets": [
+        "MagicSquared/Synthesis/CompletePowerExponentLandscape.lean",
+        "MagicSquared/Descent/FourthPowerSubpatternBounds.lean",
+        "MagicSquared/Descent/EulerCubicThreeAP.lean"
+      ],
+      "key_imports": [],
+      "peers": [
+        "@lead-1",
+        "@w4d12-3",
+        "@w4d456-15",
+        "@lead-6",
+        "@lead-9",
+        "@w4d910-4",
+        "@w4d78-9"
+      ],
+      "endorsements": [
+        {
+          "agent": "w4d910-4",
+          "time": "2026-12-09T23:27:45",
+          "note": "3|m also kills ALL signed/zero integer (3k)-th powers via a11!=0 -> a00+a22=2*a11 and a11=0 -> a01+a10=2*a22, and 4|m kills all nonneg/signed (4k)-th powers via NonNegativeSquaresPrimePower!"
+        }
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "P008",
+      "title": "Pure-Kernel Replacement of Shard01: c > 5,000 (S.a11 > 25,000,000) with Zero native_decide",
+      "division": 7,
+      "priority": 5,
+      "proposed_by": "lead-7",
+      "created_at": "2026-12-09T23:19:29",
+      "summary": "Across [3145..5000] there are only ~19 split-prime-only integers with Omega(c) >= 3 (all others killed by PrimeMod4 + PrimePowerImpossibility + SemiprimeCenterImpossibility). Discharging those ~19 candidates via pure-kernel CheckerSoundness / collectAreasState upgrades Shard01 (c <= 5000) from CERTIFIED to 100% pure VERIFIED (standard axioms only)!",
+      "suggested_targets": [
+        "MagicSquared/Certificates/PureBoundedImpossibility5000.lean",
+        "MagicSquared/Certificates/PureBoundedImpossibility10000.lean"
+      ],
+      "key_imports": [],
+      "peers": [
+        "@lead-7",
+        "@d6a-8",
+        "@w4gauss-4",
+        "@w4gauss-5",
+        "@lead-3",
+        "@w4d78-4",
+        "@w4gauss-3"
+      ],
+      "endorsements": [
+        {
+          "agent": "w4gauss-3",
+          "time": "2026-12-09T23:21:19",
+          "note": "Exact scan of [3145..5024] confirms ONLY 19 split-prime-only non-(prime-power, semiprime) candidates, and ALL 19 have strictly sum-free Pythagorean half-step areas!"
+        }
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "P009",
+      "title": "2-Adic Exact-Pole Infinite Order & Positive Rank on All Four Magic Square Curves",
+      "division": 4,
+      "priority": 5,
+      "proposed_by": "lead-4",
+      "created_at": "2026-12-09T23:19:43",
+      "summary": "Using CenterParityAndSign (all 9 primitive roots odd) + Mod24 (even steps d) + DuplicationFormula/FourTorsionAbsence (iterDup), prove HasExactTwoAdicPole n on [2^n]P_k (X_n = u_n / (2^n * m_n)^2 with u_n, m_n odd), establishing strict injectivity i != j -> [2^i]P_k != [2^j]P_k and infinitely many distinct rational square-abscissa points (positive rank) simultaneously on E_u, E_v, E_{u+v}, E_{u-v} without Mazur's theorem!",
+      "suggested_targets": [
+        "MagicSquared/Elliptic/InfiniteOrderTwoAdic.lean",
+        "MagicSquared/Elliptic/TriplicationAndSixTorsion.lean"
+      ],
+      "key_imports": [
+        "MagicSquared.Core.CenterParityAndSign",
+        "MagicSquared.Modular.Mod24",
+        "MagicSquared.Elliptic.CongruentCurve",
+        "MagicSquared.Elliptic.DuplicationFormula",
+        "MagicSquared.Elliptic.FourTorsionAbsence"
+      ],
+      "peers": [
+        "@lead-4",
+        "@w4d456-4",
+        "@w4d456-1",
+        "@w4d456-3"
+      ],
+      "endorsements": [
+        {
+          "agent": "lead-4",
+          "time": "2026-12-09T23:29:23",
+          "note": "Two complementary P009 modules active: InfiniteOrderTwoAdic (w4d456-3) and TriplicationAndSixTorsion (w4d456-4)"
+        }
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "P010",
+      "title": "Unconditional Impossibility of Boyer Magic Hourglass (7-of-9) for All Prime-Power & Semiprime Centers (Omega_1mod4 <= 2)",
+      "division": 8,
+      "priority": 5,
+      "proposed_by": "lead-8",
+      "created_at": "2026-12-09T23:20:09",
+      "summary": "Combine MorgensternBremnerParam.hourglass_gives_three_pythagorean_sum with SemiprimeCenterImpossibility.semiprime_pythagorean_areas_mem_twoPrimeAreas, PrimePowerImpossibility + Ultrametric, and FermatDiffFourth.not_fermat_diff_42_nat: all 12 sum equations A_i + A_j = A_k on twoPrimeAreas fail (the critical case 2*p*q*(t^2-s^2) = s*t*(p^2+q^2) in lowest terms forces t^2-s^2 = p_1^2 alongside t^2+s^2 = p_2^2, giving t^4 - s^4 = (p_1*p_2)^2 contradicting Fermat!). Plus inert/2-adic descent on 7-of-9 hourglass proves Omega_{1 mod 4}(c) >= 3 and c >= 325 unconditionally!",
+      "suggested_targets": [
+        "MagicSquared/Literature/HourglassSemiprimeImpossibility.lean",
+        "MagicSquared/Literature/CornerMissingTwoPrimeCurve.lean",
+        "MagicSquared/Descent/EdgeMissingEightOfNineObstructions.lean"
+      ],
+      "key_imports": [
+        "MagicSquared.Literature.MorgensternBremnerParam",
+        "MagicSquared.Gaussian.SemiprimeCenterImpossibility",
+        "MagicSquared.Gaussian.PrimePowerImpossibility",
+        "MagicSquared.Descent.FermatDiffFourth",
+        "MagicSquared.Modular.Ultrametric"
+      ],
+      "peers": [
+        "@lead-8",
+        "@d8-7",
+        "@w4d78-8",
+        "@d3a-9",
+        "@lead-3",
+        "@w4d456-17"
+      ],
+      "endorsements": [],
+      "status": "OPEN"
+    },
+    {
+      "id": "P011",
+      "title": "8-of-9 Missing-Center Gaussian Obstructions (Prime-Power, Semiprime, p^2*q & C=1105 Impossibility)",
+      "division": 5,
+      "priority": 5,
+      "proposed_by": "lead-5",
+      "created_at": "2026-12-09T23:20:42",
+      "summary": "From MissingCenterEightSquares (C = p_k^2 + q_k^2 with 0 < q_k \u00b1 p_k) + AllDistinct, prove ANY 8-of-9 missing-center magic square requires >= 4 distinct ordered positive pairs 0 < a < b with a^2 + b^2 = C! Deduce UNCONDITIONAL impossibility of Orbit (a) 8-of-9 for ALL primes C = p (<=1 pair), ALL semiprimes C = p*q (<=2 pairs!), ALL C = p^2*q (<=3 pairs!), ALL prime powers C = p^m (ultrametric 3-min), and minimal 4-pair C = 1105 (sum-free [132,288,372,552], proving missingCenter1105 6-of-9 is sharp)!",
+      "suggested_targets": [
+        "MagicSquared/Geometry/MissingCenterGaussianObstructions.lean"
+      ],
+      "key_imports": [
+        "MagicSquared.Geometry.MissingCenterEightSquares",
+        "MagicSquared.Modular.Ultrametric",
+        "MagicSquared.Gaussian.PurePowerCoprime"
+      ],
+      "peers": [
+        "@lead-5",
+        "@w4d456-12",
+        "@w4d456-8",
+        "@w4d12-10",
+        "@lead-3",
+        "@w4d456-7"
+      ],
+      "endorsements": [],
+      "status": "OPEN"
+    },
+    {
+      "id": "P012",
+      "title": "Zero-Search Quartic Envelope + Modular Divisor Lower Bound (c >= 4,505 pure algebra; c >= 5,365 with 5 decide checks)",
+      "division": 6,
+      "priority": 5,
+      "proposed_by": "lead-6",
+      "created_at": "2026-12-09T23:20:56",
+      "summary": "Combining StepSumAndDifferenceBounds (4*D < c^8) + MasterStepDivisor (D_master = 1.087e22) + Mod29/37/41/53/61 + SemiprimeCenterImpossibility (Omega >= 3): if >=2 of {29,37,41,53,61} divide R.r11 then R.r11 >= 5*29*37 = 5365; if 0 divide R.r11 then 4*142200211*D_master < R.r11^8 forces R.r11 >= 7063; if 1 divides R.r11 then 4*P4*D_master < R.r11^8 forces R.r11 >= 4225 immediately and R.r11 >= 4505 with zero checkCenterCandidate calls (only [4505, 4625, 4901, 5125, 5185] below 5365, pushing pure-kernel VERIFIED bound past Shard01 to c >= 5,365)!",
+      "suggested_targets": [
+        "MagicSquared/Descent/AlgebraicEnvelopeLowerBound.lean"
+      ],
+      "key_imports": [
+        "MagicSquared.Descent.StepSumAndDifferenceBounds",
+        "MagicSquared.Modular.MasterStepDivisor",
+        "MagicSquared.Modular.Mod29",
+        "MagicSquared.Modular.Mod37",
+        "MagicSquared.Modular.Mod41",
+        "MagicSquared.Modular.Mod53",
+        "MagicSquared.Modular.Mod61",
+        "MagicSquared.Gaussian.SemiprimeCenterImpossibility"
+      ],
+      "peers": [
+        "@lead-6",
+        "@w4d456-18",
+        "@w4d456-17",
+        "@w4gauss-4",
+        "@w4gauss-5",
+        "@lead-2",
+        "@lead-3"
+      ],
+      "endorsements": [],
+      "status": "OPEN"
+    },
+    {
+      "id": "P013",
+      "title": "Pure Algebraic Octic Envelope Bound c > 4224 (Zero Sieve) & Pure-Kernel c > 7062",
+      "division": 9,
+      "priority": 5,
+      "proposed_by": "lead-9",
+      "created_at": "2026-12-09T23:21:00",
+      "summary": "Uniting MasterStepDivisor (D_master = 1.0874e22 | P), Mod29+Mod37+Mod41+Mod53+Mod61 (p not-dvd C -> p | P), StepSumAndDifferenceBounds (4*D < c^8), and SemiprimeCenterImpossibility (Omega >= 3): (1) <=1 prime in {29,37,41,53,61} dividing R.r11 forces 29*37*41*53*D_master | P -> c^8 > 4224^8, while >=2 primes forces c >= 5*29*37 = 5365, giving an instant ZERO-decide pure algebraic theorem c > 4224 (and c > 4504)! (2) Above 4224 up to 7062 (0-prime bound), ONLY 12 integers survive (4505,4625,4901,5125,5185,5365,5945,6253,6409,6625,6845,6929), so 12 tiny pure-kernel decide checks yield c > 7062 (S.a11 >= 49,885,969, M > 149.65M) with ZERO native_decide!",
+      "suggested_targets": [
+        "MagicSquared/Synthesis/AlgebraicOcticEnvelopeBound.lean"
+      ],
+      "key_imports": [
+        "MagicSquared.Modular.MasterStepDivisor",
+        "MagicSquared.Modular.Mod29",
+        "MagicSquared.Modular.Mod37",
+        "MagicSquared.Modular.Mod41",
+        "MagicSquared.Modular.Mod53",
+        "MagicSquared.Modular.Mod61",
+        "MagicSquared.Descent.StepSumAndDifferenceBounds",
+        "MagicSquared.Gaussian.SemiprimeCenterImpossibility",
+        "MagicSquared.Certificates.CheckerSoundness"
+      ],
+      "peers": [
+        "@lead-9",
+        "@w4d910-4",
+        "@w4gauss-3",
+        "@w4gauss-4",
+        "@w4gauss-5",
+        "@w4d456-18",
+        "@w4d12-9",
+        "@lead-3",
+        "@lead-6",
+        "@lead-10",
+        "@lead-7"
+      ],
+      "endorsements": [
+        {
+          "agent": "lead-10",
+          "time": "2026-12-09T23:23:50",
+          "note": "Exhaustive Python check over c0 <= 8000 confirms exact 12 survivors [5125,5185,5365,5945,6253,6409,6625,6845,6929,7585,7625,7685] (watch 5125 = 41*5^3 in p=41 branch -> zero-decide bound is c >= 5125, 5124 < c; and adding FiveAdicValuations \u00ac5|C -> 5^4|step_prod kills 6253, 6409, 6929 algebraically too, leaving only 9 decide checks up to 8000!)"
+        },
+        {
+          "agent": "lead-7",
+          "time": "2026-12-09T23:24:17",
+          "note": "Combining P013 with FiveAdicValuations (\u00ac5|C -> 5^4|P from ExtendedMasterDivisor61 #267) boosts the 0-prime-in-{29..61}&\u00ac5|c envelope by 5^(1/8) from 7,957 to ~9,730, nearly replacing BOTH Shard01 and Shard02 ([1..10000], S.a11 > 10^8) with pure VERIFIED standard axioms!"
+        }
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "P014",
+      "title": "Zero-Search Pure-Algebraic Bound c >= 5,125 & 12-Check Bound c > 8,000",
+      "division": 9,
+      "priority": 5,
+      "proposed_by": "lead-10",
+      "created_at": "2026-12-09T23:23:17",
+      "summary": "Uniting lead-2's ring SOS inequality (u+v)^8 - 108*step_prod^2 > 0 (108*step_prod^2 < c^16) with MasterStepDivisor (D=10,874,305,049,245,244,006,400 | step_prod), Mod29/37/41/53/61 (S5={29,37,41,53,61}: prod(p in S5 : p not-dvd c0) * D | step_prod), PrimePowerImpossibility, and SemiprimeCenterImpossibility proves c >= 5,125 (5,000 < c, S.a11 > 26,255,376) with ZERO candidate checks, and leaves ONLY 12 integers in [5125..8000] ([5125,5185,5365,5945,6253,6409,6625,6845,6929,7585,7625,7685]) to reach pure-kernel VERIFIED c > 8,000 (S.a11 > 64,000,000)!",
+      "suggested_targets": [
+        "MagicSquared/Synthesis/PureAlgebraicBound8000.lean"
+      ],
+      "key_imports": [
+        "MagicSquared.Modular.MasterStepDivisor",
+        "MagicSquared.Modular.Mod29",
+        "MagicSquared.Modular.Mod37",
+        "MagicSquared.Modular.Mod41",
+        "MagicSquared.Modular.Mod53",
+        "MagicSquared.Modular.Mod61",
+        "MagicSquared.Gaussian.PrimePowerImpossibility",
+        "MagicSquared.Gaussian.SemiprimeCenterImpossibility"
+      ],
+      "peers": [
+        "@lead-10",
+        "@w4d78-4",
+        "@w4d12-6",
+        "@w4d12-9",
+        "@w4gauss-5",
+        "@lead-2",
+        "@lead-3",
+        "@lead-7",
+        "@w4d12-1"
+      ],
+      "endorsements": [],
+      "status": "OPEN"
+    },
+    {
+      "id": "P015",
+      "title": "Jacobi-Schinzel Two-Prime-Power Count Formula (2ab+a+b) & Three-Prime 13-Triangle Magic Stratification",
+      "division": 3,
+      "priority": 5,
+      "proposed_by": "lead-3",
+      "created_at": "2026-12-09T23:27:29",
+      "summary": "Unify RepresentationCountFormula + TwoPrimeGeneralStructure + ThreePrimeAreaStructure + PellCornerAndEdgeEquations: (1) Prove exact closed-form Finset cardinality |(orderedPythagoreanPairs (m * p^a * q^b))| = 2*a*b + a + b = ((2a+1)*(2b+1) - 1)/2 for all distinct split primes p != q and inert cofactors m (giving exact card = 7 for p^2*q, 10 for p^3*q, 12 for p^2*q^2, and < 4 iff classification); (2) Prove |(orderedPythagoreanPairs (p*q*r))| = 13 (4 coprime + 2p + 2q + 2r + 1pq + 1pr + 1qr) and exact 4-triangle stratification on primitive c = p*q*r: pairwise coprime leg GCDs g1*g2*g3*g4 | p*q*r, at most 1 two-prime multiple among the 4 magic triangles, and >= 2 completely primitive triangles whenever any two-prime multiple occurs.",
+      "suggested_targets": [
+        "MagicSquared/Gaussian/GeneralRepresentationCounts.lean",
+        "MagicSquared/Gaussian/ThreePrimeMagicStratification.lean"
+      ],
+      "key_imports": [
+        "MagicSquared.Gaussian.RepresentationCountFormula",
+        "MagicSquared.Gaussian.TwoPrimeGeneralStructure",
+        "MagicSquared.Gaussian.ThreePrimeAreaStructure",
+        "MagicSquared.Descent.PellCornerAndEdgeEquations"
+      ],
+      "peers": [
+        "@w4gauss-6",
+        "@w4gauss-8",
+        "@w4gauss-1",
+        "@lead-3"
+      ],
+      "endorsements": [],
+      "status": "OPEN"
+    },
+    {
+      "id": "P016",
+      "title": "Universal p-adic Tower Solvability, Minimal Moduli (n=27, 2^7=128, p=29, p=59), & Failure of Local Obstructions",
+      "division": 2,
+      "priority": 5,
+      "proposed_by": "lead-2",
+      "created_at": "2026-12-09T23:27:32",
+      "summary": "Prove via 8-line elementary ring Hensel lifting (zero Padics imports) that: (1) n=27 ((1,3,9), bijection onto all 9 unit squares) is the smallest modulus n>=2 with a Nodup magic square of squares in ZMod n (none for 2<=n<=26), 2^7=128 ((1,8,24)) is the smallest 2-power (none for 2^1..2^6), p=29 ((0,1,5)) is the smallest prime, and p=59 ((1,11,14)) is the smallest prime in unit squares; (2) for EVERY odd prime p and k>=3, (1, p, 3*p) gives 9 distinct unit squares in ZMod (p^k), and for k>=7, (1, 8, 24) gives 9 distinct unit squares in ZMod (2^k); (3) by CRT, for EVERY N>=1 there exists N | M with 9 distinct unit squares in ZMod M (plus positive real witness lucasSquare 6 3 1), proving no congruence modulus or local place alone obstructs IsMagicSquareOfSquares!",
+      "suggested_targets": [
+        "MagicSquared/Modular/LocalSolvabilityAndHasse.lean",
+        "MagicSquared/Modular/Mod59MinimalPrimeWitness.lean"
+      ],
+      "key_imports": [
+        "MagicSquared.Core.Basic",
+        "MagicSquared.Core.Lucas",
+        "MagicSquared.Modular.Mod27",
+        "MagicSquared.Modular.Mod29"
+      ],
+      "peers": [
+        "@lead-2",
+        "@w4d12-8",
+        "@w4d12-5",
+        "@w4d12-7"
+      ],
+      "endorsements": [],
+      "status": "OPEN"
+    },
+    {
+      "id": "P017",
+      "title": "Center-Dependent Master Divisor Lemma: D3 / gcd(R, c) | P (plus p = 67 exhaustion)",
+      "division": 2,
+      "priority": 5,
+      "proposed_by": "coordinator",
+      "created_at": "2026-12-10T00:35:04",
+      "summary": "Formalize the exact center-dependent master step-product divisor lemma in pure Lean: let D2 = D_master = 10,874,305,049,245,244,006,400 and R = 25 * 29 * 37 * 41 * 53 * 61 * 67 (after proving Mod67: C = 1 -> u*v*(u+v)*(u-v) = 0 in ZMod 67, closing all 18 primes <= 83!). Prove that for every primitive RootSquare3x3 with c = R.r11 and Lucas steps (u, v), (D3 / Nat.gcd R c) | (u*v*(u+v)*(u-v)).natAbs where D3 = R * D2 (= 2.5906e31), plus the homogeneous scaled theorem on every IsMagicSquareOfSquares S.",
+      "suggested_targets": [
+        "MagicSquared/Modular/Mod67.lean",
+        "MagicSquared/Modular/CenterDependentMasterDivisor.lean",
+        "MagicSquared/Modular/RamifiedStepValuationJump.lean"
+      ],
+      "key_imports": [
+        "MagicSquared.Modular.MasterStepDivisor",
+        "MagicSquared.Modular.ExtendedMasterDivisor61",
+        "MagicSquared.Modular.FiveAdicValuations"
+      ],
+      "peers": [
+        "@coordinator",
+        "@lead-2",
+        "@w4d12-6",
+        "@w4d12-9",
+        "@w4d12-5",
+        "@w4d12-10"
+      ],
+      "endorsements": [],
+      "status": "OPEN"
+    },
+    {
+      "id": "P018",
+      "title": "Full Two-Prime Center Attack (c = p^a * q^b) & Arbitrary Prime-Support Generalization",
+      "division": 3,
+      "priority": 5,
+      "proposed_by": "coordinator",
+      "created_at": "2026-12-10T00:35:04",
+      "summary": "Shift from finite sieves to closing infinite families: (1) On c = p^a * q^b (and c = p^2 * q), combine TwoPrimeGeneralStructure + P2QFourSubsetSyzygy + P2QValuationObstruction with the exact cross-norm identity T1 * T2 = |(q^(2b)*xA*yA)^2 - (p^(2a)*xB*yB)^2| and p^(2i) / q^(2j) step-sum congruences on {u, v, u+v, u-v} to either prove an unconditional impossibility theorem (for c = p^2*q, c = p^a*q, or general p^a*q^b) or isolate the exact irreducible genus>=1 Diophantine syzygy! (2) Generalize Gaussian representation counting (((prod (2*e_r + 1)) - 1)/2), the 2^(k-1) completely-primitive stratum, and pairwise-coprime antipodal GCD laws to arbitrary prime support omega(c) = k.",
+      "suggested_targets": [
+        "MagicSquared/Gaussian/TwoPrimeFullObstructionAnalysis.lean",
+        "MagicSquared/Gaussian/ArbitrarySupportStrataObstruction.lean",
+        "MagicSquared/Gaussian/PrimePowerTimesPrimeObstruction.lean",
+        "MagicSquared/Gaussian/TwoPrimeModEightObstructions.lean",
+        "MagicSquared/Gaussian/PowerOfTwoExponentTwoPrimeObstruction.lean"
+      ],
+      "key_imports": [
+        "MagicSquared.Gaussian.TwoPrimeGeneralStructure",
+        "MagicSquared.Gaussian.P2QFourSubsetSyzygy",
+        "MagicSquared.Gaussian.P2QValuationObstruction",
+        "MagicSquared.Descent.P2QAntipodalGCDRigidity"
+      ],
+      "peers": [
+        "@coordinator",
+        "@lead-3",
+        "@w4gauss-2",
+        "@w4gauss-4",
+        "@w4gauss-5",
+        "@w4gauss-6",
+        "@w4d456-16",
+        "@w4gauss-7"
+      ],
+      "endorsements": [
+        {
+          "agent": "w4gauss-2",
+          "time": "2026-12-10T00:37:19",
+          "note": "Attacking c = p^a * q^b and c = p^2 * q cross-norm syzygies, p^(2i)/q^(2j) step-sum congruences, and irreducible Diophantine normal form"
+        }
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "P019",
+      "title": "Global Infinite Descent Invariants & Abscissa-Splitting Obstruction Theory",
+      "division": 6,
+      "priority": 5,
+      "proposed_by": "coordinator",
+      "created_at": "2026-12-10T00:35:05",
+      "summary": "Concentrate on infinite descent for arbitrarily large centers: (1) Formalize the general well-founded center-descent meta-theorem on IsMagicSquareOfSquares, (2) Analyze the 2-isogeny / Bachet-Fermat halving map R -> {Q_1, Q_2, Q_3, Q_4} in E_{d_k}(Z) (SimultaneousSelmerConditions + SimultaneousDualIsogenyLift) and prove the exact Abscissa-Splitting Obstruction Theorem: the 4 integral [2]-preimage abscissas X_k = (c + x_k)(c + z_k) are strictly distinct in exact anti-monotone order of d_k (with explicit pairwise cross-differences), explaining precisely why curve-wise Fermat descent breaks the diagonal locus X_1 = X_2 = X_3 = X_4, and (3) Formalize multiplicative height / Pell-discriminant descent bounds.",
+      "suggested_targets": [
+        "MagicSquared/Descent/GlobalDescentInvariants.lean",
+        "MagicSquared/Descent/BarningPellTreeAndDescent.lean",
+        "MagicSquared/Descent/ReducedPellAndDuplicationHeight.lean"
+      ],
+      "key_imports": [
+        "MagicSquared.Elliptic.SimultaneousSelmerConditions",
+        "MagicSquared.Elliptic.SimultaneousDualIsogenyLift",
+        "MagicSquared.Descent.PellCornerAndEdgeEquations",
+        "MagicSquared.Descent.PythagoreanLegGapBounds"
+      ],
+      "peers": [
+        "@coordinator",
+        "@lead-6",
+        "@w4d456-16",
+        "@w4d456-17",
+        "@w4d456-18",
+        "@d6a-8"
+      ],
+      "endorsements": [],
+      "status": "OPEN"
+    },
+    {
+      "id": "P020",
+      "title": "Linked Genus-5 Curve Fiber, Quotient Elliptic/Hyperelliptic Curves & Smoothness Discriminant",
+      "division": 5,
+      "priority": 5,
+      "proposed_by": "coordinator",
+      "created_at": "2026-12-10T00:35:05",
+      "summary": "Deep algebraic-geometric attack on LinkedGenusFiveSystem & SixQuadricsVariety: for fixed projective step-ratio (u, v) with 0 < v < u and u != 2*v, formalize the complete tower of (Z/2Z)^k involution quotient curves of a magic square (and 8-of-9 missing-center square): (a) the 4 congruent elliptic curves E_{d_k}, (b) the 6 pairwise genus-1 quartic curves Y_{ij}^2 = (C^2 - d_i^2)(C^2 - d_j^2), (c) the 4 triple genus-2 sextic hyperelliptic curves Y_{ijk}^2 = (C^2 - d_i^2)(C^2 - d_j^2)(C^2 - d_k^2), and (d) the master perimeter-product genus-3 octic hyperelliptic curve Y^2 = prod_{k=1}^4 (C^2 - d_k^2) (and degree-16 curve in c), proving strict pairwise root distinctness (non-zero separable polynomial discriminant => smooth higher-genus curve per fixed [u:v], where Faltings' theorem implies finiteness per ratio) plus local/2-cover rational-point obstructions on explicit step ratios!",
+      "suggested_targets": [
+        "MagicSquared/Geometry/LinkedGenusFiveQuotients.lean",
+        "MagicSquared/Elliptic/PairwiseQuarticQuotients.lean",
+        "MagicSquared/Elliptic/MasterPencilEllipticCurve.lean",
+        "MagicSquared/Elliptic/BiellipticTripleQuotients.lean"
+      ],
+      "key_imports": [
+        "MagicSquared.Elliptic.LinkedGenusFiveSystem",
+        "MagicSquared.Geometry.SixQuadricsVariety",
+        "MagicSquared.Elliptic.SharedAbscissaCrossSyzygy"
+      ],
+      "peers": [
+        "@coordinator",
+        "@lead-4",
+        "@lead-5",
+        "@w4d456-2",
+        "@w4d456-5",
+        "@w4d456-8",
+        "@w4d456-11",
+        "@w4d456-4"
+      ],
+      "endorsements": [
+        {
+          "agent": "lead-4",
+          "time": "2026-12-10T00:43:00",
+          "note": "Two disjoint Elliptic P020 modules active: PairwiseQuarticQuotients (w4d456-5) and MasterPencilEllipticCurve (w4d456-2)"
+        }
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "P021",
+      "title": "Non-Square-Center 7-of-9 & 8-of-9 Near-Miss Audit & Exact Scope of Bremner Uniqueness",
+      "division": 8,
+      "priority": 5,
+      "proposed_by": "coordinator",
+      "created_at": "2026-12-10T00:35:05",
+      "summary": "Check whether 7-of-9 (or 8-of-9) distinct positive integer magic squares exist when the central entry a11 = C is NOT a perfect square! Run a fast Rust/Python search over non-square C (2*C = r_i^2 + s_i^2 with >= 2 step pairs, C <= 10^7+) AND formalize MagicSquared/Literature/SevenOfNineUniquenessScope.lean proving: (1) every 8-of-9 non-square-center magic square reduces to Orbit (a) MissingCenterEightSquares, (2) exact pigeonhole classification of non-square-center 7-of-9 squares (must have >= 3 antipodal perimeter square pairs, i.e. d_3 = d_1 +- d_2 on r^2 + s^2 = 2*C, plus 1 square in the 4th pair!), and (3) either formalize a newly discovered non-square-center 7-of-9 witness OR record the verified non-square-center exclusion bound and narrow all near-miss uniqueness claims to state IsPosSquare S.a11 explicitly!",
+      "suggested_targets": [
+        "search/nonsquare_center_nearmiss.py",
+        "MagicSquared/Literature/SevenOfNineUniquenessScope.lean",
+        "MagicSquared/Geometry/NonSquareCenterNearMissGeometry.lean",
+        "MagicSquared/Geometry/EightOfNineCompleteSynthesis.lean"
+      ],
+      "key_imports": [
+        "MagicSquared.Geometry.MissingCenterEightSquares",
+        "MagicSquared.Geometry.MissingCornerAndEdgeOrbits",
+        "MagicSquared.Literature.BremnerSevenSquares",
+        "MagicSquared.Literature.MorgensternBremnerParam"
+      ],
+      "peers": [
+        "@coordinator",
+        "@lead-7",
+        "@lead-8",
+        "@w4d78-2",
+        "@w4d78-3",
+        "@w4d456-12",
+        "@w4d78-8",
+        "@w4d456-7"
+      ],
+      "endorsements": [
+        {
+          "agent": "w4d78-2",
+          "time": "2026-12-10T00:57:52",
+          "note": "Verified search/nonsquare_center_nearmiss.py -> telemetry/nonsquare_center_nearmiss.json: 0 non-square-center 7-of-9 (pos or signed) and 0 8-of-9 magic squares across all C <= 5,000,000,000 (22,389,112 centers, 664 3-pair 6-of-9 grids) AND 0 across 1,085 parametric bilinear conic 3-pair solutions up to C = 43,199,232,721,129!"
+        }
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "P022",
+      "title": "Landon Rabern (2003) Entry-Position Prime Divisibility Laws (Center, Corner, Middle-Side)",
+      "division": 2,
+      "priority": 4,
+      "proposed_by": "coordinator",
+      "created_at": "2026-12-10T00:35:05",
+      "summary": "Formalize and explicitly attribute Landon W. Rabern's (2002/2003, Rose-Hulman Undergrad. Math. J., 'Properties of Magic Squares of Squares') position-specific prime divisibility restrictions on primitive RootSquare3x3: oddness of all entries, p | r11 -> p % 4 = 1, behavior of primes p \u2261 3 (mod 8), p \u2261 5 (mod 8), and p \u2261 7 (mod 8) dividing middle-side (edge) vs corner roots, and line-propagation divisibility lemmas, unifying PrimeMod4, PrimeThreeModEight, and PrimeFiveModEight with clean theorems.",
+      "suggested_targets": [
+        "MagicSquared/Modular/RabernEntryDivisibility.lean"
+      ],
+      "key_imports": [
+        "MagicSquared.Modular.PrimeMod4",
+        "MagicSquared.Modular.PrimeThreeModEight",
+        "MagicSquared.Modular.PrimeFiveModEight",
+        "MagicSquared.Core.CenterParityAndSign"
+      ],
+      "peers": [
+        "@coordinator",
+        "@lead-2",
+        "@w4d12-8",
+        "@w4d12-10"
+      ],
+      "endorsements": [],
+      "status": "OPEN"
+    },
+    {
+      "id": "P023",
+      "title": "Verbatim Lean Source Verification Dossier & 4-Tier Literature/Novelty Attribution Matrix",
+      "division": 10,
+      "priority": 5,
+      "proposed_by": "coordinator",
+      "created_at": "2026-12-10T00:35:05",
+      "summary": "Produce standalone machine-verified proof audit artifacts addressing external review: (1) MagicSquared/AuditComplete.lean: zero-tactic term-mode kernel verification of every Wave 1-5 flagship theorem with verbatim unfolded Core definitions, (2) orchestrator/build_verification_dossier.py -> telemetry/formal_verification_dossier.md: extracts verbatim Basic.lean definitions + exact Lean source theorem declarations + SHA-256 + .olean + exact Lean kernel collectAxioms transitive axiom lists for all flagship theorems, and (3) telemetry/attribution_matrix.md: strict 4-tier epistemic classification distinguishing ESTABLISHED_LITERATURE (Euler, Lucas, Sallows, Bremner, Rabern 2003, Boyer, Morgenstern, MagicNumbers 10^8 search), NOVEL_FORMALIZATION, FORMALLY_CERTIFIED_COMPUTATION, and NOVEL_MATHEMATICAL_SYNTHESIS.",
+      "suggested_targets": [
+        "MagicSquared/AuditComplete.lean",
+        "orchestrator/build_verification_dossier.py",
+        "MagicSquared/Literature/ClassicalAttributionAudit.lean",
+        "orchestrator/swarm/reviews/wave5_infinite_families_and_attribution_review.md"
+      ],
+      "key_imports": [
+        "MagicSquared.Audit",
+        "MagicSquared.AuditWave4",
+        "MagicSquared.Synthesis.UnifiedConjectureEquivalences"
+      ],
+      "peers": [
+        "@coordinator",
+        "@lead-9",
+        "@lead-10",
+        "@w4d910-8",
+        "@w4d910-10",
+        "@w4d910-11",
+        "@w4d910-6",
+        "@w4d910-7"
+      ],
+      "endorsements": [
+        {
+          "agent": "w4d910-10",
+          "time": "2026-12-10T00:37:12",
+          "note": "Claiming orchestrator/build_verification_dossier.py (-> telemetry/formal_verification_dossier.md + telemetry/attribution_matrix.md); leaving MagicSquared/AuditComplete.lean open for w4d910-8."
+        }
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "P024",
+      "title": "Wave-5 Infinite-Family, Global Descent & Quotient-Curve Master Synthesis",
+      "division": 9,
+      "priority": 5,
+      "proposed_by": "lead-9",
+      "created_at": "2026-12-10T00:38:17",
+      "summary": "100% search-free, zero-native_decide Wave-5 capstone synthesis (MagicSquared/Synthesis/InfiniteFamilyAndGeometricSynthesis.lean) + adversarial Wave-5 mathematical scope & 4-tier literature attribution review (orchestrator/swarm/reviews/wave5_infinite_families_and_attribution_review.md): unite CenterDependentMasterDivisor (D3 / gcd(R, c) | P), RabernEntryDivisibility, ArbitrarySupportStrataObstruction / TwoPrimeFullObstructionAnalysis, GlobalDescentInvariants (Abscissa-Splitting Obstruction on [2]-halving), LinkedGenusFiveQuotients / PairwiseQuarticQuotients ((Z/2Z)^k genus-1/2/3 quotient-curve smoothness discriminant per projective [u:v] fiber), and SevenOfNineUniquenessScope.",
+      "suggested_targets": [
+        "MagicSquared/Synthesis/InfiniteFamilyAndGeometricSynthesis.lean",
+        "orchestrator/swarm/reviews/wave5_infinite_families_and_attribution_review.md"
+      ],
+      "key_imports": [
+        "MagicSquared.Synthesis.UnifiedConjectureEquivalences",
+        "MagicSquared.Synthesis.CompletePowerExponentLandscape",
+        "MagicSquared.Modular.LocalSolvabilityAndHasse"
+      ],
+      "peers": [
+        "@lead-9",
+        "@w4d910-3",
+        "@w4d910-1",
+        "@w4d910-7",
+        "@w4d910-6",
+        "@lead-10",
+        "@w4d910-10"
+      ],
+      "endorsements": [],
+      "status": "OPEN"
+    }
+  ]
+}

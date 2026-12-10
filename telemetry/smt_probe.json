@@ -1,0 +1,1051 @@
+{
+  "status": "VERIFIED",
+  "hits_8of9_total": 0,
+  "orbit_a_max_C_checked": 1000000000,
+  "orbit_a_min_admissible_C": 3864169,
+  "orbit_bc_max_c_checked": 1500000,
+  "script": "search/smt_probe.py",
+  "z3_available": false,
+  "solver_backend": "python_modular_crt_and_gaussian_sieve",
+  "summary": "0 witnesses for 8-of-9 magic squares of distinct positive squares across all 3 D4 orbits: (a) missing center C <= 1,000,000,000 (sharp local+divisor lower bound C >= 3,864,169 = 37*181*577; 12 QR-obstruction primes and v_p(C)!=1 for p in {5,13,17}), (b) missing corner & (c) missing edge (both a21>0 and a21 in Z) verified in Python for c <= 1,500,000 (C <= 2,250,000,000,000) and consistent with Rust sieve c <= 500,000,000; universal primitive laws C == 1 (mod 24), 24 | u,v, and 49,766,400 = 2^13*3^5*5^2 | u*v*(u+v)*(u-v) hold in all 3 orbits.",
+  "runtime": {
+    "nice_level": 10,
+    "threads_used": 1,
+    "modular_seconds": 0.1541,
+    "direct_unfiltered_seconds": 0.6393,
+    "orbit_a_sieve_seconds": 2.0554,
+    "orbit_bc_sieve_seconds": 1.1783,
+    "total_seconds": 4.0755
+  },
+  "environment": {
+    "python_version": "3.14.10",
+    "z3_python_module": false,
+    "z3_module_version": null,
+    "z3_binary_path": null,
+    "z3_binary_version": null,
+    "smt_small_bound_checked": false,
+    "active_backend": "python_modular_crt_and_gaussian_sieve"
+  },
+  "modular_obstructions": {
+    "elapsed_seconds": 0.1541,
+    "max_odd_prime_analyzed": 499,
+    "universal_primitive_laws_all_3_orbits": {
+      "center_mod_24": 1,
+      "step_u_divisible_by": 24,
+      "step_v_divisible_by": 24,
+      "min_v2_step_product": 13,
+      "min_v3_step_product": 5,
+      "min_v5_step_product": 2,
+      "inert_3mod4_primes_excluded_from_primitive_center": true,
+      "even_center_excluded_from_primitive": true
+    },
+    "universal_step_product_divisors": {
+      "9of9": 1553472149892177715200,
+      "orbit_a_center": 11472613305753600,
+      "orbit_b_corner": 946507161600,
+      "orbit_c_edge": 493322372147404800
+    },
+    "step_product_forced_odd_primes": {
+      "9of9": [
+        3,
+        5,
+        7,
+        11,
+        13,
+        17,
+        19,
+        23,
+        31,
+        43,
+        47,
+        67
+      ],
+      "orbit_a_center": [
+        3,
+        5,
+        7,
+        11,
+        13,
+        17,
+        19,
+        23,
+        31
+      ],
+      "orbit_b_corner": [
+        3,
+        5,
+        7,
+        11,
+        13,
+        19
+      ],
+      "orbit_c_edge": [
+        3,
+        5,
+        7,
+        11,
+        13,
+        17,
+        19,
+        23,
+        31,
+        43
+      ]
+    },
+    "orbit_a_non_square_center_obstructions": {
+      "qnr_forbidden_primes_lt_500": [
+        3,
+        5,
+        7,
+        11,
+        13,
+        17,
+        19,
+        23,
+        29,
+        31,
+        41,
+        79
+      ],
+      "first_qnr_allowed_primes": [
+        {
+          "p": 37,
+          "mod4": 1,
+          "qnr_center_solutions": 144
+        },
+        {
+          "p": 43,
+          "mod4": 3,
+          "qnr_center_solutions": 168
+        },
+        {
+          "p": 47,
+          "mod4": 3,
+          "qnr_center_solutions": 368
+        },
+        {
+          "p": 53,
+          "mod4": 1,
+          "qnr_center_solutions": 416
+        },
+        {
+          "p": 59,
+          "mod4": 3,
+          "qnr_center_solutions": 232
+        },
+        {
+          "p": 61,
+          "mod4": 1,
+          "qnr_center_solutions": 480
+        }
+      ],
+      "v_p_eq_1_unconditionally_forbidden_primes_le_43": [
+        2,
+        3,
+        5,
+        7,
+        11,
+        13,
+        17,
+        19,
+        23,
+        31,
+        43
+      ],
+      "v_p_eq_1_forbidden_split_primes_lt_500": [
+        5,
+        13,
+        17
+      ],
+      "first_split_prime_allowing_v_p_eq_1": 29,
+      "min_divisor_count_for_4_antipodal_pairs": 8
+    },
+    "prime_power_details": {
+      "2^7": {
+        "modulus": 128,
+        "by_mode": {
+          "9of9": {
+            "min_v2_u": 3,
+            "min_v2_v": 3,
+            "min_v2_step_product": 13,
+            "admissible_C_mod_8": [
+              1
+            ]
+          },
+          "orbit_a_center": {
+            "min_v2_u": 3,
+            "min_v2_v": 3,
+            "min_v2_step_product": 13,
+            "admissible_C_mod_8": [
+              1
+            ]
+          },
+          "orbit_b_corner": {
+            "min_v2_u": 3,
+            "min_v2_v": 3,
+            "min_v2_step_product": 13,
+            "admissible_C_mod_8": [
+              1
+            ]
+          },
+          "orbit_c_edge": {
+            "min_v2_u": 3,
+            "min_v2_v": 3,
+            "min_v2_step_product": 13,
+            "admissible_C_mod_8": [
+              1
+            ]
+          }
+        }
+      },
+      "3^4": {
+        "modulus": 81,
+        "by_mode": {
+          "9of9": {
+            "min_v3_u": 1,
+            "min_v3_v": 1,
+            "min_v3_step_product": 5,
+            "admissible_C_mod_9": [
+              1,
+              4,
+              7
+            ]
+          },
+          "orbit_a_center": {
+            "min_v3_u": 1,
+            "min_v3_v": 1,
+            "min_v3_step_product": 5,
+            "admissible_C_mod_9": [
+              1,
+              4,
+              7
+            ]
+          },
+          "orbit_b_corner": {
+            "min_v3_u": 1,
+            "min_v3_v": 1,
+            "min_v3_step_product": 5,
+            "admissible_C_mod_9": [
+              1,
+              4,
+              7
+            ]
+          },
+          "orbit_c_edge": {
+            "min_v3_u": 1,
+            "min_v3_v": 1,
+            "min_v3_step_product": 5,
+            "admissible_C_mod_9": [
+              1,
+              4,
+              7
+            ]
+          }
+        }
+      },
+      "5^2": {
+        "modulus": 25,
+        "by_mode": {
+          "9of9": {
+            "min_v5_u": 0,
+            "min_v5_v": 0,
+            "min_v5_step_product": 2,
+            "admissible_C_mod_25": [
+              0,
+              1,
+              4,
+              6,
+              9,
+              11,
+              14,
+              16,
+              19,
+              21,
+              24
+            ]
+          },
+          "orbit_a_center": {
+            "min_v5_u": 0,
+            "min_v5_v": 0,
+            "min_v5_step_product": 2,
+            "admissible_C_mod_25": [
+              0,
+              1,
+              4,
+              6,
+              9,
+              11,
+              14,
+              16,
+              19,
+              21,
+              24
+            ]
+          },
+          "orbit_b_corner": {
+            "min_v5_u": 0,
+            "min_v5_v": 0,
+            "min_v5_step_product": 2,
+            "admissible_C_mod_25": [
+              0,
+              1,
+              4,
+              6,
+              9,
+              11,
+              14,
+              16,
+              19,
+              21,
+              24
+            ]
+          },
+          "orbit_c_edge": {
+            "min_v5_u": 0,
+            "min_v5_v": 0,
+            "min_v5_step_product": 2,
+            "admissible_C_mod_25": [
+              0,
+              1,
+              4,
+              6,
+              9,
+              11,
+              14,
+              16,
+              19,
+              21,
+              24
+            ]
+          }
+        }
+      }
+    },
+    "small_prime_comparison_table": [
+      {
+        "p": 3,
+        "mod4": 3,
+        "primitive_solutions": {
+          "9of9": 1,
+          "orbit_a_center": 1,
+          "orbit_b_corner": 1,
+          "orbit_c_edge": 1
+        },
+        "step_prod_nonzero_solutions": {
+          "9of9": 0,
+          "orbit_a_center": 0,
+          "orbit_b_corner": 0,
+          "orbit_c_edge": 0
+        },
+        "orbit_a_qnr_center_solutions": 0
+      },
+      {
+        "p": 5,
+        "mod4": 1,
+        "primitive_solutions": {
+          "9of9": 6,
+          "orbit_a_center": 6,
+          "orbit_b_corner": 6,
+          "orbit_c_edge": 6
+        },
+        "step_prod_nonzero_solutions": {
+          "9of9": 0,
+          "orbit_a_center": 0,
+          "orbit_b_corner": 0,
+          "orbit_c_edge": 0
+        },
+        "orbit_a_qnr_center_solutions": 0
+      },
+      {
+        "p": 7,
+        "mod4": 3,
+        "primitive_solutions": {
+          "9of9": 15,
+          "orbit_a_center": 15,
+          "orbit_b_corner": 15,
+          "orbit_c_edge": 15
+        },
+        "step_prod_nonzero_solutions": {
+          "9of9": 0,
+          "orbit_a_center": 0,
+          "orbit_b_corner": 0,
+          "orbit_c_edge": 0
+        },
+        "orbit_a_qnr_center_solutions": 0
+      },
+      {
+        "p": 11,
+        "mod4": 3,
+        "primitive_solutions": {
+          "9of9": 25,
+          "orbit_a_center": 25,
+          "orbit_b_corner": 25,
+          "orbit_c_edge": 25
+        },
+        "step_prod_nonzero_solutions": {
+          "9of9": 0,
+          "orbit_a_center": 0,
+          "orbit_b_corner": 0,
+          "orbit_c_edge": 0
+        },
+        "orbit_a_qnr_center_solutions": 0
+      },
+      {
+        "p": 13,
+        "mod4": 1,
+        "primitive_solutions": {
+          "9of9": 42,
+          "orbit_a_center": 42,
+          "orbit_b_corner": 42,
+          "orbit_c_edge": 48
+        },
+        "step_prod_nonzero_solutions": {
+          "9of9": 0,
+          "orbit_a_center": 0,
+          "orbit_b_corner": 0,
+          "orbit_c_edge": 0
+        },
+        "orbit_a_qnr_center_solutions": 0
+      },
+      {
+        "p": 17,
+        "mod4": 1,
+        "primitive_solutions": {
+          "9of9": 104,
+          "orbit_a_center": 104,
+          "orbit_b_corner": 120,
+          "orbit_c_edge": 112
+        },
+        "step_prod_nonzero_solutions": {
+          "9of9": 0,
+          "orbit_a_center": 0,
+          "orbit_b_corner": 16,
+          "orbit_c_edge": 0
+        },
+        "orbit_a_qnr_center_solutions": 0
+      },
+      {
+        "p": 19,
+        "mod4": 3,
+        "primitive_solutions": {
+          "9of9": 81,
+          "orbit_a_center": 81,
+          "orbit_b_corner": 81,
+          "orbit_c_edge": 99
+        },
+        "step_prod_nonzero_solutions": {
+          "9of9": 0,
+          "orbit_a_center": 0,
+          "orbit_b_corner": 0,
+          "orbit_c_edge": 0
+        },
+        "orbit_a_qnr_center_solutions": 0
+      },
+      {
+        "p": 23,
+        "mod4": 3,
+        "primitive_solutions": {
+          "9of9": 187,
+          "orbit_a_center": 187,
+          "orbit_b_corner": 209,
+          "orbit_c_edge": 209
+        },
+        "step_prod_nonzero_solutions": {
+          "9of9": 0,
+          "orbit_a_center": 0,
+          "orbit_b_corner": 22,
+          "orbit_c_edge": 0
+        },
+        "orbit_a_qnr_center_solutions": 0
+      },
+      {
+        "p": 29,
+        "mod4": 1,
+        "primitive_solutions": {
+          "9of9": 266,
+          "orbit_a_center": 266,
+          "orbit_b_corner": 266,
+          "orbit_c_edge": 294
+        },
+        "step_prod_nonzero_solutions": {
+          "9of9": 56,
+          "orbit_a_center": 56,
+          "orbit_b_corner": 56,
+          "orbit_c_edge": 56
+        },
+        "orbit_a_qnr_center_solutions": 0
+      },
+      {
+        "p": 31,
+        "mod4": 3,
+        "primitive_solutions": {
+          "9of9": 255,
+          "orbit_a_center": 255,
+          "orbit_b_corner": 345,
+          "orbit_c_edge": 285
+        },
+        "step_prod_nonzero_solutions": {
+          "9of9": 0,
+          "orbit_a_center": 0,
+          "orbit_b_corner": 90,
+          "orbit_c_edge": 0
+        },
+        "orbit_a_qnr_center_solutions": 0
+      },
+      {
+        "p": 37,
+        "mod4": 1,
+        "primitive_solutions": {
+          "9of9": 414,
+          "orbit_a_center": 558,
+          "orbit_b_corner": 414,
+          "orbit_c_edge": 540
+        },
+        "step_prod_nonzero_solutions": {
+          "9of9": 72,
+          "orbit_a_center": 216,
+          "orbit_b_corner": 72,
+          "orbit_c_edge": 144
+        },
+        "orbit_a_qnr_center_solutions": 144
+      },
+      {
+        "p": 41,
+        "mod4": 1,
+        "primitive_solutions": {
+          "9of9": 620,
+          "orbit_a_center": 620,
+          "orbit_b_corner": 780,
+          "orbit_c_edge": 680
+        },
+        "step_prod_nonzero_solutions": {
+          "9of9": 40,
+          "orbit_a_center": 40,
+          "orbit_b_corner": 200,
+          "orbit_c_edge": 40
+        },
+        "orbit_a_qnr_center_solutions": 0
+      },
+      {
+        "p": 43,
+        "mod4": 3,
+        "primitive_solutions": {
+          "9of9": 525,
+          "orbit_a_center": 693,
+          "orbit_b_corner": 693,
+          "orbit_c_edge": 567
+        },
+        "step_prod_nonzero_solutions": {
+          "9of9": 0,
+          "orbit_a_center": 168,
+          "orbit_b_corner": 168,
+          "orbit_c_edge": 0
+        },
+        "orbit_a_qnr_center_solutions": 168
+      },
+      {
+        "p": 47,
+        "mod4": 3,
+        "primitive_solutions": {
+          "9of9": 667,
+          "orbit_a_center": 1035,
+          "orbit_b_corner": 943,
+          "orbit_c_edge": 805
+        },
+        "step_prod_nonzero_solutions": {
+          "9of9": 0,
+          "orbit_a_center": 368,
+          "orbit_b_corner": 276,
+          "orbit_c_edge": 46
+        },
+        "orbit_a_qnr_center_solutions": 368
+      },
+      {
+        "p": 79,
+        "mod4": 3,
+        "primitive_solutions": {
+          "9of9": 2535,
+          "orbit_a_center": 2535,
+          "orbit_b_corner": 3393,
+          "orbit_c_edge": 3549
+        },
+        "step_prod_nonzero_solutions": {
+          "9of9": 624,
+          "orbit_a_center": 624,
+          "orbit_b_corner": 1482,
+          "orbit_c_edge": 1404
+        },
+        "orbit_a_qnr_center_solutions": 0
+      }
+    ]
+  },
+  "orbit_a_missing_center": {
+    "orbit": "a_missing_center",
+    "description": "a11 = C non-square, all 8 perimeter entries distinct positive squares, M = 3*C",
+    "max_C_checked": 1000000000,
+    "max_magic_sum_checked": 3000000000,
+    "primes_1mod4_sieved": 269759,
+    "valid_valuation_d8_candidates": 5648088,
+    "locally_admissible_survivors": 811,
+    "local_filtering_reduction_factor": 6964.4,
+    "min_locally_admissible_C": 3864169,
+    "min_locally_admissible_magic_sum": 11592507,
+    "total_representations_evaluated": 4120,
+    "total_4_subsets_checked": 47101,
+    "survivor_additive_triples": 0,
+    "hits_8of9_count": 0,
+    "hits_8of9": [],
+    "first_10_locally_admissible_centers": [
+      {
+        "C": 3864169,
+        "magic_sum": 11592507,
+        "factors": [
+          [
+            37,
+            1
+          ],
+          [
+            181,
+            1
+          ],
+          [
+            577,
+            1
+          ]
+        ],
+        "representations_count": 4,
+        "steps_2pq": [
+          3355800,
+          3627000,
+          3681840,
+          3825360
+        ]
+      },
+      {
+        "C": 12629761,
+        "magic_sum": 37889283,
+        "factors": [
+          [
+            29,
+            1
+          ],
+          [
+            397,
+            1
+          ],
+          [
+            1097,
+            1
+          ]
+        ],
+        "representations_count": 4,
+        "steps_2pq": [
+          4501560,
+          8705400,
+          9563760,
+          11566800
+        ]
+      },
+      {
+        "C": 15636625,
+        "magic_sum": 46909875,
+        "factors": [
+          [
+            5,
+            3
+          ],
+          [
+            125093,
+            1
+          ]
+        ],
+        "representations_count": 4,
+        "steps_2pq": [
+          3644256,
+          7278744,
+          11247600,
+          13577400
+        ]
+      },
+      {
+        "C": 21671329,
+        "magic_sum": 65013987,
+        "factors": [
+          [
+            41,
+            1
+          ],
+          [
+            53,
+            1
+          ],
+          [
+            9973,
+            1
+          ]
+        ],
+        "representations_count": 4,
+        "steps_2pq": [
+          446880,
+          8876400,
+          13814520,
+          19635000
+        ]
+      },
+      {
+        "C": 22909825,
+        "magic_sum": 68729475,
+        "factors": [
+          [
+            5,
+            2
+          ],
+          [
+            137,
+            1
+          ],
+          [
+            6689,
+            1
+          ]
+        ],
+        "representations_count": 6,
+        "steps_2pq": [
+          3891504,
+          6304200,
+          15418656,
+          19379184,
+          20584200,
+          22909536
+        ]
+      },
+      {
+        "C": 26748121,
+        "magic_sum": 80244363,
+        "factors": [
+          [
+            29,
+            1
+          ],
+          [
+            569,
+            1
+          ],
+          [
+            1621,
+            1
+          ]
+        ],
+        "representations_count": 4,
+        "steps_2pq": [
+          2943480,
+          17754120,
+          20848080,
+          26410560
+        ]
+      },
+      {
+        "C": 27904969,
+        "magic_sum": 83714907,
+        "factors": [
+          [
+            41,
+            1
+          ],
+          [
+            821,
+            1
+          ],
+          [
+            829,
+            1
+          ]
+        ],
+        "representations_count": 4,
+        "steps_2pq": [
+          1721280,
+          10374000,
+          24035880,
+          27791400
+        ]
+      },
+      {
+        "C": 29009425,
+        "magic_sum": 87028275,
+        "factors": [
+          [
+            5,
+            2
+          ],
+          [
+            29,
+            1
+          ],
+          [
+            40013,
+            1
+          ]
+        ],
+        "representations_count": 6,
+        "steps_2pq": [
+          2743800,
+          6834744,
+          9393384,
+          26955936,
+          28492464,
+          28978800
+        ]
+      },
+      {
+        "C": 29036569,
+        "magic_sum": 87109707,
+        "factors": [
+          [
+            29,
+            1
+          ],
+          [
+            41,
+            1
+          ],
+          [
+            24421,
+            1
+          ]
+        ],
+        "representations_count": 4,
+        "steps_2pq": [
+          14695200,
+          15146040,
+          24005520,
+          24297240
+        ]
+      },
+      {
+        "C": 29683369,
+        "magic_sum": 89050107,
+        "factors": [
+          [
+            89,
+            1
+          ],
+          [
+            197,
+            1
+          ],
+          [
+            1693,
+            1
+          ]
+        ],
+        "representations_count": 4,
+        "steps_2pq": [
+          2047320,
+          10296960,
+          24589320,
+          28274400
+        ]
+      }
+    ],
+    "elapsed_seconds": 2.0554
+  },
+  "orbit_b_missing_corner": {
+    "orbit": "b_missing_corner",
+    "description": "a02 = c^2 - v non-square (forced a02 >= 3 > 0 by 2*a02 = a10 + a21), other 8 entries distinct positive squares, M = 3*c^2",
+    "max_c_python_checked": 1500000,
+    "max_C_python_checked": 2250000000000,
+    "max_magic_sum_python_checked": 6750000000000,
+    "rust_sieve_consistent_bound_c": 500000000,
+    "min_locally_admissible_primitive_c": 65,
+    "min_locally_admissible_C": 4225,
+    "omega_1_ultrametric_impossibility": {
+      "proved_by": "v_p(h_d) = 2*(e - d) pairwise distinct => no h_a +- h_b = 2*h_m for odd prime p",
+      "prime_powers_e_ge_3_verified": 24,
+      "relations_found": 0
+    },
+    "centers_omega_ge_2_checked": 72817,
+    "total_representations_checked": 511802,
+    "total_3_subsets_checked": 23608904,
+    "ap3_3pair_candidates": 0,
+    "diff2_3pair_candidates": 0,
+    "hits_8of9_count": 0,
+    "hits_8of9": [],
+    "elapsed_seconds_shared_with_orbit_c": 1.1783
+  },
+  "orbit_c_missing_edge": {
+    "orbit": "c_missing_edge",
+    "description": "a21 = c^2 - u - v non-square (probed for both a21 > 0 and signed a21 in Z), other 8 entries distinct positive squares, M = 3*c^2",
+    "max_c_python_checked": 1500000,
+    "max_C_python_checked": 2250000000000,
+    "max_magic_sum_python_checked": 6750000000000,
+    "rust_sieve_consistent_bound_c": 500000000,
+    "min_locally_admissible_primitive_c": 65,
+    "min_locally_admissible_C": 4225,
+    "sign_asymmetry_note": "Unlike center (2*a11 = a00 + a22 > 0) and corner (2*a02 = a10 + a21 > 0), minimum edge a21 = c^2 - u - v satisfies -c^2 + 2 <= a21 < c^2; both positive and negative non-square a21 reduce to h_a + h_b = h_s in H(c).",
+    "omega_1_ultrametric_impossibility": {
+      "proved_by": "v_p(h_d) = 2*(e - d) pairwise distinct => no h_a + h_b = h_s",
+      "prime_powers_e_ge_3_verified": 24,
+      "relations_found": 0
+    },
+    "centers_omega_ge_2_checked": 72817,
+    "total_representations_checked": 511802,
+    "total_3_subsets_checked": 23608904,
+    "additive_triple_3pair_candidates": 0,
+    "hits_8of9_positive_a21_count": 0,
+    "hits_8of9_any_signed_a21_count": 0,
+    "hits_8of9": [],
+    "elapsed_seconds_shared_with_orbit_b": 1.1783
+  },
+  "direct_unfiltered_crosscheck": {
+    "max_C_unfiltered": 1000000,
+    "max_square_center_root_c": 1000,
+    "distinct_sum_of_two_squares_C_count": 215594,
+    "elapsed_seconds": 0.6393,
+    "hits_orbit_a_8of9": 0,
+    "hits_orbit_b_8of9": 0,
+    "hits_orbit_c_8of9_pos": 0,
+    "hits_orbit_c_8of9_signed": 0,
+    "hits_centerless_7of9_pos": 0,
+    "hits_centerless_7of9_signed": 0,
+    "non_square_center_3pair_counts": {
+      "additive_triples_h1_plus_h2_eq_h3": 4,
+      "ap3_triples_h1_plus_h3_eq_2h2": 25,
+      "diff2_triples_h3_minus_h1_eq_2h2": 46
+    },
+    "positive_controls_verified": {
+      "bremner_c425_7of9_detected": true,
+      "bremner_c425_witness": {
+        "center_entry_C": 180625,
+        "center_root_c": 425,
+        "u": 138600,
+        "v": 41496,
+        "magic_sum": 541875,
+        "all_9_distinct": true,
+        "positive_squares_count": 7,
+        "distinct_positive_squares_count": 7,
+        "entries": [
+          [
+            42025,
+            360721,
+            139129
+          ],
+          [
+            277729,
+            180625,
+            83521
+          ],
+          [
+            222121,
+            529,
+            319225
+          ]
+        ],
+        "roots": [
+          [
+            205,
+            null,
+            373
+          ],
+          [
+            527,
+            425,
+            289
+          ],
+          [
+            null,
+            23,
+            565
+          ]
+        ]
+      },
+      "minimal_centerless_6of9_perimeter_witness": {
+        "center_entry_C": 1105,
+        "center_root_c": null,
+        "u": 840,
+        "v": 264,
+        "magic_sum": 3315,
+        "all_9_distinct": true,
+        "positive_squares_count": 6,
+        "distinct_positive_squares_count": 6,
+        "entries": [
+          [
+            265,
+            2209,
+            841
+          ],
+          [
+            1681,
+            1105,
+            529
+          ],
+          [
+            1369,
+            1,
+            1945
+          ]
+        ],
+        "roots": [
+          [
+            null,
+            47,
+            29
+          ],
+          [
+            41,
+            null,
+            23
+          ],
+          [
+            37,
+            1,
+            null
+          ]
+        ]
+      },
+      "minimal_centerless_6of9_additive_witness": {
+        "center_entry_C": 157441,
+        "center_root_c": null,
+        "u": 135240,
+        "v": 19800,
+        "magic_sum": 472323,
+        "all_9_distinct": true,
+        "positive_squares_count": 6,
+        "distinct_positive_squares_count": 6,
+        "entries": [
+          [
+            22201,
+            312481,
+            137641
+          ],
+          [
+            272881,
+            157441,
+            42001
+          ],
+          [
+            177241,
+            2401,
+            292681
+          ]
+        ],
+        "roots": [
+          [
+            149,
+            559,
+            371
+          ],
+          [
+            null,
+            null,
+            null
+          ],
+          [
+            421,
+            49,
+            541
+          ]
+        ]
+      }
+    }
+  }
+}

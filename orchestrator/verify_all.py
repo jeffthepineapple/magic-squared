@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
-"""Run the promotion gate (build_module.py) over every MagicSquared module and summarize.
+"""Re-run the promotion gate (build_module.py --reverify) over gated MagicSquared modules.
 
-Usage: python3 orchestrator/verify_all.py [--only-unverified]
+Usage:
+  python3 orchestrator/verify_all.py                    # regression check of every VERIFIED/CERTIFIED module
+  python3 orchestrator/verify_all.py --include-ungated  # ALSO gate files with no passing record
+                                                        # (end of swarm only: gating freezes files!)
 Writes a summary to telemetry/verify_all_summary.json.
 """
 
@@ -34,19 +37,26 @@ def latest_status() -> dict:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--only-unverified", action="store_true")
+    ap.add_argument("--include-ungated", action="store_true",
+                    help="also gate files that have never passed (freezes them!)")
+    ap.add_argument("--only-unverified", action="store_true", help=argparse.SUPPRESS)
     args = ap.parse_args()
     files = sorted(glob.glob(os.path.join(ROOT, "MagicSquared", "**", "*.lean"), recursive=True))
     files = [os.path.relpath(f, ROOT) for f in files if "/Staging/" not in f]
     prior = latest_status()
     results = {}
     for rel in files:
-        if args.only_unverified and prior.get(rel) in ("VERIFIED", "CERTIFIED"):
+        gated = prior.get(rel) in ("VERIFIED", "CERTIFIED")
+        if not gated and not args.include_ungated:
+            results[rel] = prior.get(rel) or "UNGATED"
+            continue
+        if args.only_unverified and gated:
             results[rel] = prior[rel]
             continue
-        allow = ["--allow-native"] if "/Certificates/" in rel else []
+        allow = ["--allow-native"] if ("/Certificates/" in rel or "CertifiedAll.lean" in rel or prior.get(rel) == "CERTIFIED") else []
         p = subprocess.run([sys.executable, os.path.join(ROOT, "orchestrator", "build_module.py"), rel,
-                            "--owner", "verify_all", *allow], capture_output=True, text=True, cwd=ROOT)
+                            "--owner", "verify_all", "--reverify", *allow],
+                           capture_output=True, text=True, cwd=ROOT)
         line = (p.stdout.strip().splitlines() or ["?"])[0]
         status = line.split("]")[0].lstrip("[") if line.startswith("[") else "ERROR"
         results[rel] = status
